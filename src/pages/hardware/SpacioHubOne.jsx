@@ -1,14 +1,12 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/SEO'
+import { useModal } from '../../components/ModalContext'
 import PanelViewer3D from '../../components/PanelViewer3D'
 
 // Hardware product page — SpacioHub One (SPH-ONE-10)
 // Specs below are the published SPH-ONE-10 specs; keep them verbatim.
 
-const ZOHO_ENDPOINT = 'https://crm.zoho.com/crm/WebToLeadForm'
-const ZOHO_OWNER    = 'f50286470ec29985ecf20548fce7796304c10dc30b2fb8d7e31dc8272a48931e9dc92aa6a167a2430dbd788c52659e90'
-const ZOHO_FORM_ID  = 'af29bad243ed773e55de31855ccd9b688e5d89e5bcc7a8aec633359f355c049f'
 
 const A = '/hardware/spaciohub-one/'
 const GRAD = { background: 'linear-gradient(135deg,#00c07a,#0F799B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }
@@ -131,11 +129,14 @@ const FX_CSS = `
 @keyframes sh1tap{0%,15%{transform:translate(-46px,18px) rotate(-14deg)}40%,70%{transform:translate(0,0) rotate(-8deg)}100%{transform:translate(-46px,18px) rotate(-14deg)}}
 @keyframes sh1ok{0%,38%{opacity:0}45%,72%{opacity:1}80%,100%{opacity:0}}
 @keyframes sh1lit{0%,10%{stroke:#334155}30%,100%{stroke:#00c07a}}
+@keyframes sh1belt{to{transform:translateX(calc(-50% - 10px))}}
+.sh1-track{animation:sh1belt 40s linear infinite}
+.sh1-belt:hover .sh1-track{animation-play-state:paused}
 .sh1-card{transition:transform .3s,box-shadow .3s}
 .sh1-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -20px rgba(15,23,42,.35)}
 .sh1-spec{transition:background .2s}
 .sh1-spec:hover{background:#f0fdf8 !important}
-@media (prefers-reduced-motion: reduce){.sh1-fx *{animation:none !important}}
+@media (prefers-reduced-motion: reduce){.sh1-fx *,.sh1-track{animation:none !important}}
 `
 function LedFx() {
   return (
@@ -247,52 +248,8 @@ function ExplodedView() {
   )
 }
 
-function QuoteForm() {
-  const [f, setF] = useState({ name: '', company: '', email: '', phone: '', country: '', qty: '', message: '' })
-  const [state, setState] = useState('idle')
-  const set = (k, v) => setF(p => ({ ...p, [k]: v }))
-  const submit = async e => {
-    e.preventDefault()
-    setState('sending')
-    const d = new FormData()
-    d.append('xnQsjsdp', ZOHO_FORM_ID); d.append('xmIwtLD', ZOHO_OWNER); d.append('actionType', 'TGVhZHM=')
-    d.append('Last Name', f.name); d.append('Email', f.email); d.append('Phone', f.phone); d.append('Company', f.company)
-    d.append('Description', `Hardware quote: SpacioHub One (SPH-ONE-10)\nPanels: ${f.qty || 'n/a'}\nCountry: ${f.country || 'n/a'}\n\n${f.message}`)
-    d.append('aG9uZXlwb3Q', '')
-    try { await fetch(ZOHO_ENDPOINT, { method: 'POST', body: d, mode: 'no-cors' }); setState('sent') }
-    catch { setState('error') }
-  }
-  if (state === 'sent') return (
-    <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: 14, padding: 32, textAlign: 'center' }}>
-      <h3 style={{ fontSize: 20, fontWeight: 800, color: '#0f172a', marginBottom: 8 }}>Request received</h3>
-      <p className="body">We'll send pricing for SpacioHub One within one working day.</p>
-    </div>
-  )
-  return (
-    <form onSubmit={submit} className="card" style={{ padding: 32 }}>
-      <div className="grid grid-cols-1 md:grid-cols-2" style={{ columnGap: 14 }}>
-        <div className="form-group"><label htmlFor="q-name">FULL NAME *</label><input id="q-name" required value={f.name} onChange={e => set('name', e.target.value)} placeholder="Alex Johnson" /></div>
-        <div className="form-group"><label htmlFor="q-company">COMPANY *</label><input id="q-company" required value={f.company} onChange={e => set('company', e.target.value)} placeholder="Acme Corp" /></div>
-        <div className="form-group"><label htmlFor="q-email">EMAIL *</label><input id="q-email" type="email" required value={f.email} onChange={e => set('email', e.target.value)} placeholder="alex@company.com" /></div>
-        <div className="form-group"><label htmlFor="q-phone">PHONE</label><input id="q-phone" type="tel" value={f.phone} onChange={e => set('phone', e.target.value)} placeholder="+971 50 000 0000" /></div>
-        <div className="form-group"><label htmlFor="q-country">COUNTRY *</label>
-          <select id="q-country" required value={f.country} onChange={e => set('country', e.target.value)}>
-            <option value="" disabled>Select country</option>
-            {['United Arab Emirates','Saudi Arabia','Qatar','Kuwait','Bahrain','Oman','Nigeria','Kenya','Egypt','South Africa','Other'].map(c => <option key={c}>{c}</option>)}
-          </select>
-        </div>
-        <div className="form-group"><label htmlFor="q-qty">NUMBER OF PANELS</label><input id="q-qty" type="number" min="1" value={f.qty} onChange={e => set('qty', e.target.value)} placeholder="10" /></div>
-      </div>
-      <div className="form-group"><label htmlFor="q-msg">ABOUT YOUR ROOMS</label><textarea id="q-msg" rows={4} value={f.message} onChange={e => set('message', e.target.value)} placeholder="e.g. 12 meeting rooms over two floors, PoE switches already installed" /></div>
-      {state === 'error' && <p style={{ color: '#dc2626', fontSize: 13, marginBottom: 12 }}>Something went wrong. Email us at contact@spaciohub.com.</p>}
-      <button type="submit" className="btn btn-primary btn-lg" disabled={state === 'sending'} style={{ width: '100%', justifyContent: 'center' }}>
-        {state === 'sending' ? 'Sending…' : 'Request a quote'} <Arrow />
-      </button>
-    </form>
-  )
-}
-
 export default function SpacioHubOne() {
+  const { openModal } = useModal()
   const [active, setActive] = useState(0)
   const g = GALLERY[active]
 
@@ -357,9 +314,10 @@ export default function SpacioHubOne() {
               <span className="tag reveal">Built for the door</span>
               <h2 className="h2 reveal">Everything a <span style={{ ...GRAD, fontWeight: 900 }}>room panel needs</span></h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3" style={{ gap: 20 }}>
-              {FEATURES.map(ft => (
-                <div key={ft.tag} className="card reveal sh1-card" style={{ padding: 0, overflow: 'hidden' }}>
+            <div className="sh1-belt" style={{ overflow: 'hidden', WebkitMaskImage: 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)', maskImage: 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)' }}>
+              <div className="sh1-track" style={{ display: 'flex', gap: 20, width: 'max-content', padding: '8px 0 16px' }}>
+              {[...FEATURES, ...FEATURES, ...FEATURES, ...FEATURES].map((ft, n) => (
+                <div key={ft.tag + n} className="card sh1-card" aria-hidden={n >= FEATURES.length} style={{ padding: 0, overflow: 'hidden', flex: '0 0 340px' }}>
                   <div style={{ height: 150, background: 'linear-gradient(160deg,#f0fdf8,#eef2f7)', borderBottom: '1px solid #e2e8f0' }}>{React.createElement(FX[ft.tag])}</div>
                   <div style={{ padding: 24 }}>
                     <span className="tag" style={{ marginBottom: 8 }}>{ft.tag}</span>
@@ -371,6 +329,7 @@ export default function SpacioHubOne() {
                   </div>
                 </div>
               ))}
+              </div>
             </div>
           </div>
         </section>
@@ -433,18 +392,21 @@ export default function SpacioHubOne() {
                 <span className="tag reveal" style={{ color: '#3ee0a2' }}>Request a quote</span>
                 <h2 className="h2 reveal" style={{ color: '#fff', marginBottom: 14 }}>Kit out every <span style={{ ...GRAD, fontWeight: 900 }}>meeting room</span></h2>
                 <p className="reveal" style={{ fontSize: 17, lineHeight: 1.7, color: 'rgba(255,255,255,0.72)', marginBottom: 22 }}>Tell us how many rooms you have and where. We'll send panel pricing, a SpacioHub plan and installation options for the UAE, GCC and Africa.</p>
-                <div className="reveal" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div className="reveal" style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 28 }}>
                   {['Panel pricing and a SpacioHub plan in one quote', 'Works with your existing PoE switches', 'Runs the SpacioHub door display out of the box'].map(p => (
                     <div key={p} className="check-item"><span className="check-ic"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6l2.5 2.5 4.5-5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span className="check-text" style={{ color: 'rgba(255,255,255,0.85)' }}>{p}</span></div>
                   ))}
                 </div>
-                <div className="reveal" style={{ position: 'relative', marginTop: 28, maxWidth: 460 }}>
-                  <div aria-hidden="true" style={{ position: 'absolute', inset: '15% 10%', background: '#00c07a', filter: 'blur(60px)', opacity: 0.35, borderRadius: '50%' }} />
-                  <img src={R + 'angle-left-free.webp'} alt="SpacioHub One showing a free room with its green light bar" loading="lazy" width="1600" height="1200" style={{ position: 'relative', width: '100%', height: 'auto', display: 'block', filter: 'drop-shadow(0 30px 40px rgba(0,0,0,.45))' }} />
+                <div className="reveal" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                  <button type="button" onClick={openModal} className="btn btn-primary btn-lg" style={{ boxShadow: '0 8px 28px rgba(0,192,122,0.35)' }}>Request a quote <Arrow /></button>
+                  <Link to="/contact" className="btn btn-lg" style={{ color: '#fff', border: '1.5px solid rgba(255,255,255,0.35)', background: 'rgba(255,255,255,0.06)', textDecoration: 'none' }}>Talk to sales</Link>
                 </div>
-                <p className="reveal" style={{ marginTop: 18, fontSize: 14, color: 'rgba(255,255,255,0.6)' }}>Already have tablets? The same display runs on any iPad or Android tablet. <Link to="/platform/door-display" style={{ color: '#3ee0a2', fontWeight: 600, textDecoration: 'none' }}>See Door Display →</Link></p>
+                <p className="reveal" style={{ marginTop: 22, fontSize: 14, color: 'rgba(255,255,255,0.6)' }}>Already have tablets? The same display runs on any iPad or Android tablet. <Link to="/platform/door-display" style={{ color: '#3ee0a2', fontWeight: 600, textDecoration: 'none' }}>See Door Display →</Link></p>
               </div>
-              <div className="reveal" style={{ boxShadow: '0 40px 80px -30px rgba(0,0,0,.6)', borderRadius: 16 }}><QuoteForm /></div>
+              <div className="reveal" style={{ position: 'relative' }}>
+                <div aria-hidden="true" style={{ position: 'absolute', inset: '15% 10%', background: '#00c07a', filter: 'blur(70px)', opacity: 0.35, borderRadius: '50%' }} />
+                <img src={R + 'angle-left-free.webp'} alt="SpacioHub One showing a free room with its green light bar" loading="lazy" width="1600" height="1200" style={{ position: 'relative', width: '100%', height: 'auto', display: 'block', filter: 'drop-shadow(0 30px 40px rgba(0,0,0,.45))' }} />
+              </div>
             </div>
           </div>
         </section>
