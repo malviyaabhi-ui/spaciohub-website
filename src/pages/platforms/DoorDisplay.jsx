@@ -302,7 +302,18 @@ export default function DoorDisplay() {
                 <a href="https://go.spaciohub.com" target="_blank" rel="noreferrer" className="btn btn-lg" style={{ color:'#ffffff', border:'1.5px solid rgba(255,255,255,0.45)', background:'rgba(255,255,255,0.06)', textDecoration:'none' }}>Start free trial</a>
               </div>
             </div>
-            <img src="/screenshots/spaciohub-pad-front.webp" alt="SpacioHub One door panel seen from the front with its green LED status bar lit" width="1100" height="774" loading="lazy" style={{ width:'100%', maxWidth:520, height:'auto', justifySelf:'center', filter:'drop-shadow(0 30px 50px rgba(0,0,0,0.45))' }} />
+            {/* iPad Pro: slim, even bezels, space-grey edge */}
+            <div style={{ width:'100%', maxWidth:520, justifySelf:'center', position:'relative' }}>
+              <div aria-hidden="true" style={{ position:'absolute', inset:'15% 8%', background:'#00c07a', filter:'blur(70px)', opacity:0.3, borderRadius:'50%' }}/>
+              <div style={{ position:'relative', aspectRatio:'1.58', background:'linear-gradient(145deg,#4b5563,#1f2937)', borderRadius:30, padding:'1.1%', boxShadow:'0 40px 80px -24px rgba(0,0,0,0.6)' }}>
+                <div style={{ width:'100%', height:'100%', background:'#050608', borderRadius:26, padding:'2.2%' }}>
+                  <div style={{ position:'relative', width:'100%', height:'100%', borderRadius:14, overflow:'hidden' }}>
+                    <img src="/door-display/free-screen.webp" alt="SpacioHub door display on an iPad Pro, room free, with a green status border" width="1600" height="1000" loading="lazy" style={{ width:'100%', height:'100%', objectFit:'cover', display:'block' }} />
+                    <div style={{ position:'absolute', inset:0, borderRadius:14, boxShadow:'inset 0 0 0 6px #00c07a' }}/>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
