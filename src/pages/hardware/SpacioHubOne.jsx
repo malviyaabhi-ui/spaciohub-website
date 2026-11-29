@@ -250,6 +250,13 @@ function ExplodedView() {
 export default function SpacioHubOne() {
   const { openModal } = useModal()
   const [active, setActive] = useState(0)
+  const [galAuto, setGalAuto] = useState(true)
+  const [galHover, setGalHover] = useState(false)
+  useEffect(() => {
+    if (!galAuto || galHover || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => setActive(n => (n + 1) % GALLERY.length), 3500)
+    return () => clearInterval(t)
+  }, [galAuto, galHover])
   const g = GALLERY[active]
 
   return (
@@ -342,12 +349,12 @@ export default function SpacioHubOne() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 40, alignItems: 'start' }}>
               <div style={{ minWidth: 0 }}>
-                <div style={{ background: '#eff1f7', border: '1px solid #e2e8f0', borderRadius: 16, aspectRatio: '4/3', maxWidth: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                <div onMouseEnter={() => setGalHover(true)} onMouseLeave={() => setGalHover(false)} style={{ background: '#eff1f7', border: '1px solid #e2e8f0', borderRadius: 16, aspectRatio: '4/3', maxWidth: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
                   <img key={g.src} src={g.src} alt={g.alt} className="animate-fade-in" style={{ width: g.fit === 'cover' ? '100%' : 'auto', height: g.fit === 'cover' ? '100%' : 'auto', maxWidth: '92%', maxHeight: '92%', objectFit: g.fit, ...(g.fit === 'cover' ? { maxWidth: '100%', maxHeight: '100%' } : {}) }} />
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: "repeat(auto-fill,minmax(64px,1fr))", gap: 8, marginTop: 10 }}>
                   {GALLERY.map((img, i) => (
-                    <button key={img.src} onClick={() => setActive(i)} aria-label={img.alt} aria-pressed={i === active}
+                    <button key={img.src} onClick={() => { setActive(i); setGalAuto(false) }} aria-label={img.alt} aria-pressed={i === active}
                       style={{ aspectRatio: '1', padding: 4, borderRadius: 10, cursor: 'pointer', background: '#eff1f7', border: i === active ? '2px solid #00c07a' : '1px solid #e2e8f0' }}>
                       <img src={img.src} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 6 }} />
                     </button>
@@ -404,7 +411,10 @@ export default function SpacioHubOne() {
               </div>
               <div className="reveal" style={{ position: 'relative' }}>
                 <div aria-hidden="true" style={{ position: 'absolute', inset: '15% 10%', background: '#00c07a', filter: 'blur(70px)', opacity: 0.35, borderRadius: '50%' }} />
-                <img src={R + 'angle-left-free.webp'} alt="SpacioHub One showing a free room with its green light bar" loading="lazy" width="1600" height="1200" style={{ position: 'relative', width: '100%', height: 'auto', display: 'block', filter: 'drop-shadow(0 30px 40px rgba(0,0,0,.45))' }} />
+                <video autoPlay muted loop playsInline preload="metadata" poster={A + 'cta-office-poster.jpg'} aria-label="SpacioHub One mounted in a meeting room, light bar green for a free room"
+                  style={{ position: 'relative', width: '100%', aspectRatio: '16/9', objectFit: 'cover', display: 'block', borderRadius: 18, border: '1px solid rgba(255,255,255,0.12)', boxShadow: '0 30px 60px -20px rgba(0,0,0,.6)' }}>
+                  <source src={A + 'cta-office.mp4'} type="video/mp4" />
+                </video>
               </div>
             </div>
           </div>
