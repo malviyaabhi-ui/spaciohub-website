@@ -16,9 +16,9 @@ const Arrow = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" 
 
 const R = A + 'renders/'
 const GALLERY = [
-  { src: R + 'angle-right-starts-soon.webp', alt: 'SpacioHub One from the right, Starts soon, amber light bar', fit: 'contain' },
+  { src: R + 'angle-left-free.webp',         alt: 'SpacioHub One from the left, room free, green light bar', fit: 'contain' },
   { src: R + 'front-vip.webp',               alt: 'SpacioHub One front view, VIP meeting, cyan light bar', fit: 'contain' },
-  { src: R + 'angle-left-starts-soon.webp',  alt: 'SpacioHub One from the left, Starts soon', fit: 'contain' },
+  { src: R + 'angle-right-starts-soon.webp', alt: 'SpacioHub One from the right, Starts soon, amber light bar', fit: 'contain' },
   { src: R + 'side-right.webp',              alt: 'Right side: speaker grille, power button and LED edge', fit: 'contain' },
   { src: R + 'side-left.webp',               alt: 'Left side: speaker grille and LED edge', fit: 'contain' },
   { src: R + 'top.webp',                     alt: 'Top edge with microphone array and LED bar', fit: 'contain' },
@@ -122,6 +122,82 @@ const LAYERS = [
   { key: 'frame',  z: 1, label: 'Front frame',        sub: 'Built-in camera · NFC & RFID' },
   { key: 'back',   z: 0, label: 'Rear housing',       sub: 'RK3576S · PoE port bay · speakers' },
 ]
+// ── Animated feature visuals (pure SVG + CSS, no images) ─────
+const FX_CSS = `
+@keyframes sh1ring{0%,22%{stroke:#00c07a}25%,47%{stroke:#f59e0b}50%,72%{stroke:#ef4444}75%,97%{stroke:#06b6d4}100%{stroke:#00c07a}}
+@keyframes sh1glow{0%,22%{fill:#00c07a}25%,47%{fill:#f59e0b}50%,72%{fill:#ef4444}75%,97%{fill:#06b6d4}100%{fill:#00c07a}}
+@keyframes sh1flow{to{stroke-dashoffset:-28}}
+@keyframes sh1pulse{0%{opacity:.9;transform:scale(.35)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes sh1tap{0%,15%{transform:translate(-46px,18px) rotate(-14deg)}40%,70%{transform:translate(0,0) rotate(-8deg)}100%{transform:translate(-46px,18px) rotate(-14deg)}}
+@keyframes sh1ok{0%,38%{opacity:0}45%,72%{opacity:1}80%,100%{opacity:0}}
+@keyframes sh1lit{0%,10%{stroke:#334155}30%,100%{stroke:#00c07a}}
+.sh1-card{transition:transform .3s,box-shadow .3s}
+.sh1-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -20px rgba(15,23,42,.35)}
+.sh1-spec{transition:background .2s}
+.sh1-spec:hover{background:#f0fdf8 !important}
+@media (prefers-reduced-motion: reduce){.sh1-fx *{animation:none !important}}
+`
+function LedFx() {
+  return (
+    <svg viewBox="0 0 280 150" width="100%" height="100%" className="sh1-fx" aria-hidden="true">
+      <ellipse cx="140" cy="78" rx="100" ry="46" style={{ animation: 'sh1glow 8s infinite' }} opacity=".18" filter="url(#sh1b)" />
+      <defs><filter id="sh1b"><feGaussianBlur stdDeviation="14" /></filter></defs>
+      <rect x="62" y="30" width="156" height="98" rx="12" fill="#0f172a" strokeWidth="5" style={{ animation: 'sh1ring 8s infinite' }} />
+      <rect x="72" y="40" width="136" height="78" rx="5" fill="#1e293b" />
+      <rect x="80" y="50" width="44" height="7" rx="2" fill="#64748b" />
+      <rect x="80" y="62" width="30" height="9" rx="4.5" style={{ animation: 'sh1glow 8s infinite' }} />
+      <rect x="132" y="50" width="68" height="58" rx="4" fill="#334155" />
+      <rect x="80" y="96" width="36" height="8" rx="2" fill="#94a3b8" />
+    </svg>
+  )
+}
+function PoeFx() {
+  return (
+    <svg viewBox="0 0 280 150" width="100%" height="100%" className="sh1-fx" aria-hidden="true">
+      <rect x="18" y="58" width="72" height="34" rx="6" fill="#1e293b" stroke="#334155" />
+      {[0, 1, 2, 3].map(i => <rect key={i} x={26 + i * 15} y="66" width="11" height="9" rx="1.5" fill="#0b1220" stroke="#475569" strokeWidth=".8" />)}
+      <circle cx="74" cy="84" r="2.4" fill="#00c07a" />
+      <text x="54" y="108" textAnchor="middle" fontSize="9" fontWeight="700" fill="#64748b" fontFamily="Inter,sans-serif">PoE SWITCH</text>
+      <path d="M68 70 C 120 20, 150 130, 190 75" fill="none" stroke="#cbd5e1" strokeWidth="6" strokeLinecap="round" />
+      <path d="M68 70 C 120 20, 150 130, 190 75" fill="none" stroke="#00c07a" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="6 8" style={{ animation: 'sh1flow 0.9s linear infinite' }} />
+      <rect x="186" y="44" width="78" height="56" rx="8" fill="#0f172a" stroke="#00c07a" strokeWidth="3" />
+      <rect x="193" y="51" width="64" height="42" rx="3" fill="#1e293b" />
+      <text x="225" y="76" textAnchor="middle" fontSize="10" fontWeight="800" fill="#00c07a" fontFamily="Inter,sans-serif">ON</text>
+      <text x="225" y="118" textAnchor="middle" fontSize="9" fontWeight="700" fill="#64748b" fontFamily="Inter,sans-serif">1 × CAT6</text>
+    </svg>
+  )
+}
+function NfcFx() {
+  return (
+    <svg viewBox="0 0 280 150" width="100%" height="100%" className="sh1-fx" aria-hidden="true">
+      <rect x="96" y="22" width="150" height="104" rx="12" fill="#0f172a" strokeWidth="4" style={{ animation: 'sh1lit 4s infinite' }} />
+      <rect x="106" y="32" width="130" height="84" rx="5" fill="#1e293b" />
+      <g style={{ transformOrigin: '150px 82px' }}>
+        {[0, 1.3, 2.6].map(d => <circle key={d} cx="150" cy="82" r="22" fill="none" stroke="#00c07a" strokeWidth="2" style={{ transformOrigin: '150px 82px', animation: `sh1pulse 4s ${d * 0.5}s infinite` }} />)}
+      </g>
+      <g style={{ animation: 'sh1ok 4s infinite' }}>
+        <circle cx="200" cy="56" r="13" fill="#00c07a" />
+        <path d="M193 56l5 5 9-10" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="200" y="88" textAnchor="middle" fontSize="10" fontWeight="800" fill="#fff" fontFamily="Inter,sans-serif">Checked in</text>
+      </g>
+      <g style={{ transformOrigin: '150px 82px', animation: 'sh1tap 4s ease-in-out infinite' }}>
+        <rect x="112" y="64" width="62" height="40" rx="6" fill="url(#sh1card)" />
+        <text x="120" y="80" fontSize="8" fontWeight="800" fill="#fff" fontFamily="Inter,sans-serif" letterSpacing=".6">SPACIOHUB</text>
+        <text x="120" y="92" fontSize="7" fill="rgba(255,255,255,.8)" fontFamily="Inter,sans-serif">Staff badge</text>
+      </g>
+      <defs><linearGradient id="sh1card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#00c07a" /><stop offset="1" stopColor="#0F799B" /></linearGradient></defs>
+    </svg>
+  )
+}
+const FX = { 'LED status bar': LedFx, 'Power over Ethernet': PoeFx, 'NFC, RFID & scan to book': NfcFx }
+
+const SPEC_GROUPS = [
+  { title: 'Display', icon: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>, keys: ['Display', 'Touch', 'Brightness'] },
+  { title: 'Performance', icon: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>, keys: ['Processor', 'Memory / Storage', 'OS', 'Camera'] },
+  { title: 'Connectivity', icon: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>, keys: ['NFC / RFID', 'Wireless', 'Ethernet', 'Power'] },
+  { title: 'Build', icon: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>, keys: ['Mounting', 'Colour', 'Dimensions', 'Compliance', 'Manufacturer'] },
+]
+
 function ExplodedView() {
   const [open, setOpen] = useState(false)
   const [auto, setAuto] = useState(true)
@@ -274,6 +350,7 @@ export default function SpacioHubOne() {
         <PanelViewer3D />
 
         {/* ── Three features side by side ────────────────────── */}
+        <style>{FX_CSS}</style>
         <section style={{ padding: '72px 0', background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
           <div className="container">
             <div style={{ textAlign: 'center', marginBottom: 36 }}>
@@ -282,8 +359,9 @@ export default function SpacioHubOne() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3" style={{ gap: 20 }}>
               {FEATURES.map(ft => (
-                <div key={ft.tag} className="card reveal" style={{ padding: 0, overflow: 'hidden' }}>
-                                    <div style={{ padding: 24 }}>
+                <div key={ft.tag} className="card reveal sh1-card" style={{ padding: 0, overflow: 'hidden' }}>
+                  <div style={{ height: 150, background: 'linear-gradient(160deg,#f0fdf8,#eef2f7)', borderBottom: '1px solid #e2e8f0' }}>{React.createElement(FX[ft.tag])}</div>
+                  <div style={{ padding: 24 }}>
                     <span className="tag" style={{ marginBottom: 8 }}>{ft.tag}</span>
                     <h3 style={{ fontSize: 20, fontWeight: 800, letterSpacing: -0.5, color: '#0f172a', marginBottom: 8 }}>{ft.title}</h3>
                     <p className="body" style={{ fontSize: 14, marginBottom: 14 }}>{ft.text}</p>
@@ -319,11 +397,16 @@ export default function SpacioHubOne() {
                 </div>
               </div>
               <div style={{ minWidth: 0 }}>
-                <div style={{ border: '1px solid #e2e8f0', borderRadius: 14, overflow: 'hidden' }}>
-                  {SPECS.map(([k, v], i) => (
-                    <div key={k} style={{ display: 'grid', gridTemplateColumns: '38% 1fr', gap: 12, background: i % 2 ? '#fff' : '#f8fafc', padding: '11px 18px', borderTop: i ? '1px solid #f1f5f9' : 'none' }}>
-                      <div style={{ fontSize: 13, fontWeight: 600, color: '#64748b' }}>{k}</div>
-                      <div style={{ fontSize: 14, fontWeight: 500, color: '#0f172a' }}>{v}</div>
+                <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 12 }}>
+                  {SPEC_GROUPS.map(gp => (
+                    <div key={gp.title} className="reveal" style={{ border: '1px solid #e2e8f0', borderRadius: 14, overflow: 'hidden', background: '#fff' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: 'linear-gradient(135deg,#ecfdf5,#eff6ff)', color: '#0F799B', fontSize: 12, fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase' }}>{gp.icon}{gp.title}</div>
+                      {SPECS.filter(([k]) => gp.keys.includes(k)).map(([k, v]) => (
+                        <div key={k} className="sh1-spec" style={{ padding: '9px 14px', borderTop: '1px solid #f1f5f9', background: '#fff' }}>
+                          <div style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>{k}</div>
+                          <div style={{ fontSize: 14, fontWeight: 600, color: '#0f172a' }}>{v}</div>
+                        </div>
+                      ))}
                     </div>
                   ))}
                 </div>
@@ -340,22 +423,28 @@ export default function SpacioHubOne() {
           </div>
         </section>
 
-        {/* ── Quote: copy | form ─────────────────────────────── */}
-        <section id="quote" style={{ padding: '72px 0', background: 'linear-gradient(170deg,#f0fdf8,#fff 60%)', scrollMarginTop: 64 }}>
-          <div className="container">
-            <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 48, alignItems: 'start' }}>
+        {/* ── Quote CTA: copy + panel | form ─────────────────── */}
+        <section id="quote" style={{ position: 'relative', overflow: 'hidden', padding: '80px 0', background: 'linear-gradient(150deg,#06121f 0%,#0b2a3a 55%,#063a33 100%)', scrollMarginTop: 64 }}>
+          <div aria-hidden="true" style={{ position: 'absolute', width: 520, height: 520, left: -120, bottom: -220, background: '#00c07a', filter: 'blur(140px)', opacity: 0.25, borderRadius: '50%' }} />
+          <div aria-hidden="true" style={{ position: 'absolute', width: 420, height: 420, right: -100, top: -160, background: '#0F799B', filter: 'blur(140px)', opacity: 0.3, borderRadius: '50%' }} />
+          <div className="container" style={{ position: 'relative' }}>
+            <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 48, alignItems: 'center' }}>
               <div>
-                <span className="tag reveal">Request a quote</span>
-                <h2 className="h2 reveal" style={{ marginBottom: 14 }}>Kit out every <span style={{ ...GRAD, fontWeight: 900 }}>meeting room</span></h2>
-                <p className="lead reveal" style={{ marginBottom: 24 }}>Tell us how many rooms you have and where. We'll send panel pricing, a SpacioHub plan and installation options for the UAE, GCC and Africa.</p>
-                <div className="check-list reveal">
+                <span className="tag reveal" style={{ color: '#3ee0a2' }}>Request a quote</span>
+                <h2 className="h2 reveal" style={{ color: '#fff', marginBottom: 14 }}>Kit out every <span style={{ ...GRAD, fontWeight: 900 }}>meeting room</span></h2>
+                <p className="reveal" style={{ fontSize: 17, lineHeight: 1.7, color: 'rgba(255,255,255,0.72)', marginBottom: 22 }}>Tell us how many rooms you have and where. We'll send panel pricing, a SpacioHub plan and installation options for the UAE, GCC and Africa.</p>
+                <div className="reveal" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {['Panel pricing and a SpacioHub plan in one quote', 'Works with your existing PoE switches', 'Runs the SpacioHub door display out of the box'].map(p => (
-                    <div key={p} className="check-item"><span className="check-ic"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6l2.5 2.5 4.5-5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span className="check-text">{p}</span></div>
+                    <div key={p} className="check-item"><span className="check-ic"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6l2.5 2.5 4.5-5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span className="check-text" style={{ color: 'rgba(255,255,255,0.85)' }}>{p}</span></div>
                   ))}
                 </div>
-                <p className="body reveal" style={{ marginTop: 24 }}>Already have tablets? The same display runs on any iPad or Android tablet. <Link to="/platform/door-display" style={{ color: '#00c07a', fontWeight: 600, textDecoration: 'none' }}>See Door Display →</Link></p>
+                <div className="reveal" style={{ position: 'relative', marginTop: 28, maxWidth: 460 }}>
+                  <div aria-hidden="true" style={{ position: 'absolute', inset: '15% 10%', background: '#00c07a', filter: 'blur(60px)', opacity: 0.35, borderRadius: '50%' }} />
+                  <img src={R + 'angle-left-free.webp'} alt="SpacioHub One showing a free room with its green light bar" loading="lazy" width="1600" height="1200" style={{ position: 'relative', width: '100%', height: 'auto', display: 'block', filter: 'drop-shadow(0 30px 40px rgba(0,0,0,.45))' }} />
+                </div>
+                <p className="reveal" style={{ marginTop: 18, fontSize: 14, color: 'rgba(255,255,255,0.6)' }}>Already have tablets? The same display runs on any iPad or Android tablet. <Link to="/platform/door-display" style={{ color: '#3ee0a2', fontWeight: 600, textDecoration: 'none' }}>See Door Display →</Link></p>
               </div>
-              <div className="reveal"><QuoteForm /></div>
+              <div className="reveal" style={{ boxShadow: '0 40px 80px -30px rgba(0,0,0,.6)', borderRadius: 16 }}><QuoteForm /></div>
             </div>
           </div>
         </section>
