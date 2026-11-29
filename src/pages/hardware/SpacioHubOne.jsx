@@ -230,8 +230,13 @@ export default function SpacioHubOne() {
       <main style={{ paddingTop: 64, fontFamily: 'Inter,sans-serif' }}>
 
         {/* ── Hero: copy + key specs | 3D clip ───────────────── */}
-        <section style={{ background: 'linear-gradient(170deg,#f0fdf8 0%,#fff 55%,#f8fafc 100%)', padding: '72px 0 64px', borderBottom: '1px solid #e2e8f0' }}>
-          <div className="container">
+        <section style={{ position: 'relative', overflow: 'hidden', background: 'linear-gradient(170deg,#f0fdf8 0%,#fff 55%,#f8fafc 100%)', padding: '72px 0 64px', borderBottom: '1px solid #e2e8f0' }}>
+          <video autoPlay muted loop playsInline poster={A + 'hero-bg-poster.jpg'} aria-hidden="true"
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}>
+            <source src={A + 'hero-bg.mp4'} type="video/mp4" />
+          </video>
+          <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.86) 45%,rgba(255,255,255,.55) 100%)' }} />
+          <div className="container" style={{ position: 'relative' }}>
             <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 48, alignItems: 'center' }}>
               <div>
                 <span className="tag animate-fade-up">Hardware · SPH-ONE-10</span>
