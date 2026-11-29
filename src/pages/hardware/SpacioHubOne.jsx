@@ -115,10 +115,9 @@ const FEATURES = [
 // ── Exploded view built from the real render layers ─────────
 const E = A + 'explode/'
 const LAYERS = [
-  { key: 'screen', z: 3, label: '10.95" touchscreen', sub: '1920 × 1200 · 10-point touch · 350 nits' },
-  { key: 'ring',   z: 2, label: 'RGB LED light bar',  sub: 'Takes the room status colour' },
-  { key: 'frame',  z: 1, label: 'Front frame',        sub: 'Built-in camera · NFC & RFID' },
-  { key: 'back',   z: 0, label: 'Rear housing',       sub: 'RK3576S · PoE port bay · speakers' },
+  { key: 'frame',  label: 'Front glass & frame', sub: 'Built-in camera · RGB LED light bar around the edge' },
+  { key: 'screen', label: '10.95" touchscreen',   sub: '1920 × 1200 · 10-point touch · 350 nits' },
+  { key: 'back',   label: 'Rear housing',         sub: 'PoE port bay · speaker grilles · bracket slots' },
 ]
 // ── Animated feature visuals (pure SVG + CSS, no images) ─────
 const FX_CSS = `
@@ -218,16 +217,16 @@ function ExplodedView() {
   const gap = 70
   const layerStyle = z => ({ position: 'absolute', inset: 0, transform: `translateZ(${open ? z * gap : z * 2}px)`, transition: 'transform 1.2s cubic-bezier(.2,.8,.2,1)' })
   return (
-    <section style={{ background: '#fff', padding: '72px 0', borderBottom: '1px solid #e2e8f0', overflow: 'hidden' }}>
+    <section style={{ background: '#fff', padding: '96px 0 72px', borderBottom: '1px solid #e2e8f0', overflow: 'hidden' }}>
       <div className="container">
         <div className="grid grid-cols-1 md:grid-cols-3" style={{ gap: 32, alignItems: 'center' }}>
           <div>
             <span className="tag reveal">Inside the panel</span>
-            <h2 className="h2 reveal" style={{ marginBottom: 20 }}>Four layers, <span style={{ ...GRAD, fontWeight: 900 }}>22 mm deep</span></h2>
+            <h2 className="h2 reveal" style={{ marginBottom: 20 }}>Three layers. <span style={{ ...GRAD, fontWeight: 900, whiteSpace: 'nowrap' }}>22 mm deep.</span></h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {LAYERS.map((l, n) => (
                 <div key={l.key} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '10px 12px', borderRadius: 10, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
-                  <span style={{ flex: 'none', width: 22, height: 22, borderRadius: 6, background: l.key === 'ring' ? '#00c07a' : '#0f172a', color: '#fff', fontSize: 12, fontWeight: 800, display: 'grid', placeItems: 'center' }}>{n + 1}</span>
+                  <span style={{ flex: 'none', width: 22, height: 22, borderRadius: 6, background: '#0f172a', color: '#fff', fontSize: 12, fontWeight: 800, display: 'grid', placeItems: 'center' }}>{n + 1}</span>
                   <span><span style={{ display: 'block', fontSize: 14, fontWeight: 700, color: '#0f172a' }}>{l.label}</span><span style={{ fontSize: 12, color: '#64748b' }}>{l.sub}</span></span>
                 </div>
               ))}
@@ -235,11 +234,11 @@ function ExplodedView() {
             <button type="button" className="btn btn-outline" onClick={() => { setAuto(false); setOpen(o => !o) }} style={{ marginTop: 18 }}>{open ? 'Assemble' : 'Take it apart'}</button>
           </div>
           <div ref={ref} style={{ gridColumn: 'span 2', position: 'relative', aspectRatio: '1311/871', maxWidth: '100%', perspective: 2200 }} aria-label="Exploded view of SpacioHub One" role="img">
-            <div style={{ position: 'absolute', inset: '6% 10%', transformStyle: 'preserve-3d', transform: open ? 'rotateX(55deg) rotateZ(-32deg) scale(.82)' : 'rotateX(0) rotateZ(0) scale(1)', transition: 'transform 1.2s cubic-bezier(.2,.8,.2,1)' }}>
+            <div style={{ position: 'absolute', inset: '6% 10%', transformStyle: 'preserve-3d', transform: open ? 'rotateX(55deg) rotateZ(-32deg) scale(.74)' : 'rotateX(0) rotateZ(0) scale(1)', transition: 'transform 1.2s cubic-bezier(.2,.8,.2,1)' }}>
               <img src={E + 'back.webp'} alt="" style={{ ...layerStyle(0), width: '100%', height: '100%', filter: 'drop-shadow(0 30px 30px rgba(15,23,42,.25))' }} />
-              <img src={E + 'frame.webp'} alt="" style={{ ...layerStyle(1), width: '100%', height: '100%' }} />
-              <div style={{ ...layerStyle(2), background: '#00c07a', WebkitMaskImage: `url(${E}ring.png)`, maskImage: `url(${E}ring.png)`, WebkitMaskSize: '100% 100%', maskSize: '100% 100%', filter: 'drop-shadow(0 0 12px rgba(0,192,122,.8))' }} />
-              <img src={E + 'screen.webp'} alt="" style={{ ...layerStyle(3), width: '100%', height: '100%' }} />
+              <img src={E + 'screen.webp'} alt="" style={{ ...layerStyle(1), width: '100%', height: '100%' }} />
+              <img src={E + 'frame.webp'} alt="" style={{ ...layerStyle(2), width: '100%', height: '100%' }} />
+              <div style={{ ...layerStyle(2), background: '#ef4444', WebkitMaskImage: `url(${E}ring.png)`, maskImage: `url(${E}ring.png)`, WebkitMaskSize: '100% 100%', maskSize: '100% 100%', filter: 'drop-shadow(0 0 12px rgba(239,68,68,.8))' }} />
             </div>
           </div>
         </div>

@@ -157,13 +157,13 @@ export default function DoorDisplay() {
               <h1 className="h1 animate-fade-up delay-1" style={{ fontSize:'clamp(30px,4vw,52px)', marginBottom:20 }}>
                 Door Display <span style={{ background:'linear-gradient(135deg,#3b82f6,#0F799B)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text', fontWeight:900 }}>Panels</span>
               </h1>
-              <p className="lead animate-fade-up delay-2" style={{ marginBottom:36 }}>Mount the SpacioHub Pad or any iPad or Android tablet outside every meeting room. Colour-coded status — free, busy, VIP, reserved and more — with an LED status bar on our panels. Instant booking, guest access, and VIP meetings only their attendees can end.</p>
+              <p className="lead animate-fade-up delay-2" style={{ marginBottom:36 }}>Mount the SpacioHub One or any iPad or Android tablet outside every meeting room. Colour-coded status — free, busy, VIP, reserved and more — with an LED status bar on our panels. Instant booking, guest access, and VIP meetings only their attendees can end.</p>
               <div className="animate-fade-up delay-3" style={{ display:'flex', gap:12, flexWrap:'wrap' }}>
                 <button className="btn btn-primary btn-lg" onClick={openModal} style={{ boxShadow:'0 8px 28px rgba(0,192,122,0.3)' }}>Request a Demo<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginLeft:8, verticalAlign:"-3px" }}><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
                 <a href="https://go.spaciohub.com" target="_blank" rel="noreferrer" className="btn btn-outline btn-lg">Try free</a>
               </div>
               <div className="animate-fade-up delay-4" style={{ display:'flex', gap:12, marginTop:36, flexWrap:'wrap' }}>
-                {[['Our panel or yours','SpacioHub Pad or any tablet'],['No login','Guests book directly'],['Works offline','Auto-reconnects']].map(([t,s])=>(
+                {[['Our panel or yours','SpacioHub One or any tablet'],['No login','Guests book directly'],['Works offline','Auto-reconnects']].map(([t,s])=>(
                   <div key={t} style={{ display:'flex', alignItems:'center', gap:8 }}>
                     <div style={{ width:6,height:6,borderRadius:'50%',background:'#00c07a' }}/>
                     <div><div style={{ fontSize:12,fontWeight:700,color:'#0f172a' }}>{t}</div><div style={{ fontSize:11,color:'#94a3b8' }}>{s}</div></div>
@@ -172,7 +172,7 @@ export default function DoorDisplay() {
               </div>
             </div>
             <div className="animate-fade-up delay-2" style={{ position:'relative' }}>
-              <img src="/screenshots/spaciohub-pad-panel.webp" alt="SpacioHub Pad door panel showing a free room with its green LED status bar lit" width="1100" height="815" style={{ width:'100%', height:'auto', display:'block', filter:'drop-shadow(0 30px 50px rgba(15,23,42,0.25))' }} />
+              <img src="/screenshots/spaciohub-pad-panel.webp" alt="SpacioHub One door panel showing a free room with its green LED status bar lit" width="1100" height="815" style={{ width:'100%', height:'auto', display:'block', filter:'drop-shadow(0 30px 50px rgba(15,23,42,0.25))' }} />
             </div>
           </div>
         </div>
@@ -221,19 +221,19 @@ export default function DoorDisplay() {
         </div>
       </section>
 
-      {/* SPACIOHUB PAD — 3D TEARDOWN */}
-      <section style={{ background:'linear-gradient(160deg,#071a47,#0d2b6b)', borderBottom:'1px solid #1e293b', padding:'88px 0', overflow:'hidden' }}>
+      {/* SPACIOHUB ONE — OUR HARDWARE */}
+      <section style={{ background:'linear-gradient(160deg,#071a47,#0d2b6b)', borderBottom:'1px solid #1e293b', padding:'72px 0', overflow:'hidden' }}>
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap:48, alignItems:'center' }}>
             <div>
-              <span className="tag reveal" style={{ color:'#0cb8b6' }}>SpacioHub Pad</span>
-              <h2 className="h2 reveal" style={{ color:'#fff', marginBottom:16 }}>Take the panel apart, <span style={{ color:'#0cb8b6' }}>then hang it on the wall</span></h2>
-              <p className="reveal" style={{ fontSize:17, lineHeight:1.7, color:'rgba(255,255,255,0.7)', marginBottom:28, maxWidth:480 }}>Scroll through an interactive 3D view of our dedicated door panel: the LED status bar, side speakers, microphones and ports, and how it mounts with a single PoE cable.</p>
-              <p className="reveal" style={{ fontSize:15, lineHeight:1.6, color:'rgba(255,255,255,0.6)', marginBottom:24, maxWidth:480 }}>Already have tablets? The same display runs on any iPad or Android tablet. The Pad adds the LED bar, NFC reader and PoE.</p>
-              <a href="/spaciohub-pad/" className="btn btn-primary btn-lg reveal" style={{ boxShadow:'0 0 40px rgba(12,184,182,0.35)' }}>Explore it in 3D<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginLeft:8, verticalAlign:"-3px" }}><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <span className="tag reveal" style={{ color:'#0cb8b6' }}>Our hardware</span>
+              <h2 className="h2 reveal" style={{ color:'#fff', marginBottom:16 }}>Want a dedicated panel? <span style={{ color:'#0cb8b6' }}>Meet SpacioHub One</span></h2>
+              <p className="reveal" style={{ fontSize:17, lineHeight:1.7, color:'rgba(255,255,255,0.7)', marginBottom:24, maxWidth:480 }}>Our 10.95" door panel runs this display out of the box and adds an RGB LED status bar, NFC &amp; RFID check-in and power over a single PoE cable.</p>
+              <a href="/hardware/spaciohub-one" className="btn btn-primary btn-lg reveal" style={{ boxShadow:'0 0 40px rgba(12,184,182,0.35)' }}>See SpacioHub One<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginLeft:8, verticalAlign:"-3px" }}><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
             </div>
-            <a href="/spaciohub-pad/" className="reveal" aria-label="Explore the SpacioHub Pad in 3D" style={{ display:'block' }}>
-              <img src="/screenshots/spaciohub-pad-exploded.jpg" alt="Exploded view of the SpacioHub Pad: display, LED light bar, Android board, rear housing and wall plate" width="1800" height="1600" loading="lazy" style={{ width:'100%', height:'auto', borderRadius:20 }} />
+            <a href="/hardware/spaciohub-one" className="reveal" aria-label="See SpacioHub One" style={{ display:'block', position:'relative' }}>
+              <div aria-hidden="true" style={{ position:'absolute', inset:'15% 10%', background:'#00c07a', filter:'blur(70px)', opacity:0.3, borderRadius:'50%' }} />
+              <img src="/hardware/spaciohub-one/renders/angle-left-free.webp" alt="SpacioHub One door panel showing a free room with its green light bar" width="1600" height="1200" loading="lazy" style={{ position:'relative', width:'100%', height:'auto', display:'block', filter:'drop-shadow(0 30px 40px rgba(0,0,0,.45))' }} />
             </a>
           </div>
         </div>
@@ -248,7 +248,7 @@ export default function DoorDisplay() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3" style={{gap:16}}>
             {[
-              { title:'Our panel or yours',   desc:'Use the SpacioHub Pad with its LED status bar, or any iPad, Android or Fire tablet you already have.', icon:<svg viewBox="0 0 40 40" width="22" height="22" fill="none"><rect width="40" height="40" rx="10" fill="#eff6ff"/><rect x="11" y="5" width="18" height="30" rx="3" fill="#3b82f6" opacity="0.15"/><rect x="11" y="5" width="18" height="30" rx="3" stroke="#3b82f6" strokeWidth="1.5"/><rect x="13" y="8" width="14" height="3" rx="0.5" fill="#3b82f6" opacity="0.4"/><circle cx="20" cy="30" r="2" fill="#3b82f6" opacity="0.5"/></svg> },
+              { title:'Our panel or yours',   desc:'Use the SpacioHub One with its LED status bar, or any iPad, Android or Fire tablet you already have.', icon:<svg viewBox="0 0 40 40" width="22" height="22" fill="none"><rect width="40" height="40" rx="10" fill="#eff6ff"/><rect x="11" y="5" width="18" height="30" rx="3" fill="#3b82f6" opacity="0.15"/><rect x="11" y="5" width="18" height="30" rx="3" stroke="#3b82f6" strokeWidth="1.5"/><rect x="13" y="8" width="14" height="3" rx="0.5" fill="#3b82f6" opacity="0.4"/><circle cx="20" cy="30" r="2" fill="#3b82f6" opacity="0.5"/></svg> },
               { title:'No login required',      desc:'Anyone can book, check in, or extend a meeting directly from the panel.', icon:<svg viewBox="0 0 40 40" width="22" height="22" fill="none"><rect width="40" height="40" rx="10" fill="#ecfdf5"/><circle cx="20" cy="18" r="6" fill="#00c07a" opacity="0.2"/><circle cx="20" cy="18" r="6" stroke="#00c07a" strokeWidth="1.5"/><path d="M14 30c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#00c07a" strokeWidth="1.5" strokeLinecap="round" fill="none"/><path d="M16 18l3 3 5-5" stroke="#00c07a" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg> },
               { title:'Auto no-show release',   desc:'No check-in within 15 mins? Room automatically freed for others.', icon:<svg viewBox="0 0 40 40" width="22" height="22" fill="none"><rect width="40" height="40" rx="10" fill="#fff7ed"/><circle cx="20" cy="20" r="9" fill="#f97316" opacity="0.1"/><circle cx="20" cy="20" r="9" stroke="#f97316" strokeWidth="1.5"/><path d="M20 14v6l4 3" stroke="#f97316" strokeWidth="1.5" strokeLinecap="round"/></svg> },
               { title:'PIN-protected admin',    desc:'Settings locked behind a PIN — only authorised staff can change things.', icon:<svg viewBox="0 0 40 40" width="22" height="22" fill="none"><rect width="40" height="40" rx="10" fill="#eff6ff"/><rect x="13" y="19" width="14" height="12" rx="2" fill="#3b82f6" opacity="0.15"/><rect x="13" y="19" width="14" height="12" rx="2" stroke="#3b82f6" strokeWidth="1.5"/><path d="M15 19v-4a5 5 0 0110 0v4" stroke="#3b82f6" strokeWidth="1.5" strokeLinecap="round"/><circle cx="20" cy="25" r="1.5" fill="#3b82f6"/></svg> },
@@ -275,13 +275,13 @@ export default function DoorDisplay() {
           <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap:48, alignItems:'center' }}>
             <div>
               <h2 style={{ fontSize:'clamp(30px,4vw,46px)', fontWeight:900, letterSpacing:'-1.5px', lineHeight:1.1, color:'#ffffff', marginBottom:16 }}>Put a live display on <span style={{ color:'#0cb8b6' }}>every room</span></h2>
-              <p style={{ fontSize:18, lineHeight:1.6, color:'rgba(255,255,255,0.78)', marginBottom:32, maxWidth:460 }}>Use the SpacioHub Pad or any tablet you already own. Set up in under 5 minutes.</p>
+              <p style={{ fontSize:18, lineHeight:1.6, color:'rgba(255,255,255,0.78)', marginBottom:32, maxWidth:460 }}>Use the SpacioHub One or any tablet you already own. Set up in under 5 minutes.</p>
               <div style={{ display:'flex', gap:12, flexWrap:'wrap' }}>
                 <button className="btn btn-primary btn-lg" onClick={openModal} style={{ boxShadow:'0 8px 28px rgba(0,192,122,0.35)' }}>Request a Demo<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginLeft:8, verticalAlign:"-3px" }}><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
                 <a href="https://go.spaciohub.com" target="_blank" rel="noreferrer" className="btn btn-lg" style={{ color:'#ffffff', border:'1.5px solid rgba(255,255,255,0.45)', background:'rgba(255,255,255,0.06)', textDecoration:'none' }}>Start free trial</a>
               </div>
             </div>
-            <img src="/screenshots/spaciohub-pad-front.webp" alt="SpacioHub Pad door panel seen from the front with its green LED status bar lit" width="1100" height="774" loading="lazy" style={{ width:'100%', maxWidth:520, height:'auto', justifySelf:'center', filter:'drop-shadow(0 30px 50px rgba(0,0,0,0.45))' }} />
+            <img src="/screenshots/spaciohub-pad-front.webp" alt="SpacioHub One door panel seen from the front with its green LED status bar lit" width="1100" height="774" loading="lazy" style={{ width:'100%', maxWidth:520, height:'auto', justifySelf:'center', filter:'drop-shadow(0 30px 50px rgba(0,0,0,0.45))' }} />
           </div>
         </div>
       </section>
