@@ -1,14 +1,12 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/SEO'
+import { useModal } from '../../components/ModalContext'
 import PanelViewer3D from '../../components/PanelViewer3D'
 
 // Hardware product page — SpacioHub One (SPH-ONE-10)
 // Specs below are the published SPH-ONE-10 specs; keep them verbatim.
 
-const ZOHO_ENDPOINT = 'https://crm.zoho.com/crm/WebToLeadForm'
-const ZOHO_OWNER    = 'f50286470ec29985ecf20548fce7796304c10dc30b2fb8d7e31dc8272a48931e9dc92aa6a167a2430dbd788c52659e90'
-const ZOHO_FORM_ID  = 'af29bad243ed773e55de31855ccd9b688e5d89e5bcc7a8aec633359f355c049f'
 
 const A = '/hardware/spaciohub-one/'
 const GRAD = { background: 'linear-gradient(135deg,#00c07a,#0F799B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }
@@ -16,9 +14,9 @@ const Arrow = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" 
 
 const R = A + 'renders/'
 const GALLERY = [
-  { src: R + 'angle-right-starts-soon.webp', alt: 'SpacioHub One from the right, Starts soon, amber light bar', fit: 'contain' },
+  { src: R + 'angle-left-free.webp',         alt: 'SpacioHub One from the left, room free, green light bar', fit: 'contain' },
   { src: R + 'front-vip.webp',               alt: 'SpacioHub One front view, VIP meeting, cyan light bar', fit: 'contain' },
-  { src: R + 'angle-left-starts-soon.webp',  alt: 'SpacioHub One from the left, Starts soon', fit: 'contain' },
+  { src: R + 'angle-right-starts-soon.webp', alt: 'SpacioHub One from the right, Starts soon, amber light bar', fit: 'contain' },
   { src: R + 'side-right.webp',              alt: 'Right side: speaker grille, power button and LED edge', fit: 'contain' },
   { src: R + 'side-left.webp',               alt: 'Left side: speaker grille and LED edge', fit: 'contain' },
   { src: R + 'top.webp',                     alt: 'Top edge with microphone array and LED bar', fit: 'contain' },
@@ -117,11 +115,89 @@ const FEATURES = [
 // ── Exploded view built from the real render layers ─────────
 const E = A + 'explode/'
 const LAYERS = [
-  { key: 'screen', z: 3, label: '10.95" touchscreen', sub: '1920 × 1200 · 10-point touch · 350 nits' },
-  { key: 'ring',   z: 2, label: 'RGB LED light bar',  sub: 'Takes the room status colour' },
-  { key: 'frame',  z: 1, label: 'Front frame',        sub: 'Built-in camera · NFC & RFID' },
-  { key: 'back',   z: 0, label: 'Rear housing',       sub: 'RK3576S · PoE port bay · speakers' },
+  { key: 'frame',  label: 'Front glass & frame', sub: 'Built-in camera · RGB LED light bar around the edge' },
+  { key: 'screen', label: '10.95" touchscreen',   sub: '1920 × 1200 · 10-point touch · 350 nits' },
+  { key: 'back',   label: 'Rear housing',         sub: 'PoE port bay · speaker grilles · bracket slots' },
 ]
+// ── Animated feature visuals (pure SVG + CSS, no images) ─────
+const FX_CSS = `
+@keyframes sh1ring{0%,22%{stroke:#00c07a}25%,47%{stroke:#f59e0b}50%,72%{stroke:#ef4444}75%,97%{stroke:#06b6d4}100%{stroke:#00c07a}}
+@keyframes sh1glow{0%,22%{fill:#00c07a}25%,47%{fill:#f59e0b}50%,72%{fill:#ef4444}75%,97%{fill:#06b6d4}100%{fill:#00c07a}}
+@keyframes sh1flow{to{stroke-dashoffset:-28}}
+@keyframes sh1pulse{0%{opacity:.9;transform:scale(.35)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes sh1tap{0%,15%{transform:translate(-46px,18px) rotate(-14deg)}40%,70%{transform:translate(0,0) rotate(-8deg)}100%{transform:translate(-46px,18px) rotate(-14deg)}}
+@keyframes sh1ok{0%,38%{opacity:0}45%,72%{opacity:1}80%,100%{opacity:0}}
+@keyframes sh1lit{0%,10%{stroke:#334155}30%,100%{stroke:#00c07a}}
+@keyframes sh1belt{to{transform:translateX(calc(-50% - 10px))}}
+.sh1-track{animation:sh1belt 40s linear infinite}
+.sh1-belt:hover .sh1-track{animation-play-state:paused}
+.sh1-card{transition:transform .3s,box-shadow .3s}
+.sh1-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -20px rgba(15,23,42,.35)}
+.sh1-spec{transition:background .2s}
+.sh1-spec:hover{background:#f0fdf8 !important}
+@media (prefers-reduced-motion: reduce){.sh1-fx *,.sh1-track{animation:none !important}}
+`
+function LedFx() {
+  return (
+    <svg viewBox="0 0 280 150" width="100%" height="100%" className="sh1-fx" aria-hidden="true">
+      <ellipse cx="140" cy="78" rx="100" ry="46" style={{ animation: 'sh1glow 8s infinite' }} opacity=".18" filter="url(#sh1b)" />
+      <defs><filter id="sh1b"><feGaussianBlur stdDeviation="14" /></filter></defs>
+      <rect x="62" y="30" width="156" height="98" rx="12" fill="#0f172a" strokeWidth="5" style={{ animation: 'sh1ring 8s infinite' }} />
+      <rect x="72" y="40" width="136" height="78" rx="5" fill="#1e293b" />
+      <rect x="80" y="50" width="44" height="7" rx="2" fill="#64748b" />
+      <rect x="80" y="62" width="30" height="9" rx="4.5" style={{ animation: 'sh1glow 8s infinite' }} />
+      <rect x="132" y="50" width="68" height="58" rx="4" fill="#334155" />
+      <rect x="80" y="96" width="36" height="8" rx="2" fill="#94a3b8" />
+    </svg>
+  )
+}
+function PoeFx() {
+  return (
+    <svg viewBox="0 0 280 150" width="100%" height="100%" className="sh1-fx" aria-hidden="true">
+      <rect x="18" y="58" width="72" height="34" rx="6" fill="#1e293b" stroke="#334155" />
+      {[0, 1, 2, 3].map(i => <rect key={i} x={26 + i * 15} y="66" width="11" height="9" rx="1.5" fill="#0b1220" stroke="#475569" strokeWidth=".8" />)}
+      <circle cx="74" cy="84" r="2.4" fill="#00c07a" />
+      <text x="54" y="108" textAnchor="middle" fontSize="9" fontWeight="700" fill="#64748b" fontFamily="Inter,sans-serif">PoE SWITCH</text>
+      <path d="M68 70 C 120 20, 150 130, 190 75" fill="none" stroke="#cbd5e1" strokeWidth="6" strokeLinecap="round" />
+      <path d="M68 70 C 120 20, 150 130, 190 75" fill="none" stroke="#00c07a" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="6 8" style={{ animation: 'sh1flow 0.9s linear infinite' }} />
+      <rect x="186" y="44" width="78" height="56" rx="8" fill="#0f172a" stroke="#00c07a" strokeWidth="3" />
+      <rect x="193" y="51" width="64" height="42" rx="3" fill="#1e293b" />
+      <text x="225" y="76" textAnchor="middle" fontSize="10" fontWeight="800" fill="#00c07a" fontFamily="Inter,sans-serif">ON</text>
+      <text x="225" y="118" textAnchor="middle" fontSize="9" fontWeight="700" fill="#64748b" fontFamily="Inter,sans-serif">1 × CAT6</text>
+    </svg>
+  )
+}
+function NfcFx() {
+  return (
+    <svg viewBox="0 0 280 150" width="100%" height="100%" className="sh1-fx" aria-hidden="true">
+      <rect x="96" y="22" width="150" height="104" rx="12" fill="#0f172a" strokeWidth="4" style={{ animation: 'sh1lit 4s infinite' }} />
+      <rect x="106" y="32" width="130" height="84" rx="5" fill="#1e293b" />
+      <g style={{ transformOrigin: '150px 82px' }}>
+        {[0, 1.3, 2.6].map(d => <circle key={d} cx="150" cy="82" r="22" fill="none" stroke="#00c07a" strokeWidth="2" style={{ transformOrigin: '150px 82px', animation: `sh1pulse 4s ${d * 0.5}s infinite` }} />)}
+      </g>
+      <g style={{ animation: 'sh1ok 4s infinite' }}>
+        <circle cx="200" cy="56" r="13" fill="#00c07a" />
+        <path d="M193 56l5 5 9-10" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="200" y="88" textAnchor="middle" fontSize="10" fontWeight="800" fill="#fff" fontFamily="Inter,sans-serif">Checked in</text>
+      </g>
+      <g style={{ transformOrigin: '150px 82px', animation: 'sh1tap 4s ease-in-out infinite' }}>
+        <rect x="112" y="64" width="62" height="40" rx="6" fill="url(#sh1card)" />
+        <text x="120" y="80" fontSize="8" fontWeight="800" fill="#fff" fontFamily="Inter,sans-serif" letterSpacing=".6">SPACIOHUB</text>
+        <text x="120" y="92" fontSize="7" fill="rgba(255,255,255,.8)" fontFamily="Inter,sans-serif">Staff badge</text>
+      </g>
+      <defs><linearGradient id="sh1card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#00c07a" /><stop offset="1" stopColor="#0F799B" /></linearGradient></defs>
+    </svg>
+  )
+}
+const FX = { 'LED status bar': LedFx, 'Power over Ethernet': PoeFx, 'NFC, RFID & scan to book': NfcFx }
+
+const SPEC_GROUPS = [
+  { title: 'Display', icon: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>, keys: ['Display', 'Touch', 'Brightness'] },
+  { title: 'Performance', icon: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>, keys: ['Processor', 'Memory / Storage', 'OS', 'Camera'] },
+  { title: 'Connectivity', icon: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>, keys: ['NFC / RFID', 'Wireless', 'Ethernet', 'Power'] },
+  { title: 'Build', icon: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>, keys: ['Mounting', 'Colour', 'Dimensions', 'Compliance', 'Manufacturer'] },
+]
+
 function ExplodedView() {
   const [open, setOpen] = useState(false)
   const [auto, setAuto] = useState(true)
@@ -141,16 +217,16 @@ function ExplodedView() {
   const gap = 70
   const layerStyle = z => ({ position: 'absolute', inset: 0, transform: `translateZ(${open ? z * gap : z * 2}px)`, transition: 'transform 1.2s cubic-bezier(.2,.8,.2,1)' })
   return (
-    <section style={{ background: '#fff', padding: '72px 0', borderBottom: '1px solid #e2e8f0', overflow: 'hidden' }}>
+    <section style={{ background: '#fff', padding: '96px 0 72px', borderBottom: '1px solid #e2e8f0', overflow: 'hidden' }}>
       <div className="container">
         <div className="grid grid-cols-1 md:grid-cols-3" style={{ gap: 32, alignItems: 'center' }}>
           <div>
             <span className="tag reveal">Inside the panel</span>
-            <h2 className="h2 reveal" style={{ marginBottom: 20 }}>Four layers, <span style={{ ...GRAD, fontWeight: 900 }}>22 mm deep</span></h2>
+            <h2 className="h2 reveal" style={{ marginBottom: 20 }}>Three layers. <span style={{ ...GRAD, fontWeight: 900, whiteSpace: 'nowrap' }}>22 mm deep.</span></h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {LAYERS.map((l, n) => (
                 <div key={l.key} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '10px 12px', borderRadius: 10, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
-                  <span style={{ flex: 'none', width: 22, height: 22, borderRadius: 6, background: l.key === 'ring' ? '#00c07a' : '#0f172a', color: '#fff', fontSize: 12, fontWeight: 800, display: 'grid', placeItems: 'center' }}>{n + 1}</span>
+                  <span style={{ flex: 'none', width: 22, height: 22, borderRadius: 6, background: '#0f172a', color: '#fff', fontSize: 12, fontWeight: 800, display: 'grid', placeItems: 'center' }}>{n + 1}</span>
                   <span><span style={{ display: 'block', fontSize: 14, fontWeight: 700, color: '#0f172a' }}>{l.label}</span><span style={{ fontSize: 12, color: '#64748b' }}>{l.sub}</span></span>
                 </div>
               ))}
@@ -158,11 +234,11 @@ function ExplodedView() {
             <button type="button" className="btn btn-outline" onClick={() => { setAuto(false); setOpen(o => !o) }} style={{ marginTop: 18 }}>{open ? 'Assemble' : 'Take it apart'}</button>
           </div>
           <div ref={ref} style={{ gridColumn: 'span 2', position: 'relative', aspectRatio: '1311/871', maxWidth: '100%', perspective: 2200 }} aria-label="Exploded view of SpacioHub One" role="img">
-            <div style={{ position: 'absolute', inset: '6% 10%', transformStyle: 'preserve-3d', transform: open ? 'rotateX(55deg) rotateZ(-32deg) scale(.82)' : 'rotateX(0) rotateZ(0) scale(1)', transition: 'transform 1.2s cubic-bezier(.2,.8,.2,1)' }}>
+            <div style={{ position: 'absolute', inset: '6% 10%', transformStyle: 'preserve-3d', transform: open ? 'rotateX(55deg) rotateZ(-32deg) scale(.74)' : 'rotateX(0) rotateZ(0) scale(1)', transition: 'transform 1.2s cubic-bezier(.2,.8,.2,1)' }}>
               <img src={E + 'back.webp'} alt="" style={{ ...layerStyle(0), width: '100%', height: '100%', filter: 'drop-shadow(0 30px 30px rgba(15,23,42,.25))' }} />
-              <img src={E + 'frame.webp'} alt="" style={{ ...layerStyle(1), width: '100%', height: '100%' }} />
-              <div style={{ ...layerStyle(2), background: '#00c07a', WebkitMaskImage: `url(${E}ring.png)`, maskImage: `url(${E}ring.png)`, WebkitMaskSize: '100% 100%', maskSize: '100% 100%', filter: 'drop-shadow(0 0 12px rgba(0,192,122,.8))' }} />
-              <img src={E + 'screen.webp'} alt="" style={{ ...layerStyle(3), width: '100%', height: '100%' }} />
+              <img src={E + 'screen.webp'} alt="" style={{ ...layerStyle(1), width: '100%', height: '100%' }} />
+              <img src={E + 'frame.webp'} alt="" style={{ ...layerStyle(2), width: '100%', height: '100%' }} />
+              <div style={{ ...layerStyle(2), background: '#ef4444', WebkitMaskImage: `url(${E}ring.png)`, maskImage: `url(${E}ring.png)`, WebkitMaskSize: '100% 100%', maskSize: '100% 100%', filter: 'drop-shadow(0 0 12px rgba(239,68,68,.8))' }} />
             </div>
           </div>
         </div>
@@ -171,52 +247,8 @@ function ExplodedView() {
   )
 }
 
-function QuoteForm() {
-  const [f, setF] = useState({ name: '', company: '', email: '', phone: '', country: '', qty: '', message: '' })
-  const [state, setState] = useState('idle')
-  const set = (k, v) => setF(p => ({ ...p, [k]: v }))
-  const submit = async e => {
-    e.preventDefault()
-    setState('sending')
-    const d = new FormData()
-    d.append('xnQsjsdp', ZOHO_FORM_ID); d.append('xmIwtLD', ZOHO_OWNER); d.append('actionType', 'TGVhZHM=')
-    d.append('Last Name', f.name); d.append('Email', f.email); d.append('Phone', f.phone); d.append('Company', f.company)
-    d.append('Description', `Hardware quote: SpacioHub One (SPH-ONE-10)\nPanels: ${f.qty || 'n/a'}\nCountry: ${f.country || 'n/a'}\n\n${f.message}`)
-    d.append('aG9uZXlwb3Q', '')
-    try { await fetch(ZOHO_ENDPOINT, { method: 'POST', body: d, mode: 'no-cors' }); setState('sent') }
-    catch { setState('error') }
-  }
-  if (state === 'sent') return (
-    <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: 14, padding: 32, textAlign: 'center' }}>
-      <h3 style={{ fontSize: 20, fontWeight: 800, color: '#0f172a', marginBottom: 8 }}>Request received</h3>
-      <p className="body">We'll send pricing for SpacioHub One within one working day.</p>
-    </div>
-  )
-  return (
-    <form onSubmit={submit} className="card" style={{ padding: 32 }}>
-      <div className="grid grid-cols-1 md:grid-cols-2" style={{ columnGap: 14 }}>
-        <div className="form-group"><label htmlFor="q-name">FULL NAME *</label><input id="q-name" required value={f.name} onChange={e => set('name', e.target.value)} placeholder="Alex Johnson" /></div>
-        <div className="form-group"><label htmlFor="q-company">COMPANY *</label><input id="q-company" required value={f.company} onChange={e => set('company', e.target.value)} placeholder="Acme Corp" /></div>
-        <div className="form-group"><label htmlFor="q-email">EMAIL *</label><input id="q-email" type="email" required value={f.email} onChange={e => set('email', e.target.value)} placeholder="alex@company.com" /></div>
-        <div className="form-group"><label htmlFor="q-phone">PHONE</label><input id="q-phone" type="tel" value={f.phone} onChange={e => set('phone', e.target.value)} placeholder="+971 50 000 0000" /></div>
-        <div className="form-group"><label htmlFor="q-country">COUNTRY *</label>
-          <select id="q-country" required value={f.country} onChange={e => set('country', e.target.value)}>
-            <option value="" disabled>Select country</option>
-            {['United Arab Emirates','Saudi Arabia','Qatar','Kuwait','Bahrain','Oman','Nigeria','Kenya','Egypt','South Africa','Other'].map(c => <option key={c}>{c}</option>)}
-          </select>
-        </div>
-        <div className="form-group"><label htmlFor="q-qty">NUMBER OF PANELS</label><input id="q-qty" type="number" min="1" value={f.qty} onChange={e => set('qty', e.target.value)} placeholder="10" /></div>
-      </div>
-      <div className="form-group"><label htmlFor="q-msg">ABOUT YOUR ROOMS</label><textarea id="q-msg" rows={4} value={f.message} onChange={e => set('message', e.target.value)} placeholder="e.g. 12 meeting rooms over two floors, PoE switches already installed" /></div>
-      {state === 'error' && <p style={{ color: '#dc2626', fontSize: 13, marginBottom: 12 }}>Something went wrong. Email us at contact@spaciohub.com.</p>}
-      <button type="submit" className="btn btn-primary btn-lg" disabled={state === 'sending'} style={{ width: '100%', justifyContent: 'center' }}>
-        {state === 'sending' ? 'Sending…' : 'Request a quote'} <Arrow />
-      </button>
-    </form>
-  )
-}
-
 export default function SpacioHubOne() {
+  const { openModal } = useModal()
   const [active, setActive] = useState(0)
   const g = GALLERY[active]
 
@@ -230,8 +262,13 @@ export default function SpacioHubOne() {
       <main style={{ paddingTop: 64, fontFamily: 'Inter,sans-serif' }}>
 
         {/* ── Hero: copy + key specs | 3D clip ───────────────── */}
-        <section style={{ background: 'linear-gradient(170deg,#f0fdf8 0%,#fff 55%,#f8fafc 100%)', padding: '72px 0 64px', borderBottom: '1px solid #e2e8f0' }}>
-          <div className="container">
+        <section style={{ position: 'relative', overflow: 'hidden', background: 'linear-gradient(170deg,#f0fdf8 0%,#fff 55%,#f8fafc 100%)', padding: '72px 0 64px', borderBottom: '1px solid #e2e8f0' }}>
+          <video autoPlay muted loop playsInline poster={A + 'hero-bg-poster.jpg'} aria-hidden="true"
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}>
+            <source src={A + 'hero-bg.mp4'} type="video/mp4" />
+          </video>
+          <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.86) 45%,rgba(255,255,255,.55) 100%)' }} />
+          <div className="container" style={{ position: 'relative' }}>
             <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 48, alignItems: 'center' }}>
               <div>
                 <span className="tag animate-fade-up">Hardware · SPH-ONE-10</span>
@@ -269,16 +306,19 @@ export default function SpacioHubOne() {
         <PanelViewer3D />
 
         {/* ── Three features side by side ────────────────────── */}
+        <style>{FX_CSS}</style>
         <section style={{ padding: '72px 0', background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
           <div className="container">
             <div style={{ textAlign: 'center', marginBottom: 36 }}>
               <span className="tag reveal">Built for the door</span>
               <h2 className="h2 reveal">Everything a <span style={{ ...GRAD, fontWeight: 900 }}>room panel needs</span></h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3" style={{ gap: 20 }}>
-              {FEATURES.map(ft => (
-                <div key={ft.tag} className="card reveal" style={{ padding: 0, overflow: 'hidden' }}>
-                                    <div style={{ padding: 24 }}>
+            <div className="sh1-belt" style={{ overflow: 'hidden', WebkitMaskImage: 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)', maskImage: 'linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)' }}>
+              <div className="sh1-track" style={{ display: 'flex', gap: 20, width: 'max-content', padding: '8px 0 16px' }}>
+              {[...FEATURES, ...FEATURES, ...FEATURES, ...FEATURES].map((ft, n) => (
+                <div key={ft.tag + n} className="card sh1-card" aria-hidden={n >= FEATURES.length} style={{ padding: 0, overflow: 'hidden', flex: '0 0 340px' }}>
+                  <div style={{ height: 150, background: 'linear-gradient(160deg,#f0fdf8,#eef2f7)', borderBottom: '1px solid #e2e8f0' }}>{React.createElement(FX[ft.tag])}</div>
+                  <div style={{ padding: 24 }}>
                     <span className="tag" style={{ marginBottom: 8 }}>{ft.tag}</span>
                     <h3 style={{ fontSize: 20, fontWeight: 800, letterSpacing: -0.5, color: '#0f172a', marginBottom: 8 }}>{ft.title}</h3>
                     <p className="body" style={{ fontSize: 14, marginBottom: 14 }}>{ft.text}</p>
@@ -288,6 +328,7 @@ export default function SpacioHubOne() {
                   </div>
                 </div>
               ))}
+              </div>
             </div>
           </div>
         </section>
@@ -314,11 +355,16 @@ export default function SpacioHubOne() {
                 </div>
               </div>
               <div style={{ minWidth: 0 }}>
-                <div style={{ border: '1px solid #e2e8f0', borderRadius: 14, overflow: 'hidden' }}>
-                  {SPECS.map(([k, v], i) => (
-                    <div key={k} style={{ display: 'grid', gridTemplateColumns: '38% 1fr', gap: 12, background: i % 2 ? '#fff' : '#f8fafc', padding: '11px 18px', borderTop: i ? '1px solid #f1f5f9' : 'none' }}>
-                      <div style={{ fontSize: 13, fontWeight: 600, color: '#64748b' }}>{k}</div>
-                      <div style={{ fontSize: 14, fontWeight: 500, color: '#0f172a' }}>{v}</div>
+                <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 12 }}>
+                  {SPEC_GROUPS.map(gp => (
+                    <div key={gp.title} className="reveal" style={{ border: '1px solid #e2e8f0', borderRadius: 14, overflow: 'hidden', background: '#fff' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: 'linear-gradient(135deg,#ecfdf5,#eff6ff)', color: '#0F799B', fontSize: 12, fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase' }}>{gp.icon}{gp.title}</div>
+                      {SPECS.filter(([k]) => gp.keys.includes(k)).map(([k, v]) => (
+                        <div key={k} className="sh1-spec" style={{ padding: '9px 14px', borderTop: '1px solid #f1f5f9', background: '#fff' }}>
+                          <div style={{ fontSize: 11, fontWeight: 600, color: '#94a3b8' }}>{k}</div>
+                          <div style={{ fontSize: 14, fontWeight: 600, color: '#0f172a' }}>{v}</div>
+                        </div>
+                      ))}
                     </div>
                   ))}
                 </div>
@@ -335,22 +381,31 @@ export default function SpacioHubOne() {
           </div>
         </section>
 
-        {/* ── Quote: copy | form ─────────────────────────────── */}
-        <section id="quote" style={{ padding: '72px 0', background: 'linear-gradient(170deg,#f0fdf8,#fff 60%)', scrollMarginTop: 64 }}>
-          <div className="container">
-            <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 48, alignItems: 'start' }}>
+        {/* ── Quote CTA: copy + panel | form ─────────────────── */}
+        <section id="quote" style={{ position: 'relative', overflow: 'hidden', padding: '80px 0', background: 'linear-gradient(150deg,#06121f 0%,#0b2a3a 55%,#063a33 100%)', scrollMarginTop: 64 }}>
+          <div aria-hidden="true" style={{ position: 'absolute', width: 520, height: 520, left: -120, bottom: -220, background: '#00c07a', filter: 'blur(140px)', opacity: 0.25, borderRadius: '50%' }} />
+          <div aria-hidden="true" style={{ position: 'absolute', width: 420, height: 420, right: -100, top: -160, background: '#0F799B', filter: 'blur(140px)', opacity: 0.3, borderRadius: '50%' }} />
+          <div className="container" style={{ position: 'relative' }}>
+            <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 48, alignItems: 'center' }}>
               <div>
-                <span className="tag reveal">Request a quote</span>
-                <h2 className="h2 reveal" style={{ marginBottom: 14 }}>Kit out every <span style={{ ...GRAD, fontWeight: 900 }}>meeting room</span></h2>
-                <p className="lead reveal" style={{ marginBottom: 24 }}>Tell us how many rooms you have and where. We'll send panel pricing, a SpacioHub plan and installation options for the UAE, GCC and Africa.</p>
-                <div className="check-list reveal">
+                <span className="tag reveal" style={{ color: '#3ee0a2' }}>Request a quote</span>
+                <h2 className="h2 reveal" style={{ color: '#fff', marginBottom: 14 }}>Kit out every <span style={{ ...GRAD, fontWeight: 900 }}>meeting room</span></h2>
+                <p className="reveal" style={{ fontSize: 17, lineHeight: 1.7, color: 'rgba(255,255,255,0.72)', marginBottom: 22 }}>Tell us how many rooms you have and where. We'll send panel pricing, a SpacioHub plan and installation options for the UAE, GCC and Africa.</p>
+                <div className="reveal" style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 28 }}>
                   {['Panel pricing and a SpacioHub plan in one quote', 'Works with your existing PoE switches', 'Runs the SpacioHub door display out of the box'].map(p => (
-                    <div key={p} className="check-item"><span className="check-ic"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6l2.5 2.5 4.5-5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span className="check-text">{p}</span></div>
+                    <div key={p} className="check-item"><span className="check-ic"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6l2.5 2.5 4.5-5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span className="check-text" style={{ color: 'rgba(255,255,255,0.85)' }}>{p}</span></div>
                   ))}
                 </div>
-                <p className="body reveal" style={{ marginTop: 24 }}>Already have tablets? The same display runs on any iPad or Android tablet. <Link to="/platform/door-display" style={{ color: '#00c07a', fontWeight: 600, textDecoration: 'none' }}>See Door Display →</Link></p>
+                <div className="reveal" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                  <button type="button" onClick={openModal} className="btn btn-primary btn-lg" style={{ boxShadow: '0 8px 28px rgba(0,192,122,0.35)' }}>Request a quote <Arrow /></button>
+                  <Link to="/contact" className="btn btn-lg" style={{ color: '#fff', border: '1.5px solid rgba(255,255,255,0.35)', background: 'rgba(255,255,255,0.06)', textDecoration: 'none' }}>Talk to sales</Link>
+                </div>
+                <p className="reveal" style={{ marginTop: 22, fontSize: 14, color: 'rgba(255,255,255,0.6)' }}>Already have tablets? The same display runs on any iPad or Android tablet. <Link to="/platform/door-display" style={{ color: '#3ee0a2', fontWeight: 600, textDecoration: 'none' }}>See Door Display →</Link></p>
               </div>
-              <div className="reveal"><QuoteForm /></div>
+              <div className="reveal" style={{ position: 'relative' }}>
+                <div aria-hidden="true" style={{ position: 'absolute', inset: '15% 10%', background: '#00c07a', filter: 'blur(70px)', opacity: 0.35, borderRadius: '50%' }} />
+                <img src={R + 'angle-left-free.webp'} alt="SpacioHub One showing a free room with its green light bar" loading="lazy" width="1600" height="1200" style={{ position: 'relative', width: '100%', height: 'auto', display: 'block', filter: 'drop-shadow(0 30px 40px rgba(0,0,0,.45))' }} />
+              </div>
             </div>
           </div>
         </section>
