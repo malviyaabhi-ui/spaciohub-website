@@ -1,3 +1,7 @@
 {
+  "redirects": [
+    { "source": "/spaciohub-pad", "destination": "/hardware/spaciohub-one", "permanent": true },
+    { "source": "/spaciohub-pad/(.*)", "destination": "/hardware/spaciohub-one", "permanent": true }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
