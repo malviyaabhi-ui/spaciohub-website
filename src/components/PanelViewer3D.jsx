@@ -55,7 +55,7 @@ export default function PanelViewer3D() {
   })
 
   return (
-    <section style={{ background: 'linear-gradient(180deg,#060d0b,#0b1220)', padding: '96px 0', overflow: 'hidden' }}>
+    <section id="3d" style={{ background: 'linear-gradient(180deg,#060d0b,#0b1220)', padding: '96px 0', overflow: 'hidden', scrollMarginTop: 64 }}>
       <div className="container">
         <div style={{ textAlign: 'center', marginBottom: 40 }}>
           <span className="tag reveal" style={{ color: '#00c07a' }}>Interactive 3D</span>

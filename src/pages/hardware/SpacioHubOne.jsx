@@ -285,7 +285,7 @@ export default function SpacioHubOne() {
                 </p>
                 <div className="animate-fade-up delay-3" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                   <a href="#quote" className="btn btn-primary btn-lg" style={{ boxShadow: '0 8px 28px rgba(0,192,122,0.3)' }}>Request a quote <Arrow /></a>
-                  <a href="/spaciohub-pad/" className="btn btn-outline btn-lg">Explore it in 3D</a>
+                  <a href="#3d" className="btn btn-outline btn-lg">Explore it in 3D</a>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 animate-fade-up delay-4" style={{ gap: 12, marginTop: 32 }}>
                   {[['10.95"', '1920 × 1200', '#00c07a'], ['RK3576S', 'Android 14', '#3b82f6'], ['4+64 GB', 'RAM + storage', '#8b5cf6'], ['PoE', '48 V · one cable', '#f59e0b']].map(([v, l, c]) => (
