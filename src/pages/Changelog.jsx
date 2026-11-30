@@ -2,6 +2,10 @@ import React from 'react'
 import SEO from '../components/SEO'
 
 const UPDATES = [
+  { date: 'November 2026', version: 'v3.0', tag: 'Major', color: '#8b5cf6', bg: '#f5f3ff', items: ['SpacioHub app for iPhone and Android: book rooms, invite visitors and manage your workspace from your phone', 'Scan the code on a room door to check in, and take a visitor photo when you register them', 'Push reminders for meetings, booking changes and room orders', 'Unlock with Face ID, Touch ID or fingerprint', 'Mira, the AI assistant, built into the app and the web app', 'Delete your account yourself from the app or the web', 'SpacioHub One: our own 10.95" door panel with an RGB LED status bar, NFC & RFID, camera and PoE', 'Door display: new VIP Meeting, Do Not Disturb, Reserved and Under Maintenance statuses', 'Protected VIP meetings that only attendees can end', 'Emergency broadcast to every door display'] },
+  { date: 'September 2026', version: 'v2.7', tag: 'Improved', color: '#3b82f6', bg: '#eff6ff', items: ['Account deletion page: bookings and visitor records are anonymised, not deleted'] },
+  { date: 'May 2026', version: 'v2.6', tag: 'Improved', color: '#3b82f6', bg: '#eff6ff', items: ['Sign-in moved to auth.spaciohub.com'] },
+  { date: 'April 2026', version: 'v2.5', tag: 'New', color: '#00c07a', bg: '#ecfdf5', items: ['Digital Signage: playlists, schedules and emergency alerts', 'Energy Dashboard', 'On-premises deployment option', 'Security page with the licensing model', 'Live demo tab in the Request Demo window', 'Help Centre moved to go.spaciohub.com/Help'] },
   { date: 'March 2026', version: 'v2.4', tag: 'New', color: '#00c07a', bg: '#ecfdf5', items: ['AI Room Booker — book rooms in plain language', 'Integrations page with falling logo hero animation', 'Plan Finder quiz on Pricing page', 'Mobile-responsive design across all pages'] },
   { date: 'February 2026', version: 'v2.3', tag: 'Improved', color: '#3b82f6', bg: '#eff6ff', items: ['Door Display page — full interactive tablet demo', 'Analytics page with weekly report mockup', 'Pricing table redesign with sticky header', 'SEO meta tags on all pages'] },
   { date: 'January 2026', version: 'v2.2', tag: 'New', color: '#00c07a', bg: '#ecfdf5', items: ['Visitor Management — interactive 3-screen kiosk demo', 'Use case pages — Corporate, Coworking, Hotels, Resellers', 'Nav mega menu with spotlight cards', 'Google Calendar & Microsoft 365 two-way sync'] },
@@ -30,6 +34,28 @@ export default function Changelog() {
         </section>
         <section style={{ padding: '64px 0', background: '#f8fafc' }}>
           <div className="container" style={{ maxWidth: 720, margin: '0 auto' }}>
+            {/* Highlight: end-user mobile apps, November 2026 */}
+            <div style={{ position: 'relative', overflow: 'hidden', borderRadius: 20, padding: '28px 28px 26px', marginBottom: 48, background: 'linear-gradient(135deg,#0b2a3a 0%,#0F799B 55%,#00c07a 100%)', boxShadow: '0 24px 60px -24px rgba(15,121,155,0.55)' }}>
+              <div aria-hidden="true" style={{ position: 'absolute', right: -60, top: -60, width: 220, height: 220, borderRadius: '50%', background: 'rgba(255,255,255,0.10)' }} />
+              <div style={{ position: 'relative', display: 'flex', gap: 20, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+                <div style={{ flex: 'none', width: 56, height: 56, borderRadius: 16, background: 'rgba(255,255,255,0.15)', display: 'grid', placeItems: 'center' }}>
+                  <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+                </div>
+                <div style={{ flex: 1, minWidth: 220 }}>
+                  <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginBottom: 8 }}>
+                    <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#0b2a3a', background: '#fff', padding: '3px 10px', borderRadius: 100 }}>New · November 2026</span>
+                    <span style={{ fontSize: 12, fontWeight: 600, color: 'rgba(255,255,255,0.8)' }}>v3.0</span>
+                  </div>
+                  <h2 style={{ fontSize: 'clamp(22px,3vw,28px)', fontWeight: 900, letterSpacing: '-0.5px', lineHeight: 1.2, color: '#fff', margin: '0 0 8px' }}>SpacioHub is now on iPhone and Android</h2>
+                  <p style={{ fontSize: 15, lineHeight: 1.6, color: 'rgba(255,255,255,0.85)', margin: '0 0 16px' }}>Book rooms, check in at the door, invite visitors and ask Mira, all from your phone. Get it on the App Store and Google Play.</p>
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                    {['App Store', 'Google Play', 'Mira AI', 'Push reminders', 'Face ID & fingerprint'].map(t => (
+                      <span key={t} style={{ fontSize: 12, fontWeight: 600, color: '#fff', background: 'rgba(255,255,255,0.14)', border: '1px solid rgba(255,255,255,0.25)', padding: '4px 10px', borderRadius: 100 }}>{t}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
             {UPDATES.map((u, i) => (
               <div key={u.version} style={{ display: 'flex', gap: 24, marginBottom: 40 }}>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
