@@ -69,10 +69,9 @@ const USE_CASES = [
   { icon: UC_ICONS.corporate, title: 'Government & Enterprise', desc: 'On-premises deployment for organisations that need data to stay inside their own walls.', href: '/on-premises', accent: '#00c07a' },
 ]
 
-const TESTIMONIALS = [
-  { quote: "SpacioHub completely eliminated the 'is this room free?' confusion in our office. Setup took less than a day -- everyone loves it.", name: 'Aarav Mehta', role: 'Head of Operations, Nexum Technologies', avatar: 'AM', color: '#00c07a' },
-  { quote: "The door display panels are a game-changer. Our clients see a professional check-in experience from the moment they walk in.", name: 'Fatima Al Rashidi', role: 'Facilities Manager, Dubai Coworking Hub', avatar: 'FA', color: '#3b82f6' },
-  { quote: "Analytics revealed we were overbooked on two floors and underusing three others. We reconfigured within a week. Incredible ROI.", name: 'James Okonkwo', role: 'CTO, Meridian Group', avatar: 'JO', color: '#8b5cf6' },
+const CUSTOMERS = [
+  { name: 'Uganda Hotel', sector: 'Hospitality', country: 'Uganda', mono: 'UH', grad: 'linear-gradient(135deg,#f59e0b,#ef4444)' },
+  { name: 'CSQ HQ', sector: 'Headquarters', country: 'Ghana', mono: 'CSQ', grad: 'linear-gradient(135deg,#0F799B,#00c07a)' },
 ]
 
 const STEPS = [
@@ -662,31 +661,42 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TESTIMONIALS -- new */}
-      <section style={{ padding: '80px 0', background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <span className="tag reveal">Customer Stories</span>
-            <h2 className="h2 reveal">Loved by <span style={{ background:'linear-gradient(135deg,#00c07a,#0F799B)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text', fontWeight:900 }}>workplace teams</span></h2>
+      {/* CUSTOMERS */}
+      <section style={{ padding: '64px 0', background: 'linear-gradient(160deg,#061a26,#0b2a3a 60%,#0d3b4f)', color: '#fff', overflow: 'hidden' }}>
+        <div className="container grid grid-cols-1 md:grid-cols-2" style={{ gap: 36, alignItems: 'center' }}>
+          <div className="reveal" style={{ minWidth: 0 }}>
+            <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: '.14em', textTransform: 'uppercase', color: '#5eead4' }}>Customers</span>
+            <h2 style={{ fontSize: 'clamp(28px,3.6vw,42px)', fontWeight: 900, letterSpacing: '-1px', lineHeight: 1.08, margin: '10px 0 12px' }}>Running in workplaces <span style={{ background: 'linear-gradient(90deg,#5eead4,#00e08f)', WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>across Africa</span></h2>
+            <p style={{ fontSize: 16, lineHeight: 1.6, color: 'rgba(255,255,255,.78)', margin: 0, maxWidth: 440 }}>From hotels to company headquarters, teams book rooms, check in at the door and welcome visitors with SpacioHub.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3" style={{gap: 20}}>
-            {TESTIMONIALS.map((t, i) => (
-              <div key={t.name} className="card reveal" style={{ animationDelay: `${i*0.12}s`, display: 'flex', flexDirection: 'column' }}>
-                <div style={{ display: 'flex', gap: 2, marginBottom: 16 }}>
-                  {[...Array(5)].map((_,si) => <span key={si} style={{ color: '#fbbf24', fontSize: 14 }}>★</span>)}
-                </div>
-                <p style={{ fontSize: 14, color: '#374151', lineHeight: 1.75, fontStyle: 'italic', flex: 1, marginBottom: 20 }}>"{t.quote}"</p>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, paddingTop: 16, borderTop: '1px solid #f1f5f9' }}>
-                  <div style={{ width: 38, height: 38, borderRadius: '50%', background: t.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: '#fff', flexShrink: 0 }}>{t.avatar}</div>
-                  <div>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: '#0f172a' }}>{t.name}</div>
-                    <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 1 }}>{t.role}</div>
-                  </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: 14 }}>
+            {CUSTOMERS.map((c, i) => (
+              <div key={c.name} className="reveal sh-cust" style={{ animationDelay: `${i * 0.12}s` }}>
+                <div style={{ width: 52, height: 52, borderRadius: 14, background: c.grad, display: 'grid', placeItems: 'center', fontSize: c.mono.length > 2 ? 14 : 17, fontWeight: 900, letterSpacing: '.02em', boxShadow: '0 12px 28px -10px rgba(0,0,0,.5)' }}>{c.mono}</div>
+                <div style={{ fontSize: 18, fontWeight: 800, marginTop: 16 }}>{c.name}</div>
+                <div style={{ fontSize: 13, color: 'rgba(255,255,255,.65)', marginTop: 2 }}>{c.sector}</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 14, fontSize: 12.5, fontWeight: 600, color: '#5eead4' }}>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                  {c.country}
                 </div>
               </div>
             ))}
+            <button type="button" onClick={openModal} className="reveal sh-cust sh-cust-cta">
+              <div style={{ width: 52, height: 52, borderRadius: 14, border: '1.5px dashed rgba(255,255,255,.4)', display: 'grid', placeItems: 'center' }}>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </div>
+              <div style={{ textAlign: 'left' }}>
+                <div style={{ fontSize: 16, fontWeight: 800 }}>Your workplace next</div>
+                <div style={{ fontSize: 13, color: 'rgba(255,255,255,.65)', marginTop: 2 }}>Book a demo</div>
+              </div>
+            </button>
           </div>
         </div>
+        <style>{`
+          .sh-cust{position:relative;border-radius:18px;padding:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:transform .25s,background .25s,box-shadow .25s}
+          .sh-cust:hover{transform:translateY(-3px);background:rgba(255,255,255,.09);box-shadow:0 20px 40px -20px rgba(0,224,143,.45)}
+          .sh-cust-cta{grid-column:1/-1;display:flex;align-items:center;gap:14px;color:#fff;font:inherit;cursor:pointer;text-align:left;background:linear-gradient(90deg,rgba(0,192,122,.18),rgba(15,121,155,.18))}
+        `}</style>
       </section>
 
       {/* INTEGRATIONS HUB */}
