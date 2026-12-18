@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async'
+import { useLocation } from 'react-router-dom'
 
 const SITE = 'SpacioHub'
 const BASE_URL = 'https://www.spaciohub.com'
@@ -9,14 +10,17 @@ export default function SEO({
   title,
   description = DEFAULT_DESC,
   image = DEFAULT_IMAGE,
-  path = '',
+  path,
   type = 'website',
   noIndex = false,
 }) {
+  // Pages that don't pass a path still get their own address, not the home page's.
+  const { pathname } = useLocation()
+  // Many page titles already name SpacioHub; don't add it a second time.
   const fullTitle = title
-    ? `${title} | ${SITE}`
+    ? (title.includes(SITE) ? title : `${title} | ${SITE}`)
     : `${SITE} — Room Booking & Workspace Management Software | Dubai, UAE`
-  const url = `${BASE_URL}${path}`
+  const url = `${BASE_URL}${path ?? pathname}`
 
   return (
     <Helmet>
