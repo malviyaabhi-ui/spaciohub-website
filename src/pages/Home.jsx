@@ -385,16 +385,23 @@ export default function Home() {
           <p className="reveal" style={{ textAlign:'center', fontSize:12, fontWeight:700, color:'#94a3b8', textTransform:'uppercase', letterSpacing:'1px', marginBottom:28 }}>One login. Five powerful modules.</p>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             {[
-              { bg:'#ecfdf5', col:'#00c07a', name:'Room Booking',       desc:'Visual grid, AI, Zoom links' },
-              { bg:'#fef3c7', col:'#d97706', name:'Digital Signage',    desc:'Playlists, schedules, alerts' },
-              { bg:'#dbeafe', col:'#3b82f6', name:'Visitor Management', desc:'Kiosk, badges, notifications' },
-              { bg:'#fce7f3', col:'#ec4899', name:'Door Displays',      desc:'Live status, no login needed' },
-              { bg:'#ede9fe', col:'#8b5cf6', name:'Mira AI Booker',     desc:'Describe it, AI books it' },
+              { bg:'#ecfdf5', col:'#00c07a', name:'Room Booking',       desc:'Visual grid, AI, Zoom links',
+                icon: <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/></> },
+              { bg:'#fef3c7', col:'#d97706', name:'Digital Signage',    desc:'Playlists, schedules, alerts',
+                icon: <><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M10 8l5 2.5-5 2.5z"/><path d="M12 17v4M8 21h8"/></> },
+              { bg:'#dbeafe', col:'#3b82f6', name:'Visitor Management', desc:'Kiosk, badges, notifications',
+                icon: <><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></> },
+              { bg:'#fce7f3', col:'#ec4899', name:'Door Displays',      desc:'Live status, no login needed',
+                icon: <><rect x="6" y="2" width="12" height="20" rx="2"/><rect x="8.5" y="5" width="7" height="5" rx="1"/><path d="M9 14h6M9 17h4"/></> },
+              { bg:'#ede9fe', col:'#8b5cf6', name:'Mira AI Booker',     desc:'Describe it, AI books it',
+                icon: <><path d="M11 3l1.8 4.7L17.5 9.5l-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M18 14v6M15 17h6"/></> },
             ].map(p => (
               <div key={p.name} className="reveal" style={{ display:'flex', flexDirection:'column', alignItems:'center', textAlign:'center', padding:'20px 16px', borderRadius:16, border:'1px solid #f1f5f9', background:'#fafafa', transition:'all 0.2s' }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = p.col + '44'; e.currentTarget.style.background = '#fff'; e.currentTarget.style.transform = 'translateY(-3px)'; }}
                 onMouseLeave={e => { e.currentTarget.style.borderColor = '#f1f5f9'; e.currentTarget.style.background = '#fafafa'; e.currentTarget.style.transform = 'translateY(0)'; }}>
-                <div style={{ width:48, height:48, borderRadius:14, background:p.bg, marginBottom:12 }} />
+                <div style={{ width:48, height:48, borderRadius:14, background:p.bg, marginBottom:12, display:'flex', alignItems:'center', justifyContent:'center' }}>
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke={p.col} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{p.icon}</svg>
+                </div>
                 <div style={{ fontSize:13, fontWeight:700, color:'#0f172a', marginBottom:4 }}>{p.name}</div>
                 <div style={{ fontSize:11, color:'#94a3b8', lineHeight:1.5 }}>{p.desc}</div>
               </div>
@@ -411,7 +418,7 @@ export default function Home() {
               <span style={{ width:20,height:20,borderRadius:'50%',background:'#00c07a',display:'flex',alignItems:'center',justifyContent:'center',fontSize:10,color:'#fff',fontWeight:800 }}>✓</span>
               Board Room booked!
             </div>
-            <div className="float-badge animate-fade-up delay-6" style={{ position:'absolute', bottom:40, left:-10, zIndex:20, animation:'float 5s ease-in-out infinite 1.5s', fontSize:11 }}>
+            <div className="float-badge animate-fade-up delay-6" style={{ position:'absolute', bottom:-18, left:24, zIndex:20, animation:'float 5s ease-in-out infinite 1.5s', fontSize:11 }}>
               <span style={{ width:8,height:8,borderRadius:'50%',background:'#00c07a',display:'inline-block',animation:'pulse 2s infinite' }}/> Live · 94% utilised
             </div>
           <div className="reveal" style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 14, overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,0.07)' }}>
@@ -425,9 +432,9 @@ export default function Home() {
                   <img src={LOGO} alt="S" style={{ width: 26, height: 26, objectFit: 'contain' }} />
                   <div><div style={{ fontSize: 12, fontWeight: 600, color: '#334155' }}>SpacioHub</div><div style={{ fontSize: 10, color: '#94a3b8' }}>Acme Corp</div></div>
                 </div>
-                {[['📊','Dashboard',true],['📅','Book a Room'],['🚪','Rooms'],['📋','My Bookings'],['🖥️','Door Display'],['👥','Visitors'],['📈','Analytics'],['💡','AI Booker']].map(([ic, label, active]) => (
-                  <div key={label} style={{ padding: '7px 10px', borderRadius: 6, fontSize: 12, color: active ? '#00c07a' : '#94a3b8', background: active ? '#f0fdf8' : 'transparent', fontWeight: active ? 600 : 400, marginBottom: 1, display: 'flex', alignItems: 'center', gap: 7 }}>
-                    <span>{ic}</span>{label}
+                {[['Dashboard',true],['Book a Room'],['Rooms'],['My Bookings'],['Door Display'],['Visitors'],['Analytics'],['AI Booker']].map(([label, active]) => (
+                  <div key={label} style={{ padding: '7px 10px', borderRadius: 6, fontSize: 12, color: active ? '#00c07a' : '#94a3b8', background: active ? '#f0fdf8' : 'transparent', fontWeight: active ? 600 : 400, marginBottom: 1 }}>
+                    {label}
                   </div>
                 ))}
               </div>
@@ -478,7 +485,6 @@ export default function Home() {
               onMouseEnter={e=>{e.currentTarget.style.transform='translateY(-4px)';e.currentTarget.style.boxShadow='0 20px 60px rgba(0,192,122,0.15)'}}
               onMouseLeave={e=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='none'}}>
               <div style={{ position:'absolute',top:-30,right:-30,width:160,height:160,borderRadius:'50%',background:'radial-gradient(circle,rgba(0,192,122,0.15),transparent 70%)' }}/>
-              <div style={{ fontSize:36,marginBottom:20 }}>📅</div>
               <span style={{ fontSize:10,fontWeight:700,color:'#009960',letterSpacing:'1px',textTransform:'uppercase',marginBottom:10,background:'rgba(0,192,122,0.15)',padding:'3px 10px',borderRadius:100,display:'inline-block',width:'fit-content' }}>CORE</span>
               <h3 style={{ fontSize:20,fontWeight:800,color:'#0f172a',marginBottom:12,letterSpacing:-0.5 }}>Smart Room Booking</h3>
               <p style={{ fontSize:14,color:'#374151',lineHeight:1.7,flex:1 }}>Visual time grid, 15-min buffer, AI suggestions, booking tags, and Zoom auto-links on every booking.</p>
@@ -490,7 +496,6 @@ export default function Home() {
               onMouseEnter={e=>{e.currentTarget.style.transform='translateY(-4px)';e.currentTarget.style.boxShadow='0 20px 60px rgba(59,130,246,0.15)'}}
               onMouseLeave={e=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='none'}}>
               <div style={{ position:'absolute',top:-20,right:-20,width:130,height:130,borderRadius:'50%',background:'radial-gradient(circle,rgba(59,130,246,0.12),transparent 70%)' }}/>
-              <div style={{ fontSize:36,marginBottom:20 }}>🖥️</div>
               <span style={{ fontSize:10,fontWeight:700,color:'#2563eb',letterSpacing:'1px',textTransform:'uppercase',marginBottom:10,background:'rgba(59,130,246,0.12)',padding:'3px 10px',borderRadius:100,display:'inline-block',width:'fit-content' }}>HARDWARE</span>
               <h3 style={{ fontSize:20,fontWeight:800,color:'#0f172a',marginBottom:12,letterSpacing:-0.5 }}>Door Display Panel</h3>
               <p style={{ fontSize:14,color:'#374151',lineHeight:1.7,flex:1 }}>Real-time status on any tablet. Quick book, check-in, and guest booking -- no login required.</p>
@@ -502,7 +507,6 @@ export default function Home() {
               onMouseEnter={e=>{e.currentTarget.style.transform='translateY(-4px)';e.currentTarget.style.boxShadow='0 20px 60px rgba(0,0,0,0.25)'}}
               onMouseLeave={e=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='none'}}>
               <div style={{ position:'absolute',top:-40,right:-40,width:180,height:180,borderRadius:'50%',background:'radial-gradient(circle,rgba(0,192,122,0.15),transparent 70%)' }}/>
-              <div style={{ fontSize:36,marginBottom:20 }}>✨</div>
               <span style={{ fontSize:10,fontWeight:700,color:'#00c07a',letterSpacing:'1px',textTransform:'uppercase',marginBottom:10,background:'rgba(0,192,122,0.15)',padding:'3px 10px',borderRadius:100,display:'inline-block',width:'fit-content' }}>AI</span>
               <h3 style={{ fontSize:18,fontWeight:800,color:'#fff',marginBottom:10,letterSpacing:-0.5 }}>AI Room Booker</h3>
               <p style={{ fontSize:13,color:'#94a3b8',lineHeight:1.7,flex:1 }}>Describe what you need in plain language -- AI finds and books the perfect room instantly.</p>
@@ -544,9 +548,9 @@ export default function Home() {
               onMouseEnter={e=>{e.currentTarget.style.transform='translateY(-4px)';e.currentTarget.style.boxShadow='0 20px 60px rgba(236,72,153,0.12)'}}
               onMouseLeave={e=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='none'}}>
               <div style={{ display:'flex',alignItems:'center',gap:8,marginBottom:20 }}>
-                <div style={{ width:32,height:32,borderRadius:8,background:'#fff',border:'1px solid #fbcfe8',display:'flex',alignItems:'center',justifyContent:'center',fontSize:18 }}>📅</div>
+                <div style={{ width:32,height:32,borderRadius:8,background:'#fff',border:'1px solid #fbcfe8',display:'flex',alignItems:'center',justifyContent:'center' }}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ec4899" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
                 <div style={{ display:'flex',gap:3 }}>{[0,1,2].map(i=><div key={i} style={{ width:5,height:5,borderRadius:'50%',background:'#ec4899',opacity:0.3+i*0.3,animation:`pulse ${1+i*0.3}s infinite` }}/>)}</div>
-                <div style={{ width:32,height:32,borderRadius:8,background:'#fff',border:'1px solid #fbcfe8',display:'flex',alignItems:'center',justifyContent:'center',fontSize:18 }}>📆</div>
+                <div style={{ width:32,height:32,borderRadius:8,background:'#fff',border:'1px solid #fbcfe8',display:'flex',alignItems:'center',justifyContent:'center' }}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ec4899" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/></svg></div>
               </div>
               <span style={{ fontSize:10,fontWeight:700,color:'#be185d',letterSpacing:'1px',textTransform:'uppercase',marginBottom:10,background:'rgba(236,72,153,0.1)',padding:'3px 10px',borderRadius:100,display:'inline-block',width:'fit-content' }}>INTEGRATION</span>
               <h3 style={{ fontSize:18,fontWeight:800,color:'#0f172a',marginBottom:8,letterSpacing:-0.5 }}>Calendar & iCal</h3>

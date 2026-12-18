@@ -24,6 +24,9 @@ body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--b
 .delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}
 .delay-4{animation-delay:.4s}.delay-5{animation-delay:.5s}.delay-6{animation-delay:.6s}
 
+/* Small floating notes on the home page product screenshot */
+.float-badge { display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--border); border-radius:999px; padding:8px 14px; font-size:13px; font-weight:600; color:var(--text); box-shadow:0 8px 24px rgba(15,23,42,.08); white-space:nowrap; }
+
 .reveal { opacity:0; transform:translateY(24px); transition:opacity .6s ease,transform .6s ease; }
 .reveal.visible { opacity:1; transform:translateY(0); }
 .reveal-left { opacity:0; transform:translateX(-24px); transition:opacity .6s ease,transform .6s ease; }
