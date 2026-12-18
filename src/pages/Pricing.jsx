@@ -307,6 +307,7 @@ export default function Pricing() {
 
     return (
       <div style={{fontFamily:'system-ui,sans-serif'}}>
+        <SEO {...PAGE_SEO.pricing} />
         <style>{CSS}</style>
 
         {/* HERO SECTION */}
