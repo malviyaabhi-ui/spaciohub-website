@@ -371,7 +371,7 @@ export default function PlatformBooking() {
         <div className="container" style={{ position:'relative', textAlign:'center' }}>
           <span className="tag animate-fade-up" style={{ color:'#00c07a' }}>Platform</span>
           <h1 className="animate-fade-up delay-1" style={{ fontSize:'clamp(36px,5vw,64px)', fontWeight:900, letterSpacing:'-2.5px', lineHeight:1.05, color:'#fff', marginBottom:20, maxWidth:700, margin:'0 auto 20px' }}>
-            Room Booking <span style={{ background:'linear-gradient(135deg,#00c07a,#0cb8b6)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>System</span>
+            Meeting Room Booking <span style={{ background:'linear-gradient(135deg,#00c07a,#0cb8b6)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>System</span>
           </h1>
           <p className="animate-fade-up delay-2" style={{ maxWidth:520, margin:'0 auto 40px', fontSize:17, color:'rgba(255,255,255,0.55)', lineHeight:1.7 }}>The complete meeting room booking platform. Visual time grid, smart suggestions, Zoom integration, door displays, and analytics — all in one place.</p>
           <div className="animate-fade-up delay-3" style={{ display:'flex', gap:12, flexWrap:'wrap', justifyContent:'center', marginBottom:48 }}>

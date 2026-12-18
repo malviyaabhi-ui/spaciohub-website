@@ -1,0 +1,51 @@
+# SpacioHub
+
+> SpacioHub is a meeting room booking and workspace management platform for
+> offices in the UAE and the GCC. It covers room booking, visitor management,
+> meeting room door displays, digital signage, an AI booking assistant (Mira)
+> and space and energy analytics. It runs in the cloud or on-premise.
+> SpacioHub is made by Riser Technologies LLC in Dubai, United Arab Emirates.
+
+## What SpacioHub does
+- Meeting room booking: drag-to-book time grid, recurring bookings, booking approval, conflict prevention, no-show (ghost booking) release
+- Visitor management: self check-in kiosk, passport MRZ scanning, pre-registration invite links, WhatsApp host alerts, NDA signing, evacuation lists
+- Meeting room door displays: live room status on any iPad or Android tablet, or on the SpacioHub One door panel
+- Digital signage: slides, playlists and scheduled content on smart TVs, Fire Stick or tablets
+- Mira, an AI assistant that books rooms from plain-English requests
+- Analytics: room utilisation, peak hours, occupancy trends, no-show tracking, AED cost reports, CSV export
+- Energy dashboard: estimated energy use, CO2 and AED cost per meeting room
+- White-label, multi-tenant edition for resellers and partners
+
+## Integrations
+Google Calendar, Microsoft 365 and Outlook, Zoom, Azure AD single sign-on, Google sign-in, WhatsApp, iCal feeds.
+
+## Deployment
+- Cloud (hosted by SpacioHub)
+- On-premise: installed on the customer's own servers
+
+## Who it is for
+Corporate offices, coworking spaces, hotels and venues, and IT resellers in the UAE and GCC.
+
+## Plans and trial
+Starter, Pro, Max and Enterprise plans. Free 14-day trial, no credit card required.
+
+## Where we work
+Based in Dubai. Serving the United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Jordan and Egypt.
+
+## Contact
+- Email: contact@spaciohub.com
+- Phone and WhatsApp: +971 58 588 9306
+- Company: Riser Technologies LLC, Dubai, United Arab Emirates
+
+## Key pages
+- Meeting room booking system: https://www.spaciohub.com/platform/booking
+- Visitor management: https://www.spaciohub.com/platform/visitors
+- Door displays: https://www.spaciohub.com/platform/door-display
+- SpacioHub One door panel: https://www.spaciohub.com/hardware/spaciohub-one
+- Digital signage: https://www.spaciohub.com/platform/signage
+- AI booking assistant (Mira): https://www.spaciohub.com/platform/ai-booker
+- Integrations: https://www.spaciohub.com/platform/integrations
+- On-premise edition: https://www.spaciohub.com/on-premises
+- Pricing: https://www.spaciohub.com/pricing
+- Security: https://www.spaciohub.com/security
+- Contact: https://www.spaciohub.com/contact

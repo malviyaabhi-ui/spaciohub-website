@@ -248,7 +248,7 @@ export default function Nav() {
   const [menu, setMenu] = useState(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileExpanded, setMobileExpanded] = useState(null)
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 960)
+  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth <= 960)
   const { openModal } = useModal()
   const location = useLocation()
   const leaveTimer = useRef(null)

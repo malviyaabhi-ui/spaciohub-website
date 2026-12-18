@@ -85,7 +85,7 @@ const WHO = [
 export default function OnPremises() {
   const { openModal } = useModal()
   const heroRef = useRef(null)
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 900)
+  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth <= 900)
 
   useEffect(() => {
     const fn = () => setIsMobile(window.innerWidth <= 900)

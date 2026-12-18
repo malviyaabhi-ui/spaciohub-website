@@ -228,7 +228,7 @@ export default function Home() {
   const { openModal } = useModal()
   const heroRef = useRef(null)
   const [statsStarted, setStatsStarted] = useState(false)
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 900)
+  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth <= 900)
 
   useEffect(() => {
     const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setStatsStarted(true) }, { threshold: 0.3 })

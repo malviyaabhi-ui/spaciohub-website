@@ -109,7 +109,7 @@ function FallingLogo({ logoKey, label, delay, settleY, floatDur, floatPhase }) {
 
 // ── Auto-advancing integration section ──────────────────────────────────────
 function IntegrationShowcase() {
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768)
+  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth <= 768)
   useEffect(() => {
     const onResize = () => setIsMobile(window.innerWidth <= 768)
     window.addEventListener('resize', onResize)
@@ -242,7 +242,7 @@ function IntegrationShowcase() {
 
 export default function Integrations() {
   const { openModal } = useModal()
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768)
+  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth <= 768)
   useEffect(() => {
     const onResize = () => setIsMobile(window.innerWidth <= 768)
     window.addEventListener('resize', onResize)
@@ -317,7 +317,7 @@ export default function Integrations() {
             <span className="tag reveal">Full list</span>
             <h2 className="h2 reveal">All <span style={{ background: 'linear-gradient(135deg,#00c07a,#0F799B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 900 }}>integrations</span> at a glance</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: window.innerWidth <= 768 ? 'repeat(2,1fr)' : 'repeat(4,1fr)', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: (typeof window !== 'undefined' && window.innerWidth <= 768) ? 'repeat(2,1fr)' : 'repeat(4,1fr)', gap: 12 }}>
             {[
               { name: 'Google Calendar', sub: 'Two-way sync',       logo: 'gcal',    color: '#4285F4', bg: '#eff6ff', border: '#bfdbfe', plan: 'Pro',     planColor: '#0F799B' },
               { name: 'Microsoft 365',   sub: 'Outlook & Exchange', logo: 'outlook', color: '#0078D4', bg: '#eff6ff', border: '#bfdbfe', plan: 'Pro',     planColor: '#0F799B' },
@@ -386,7 +386,7 @@ export default function Integrations() {
             <span className="tag reveal">Setup</span>
             <h2 className="h2 reveal">Connected in <span style={{ background: 'linear-gradient(135deg,#00c07a,#0F799B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 900 }}>minutes</span>, not days</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: window.innerWidth <= 768 ? '1fr' : 'repeat(3,1fr)', gap: 24 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: (typeof window !== 'undefined' && window.innerWidth <= 768) ? '1fr' : 'repeat(3,1fr)', gap: 24 }}>
             {[
               { num: '01', accent: '#00c07a', title: 'Connect your apps',        desc: 'Go to Settings → Integrations and connect Google or Microsoft with one click. No developer needed.' },
               { num: '02', accent: '#3b82f6', title: 'Rooms sync automatically', desc: 'SpacioHub pulls your existing rooms and calendars. Bookings flow both ways — nothing gets missed.' },
