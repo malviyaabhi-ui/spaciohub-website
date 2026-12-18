@@ -73,7 +73,7 @@ export default function IntegrationMap() {
     if (!el || typeof ResizeObserver === 'undefined') return
     const measure = () => {
       const box = el.getBoundingClientRect(), h = hub.current.getBoundingClientRect()
-      if (window.innerWidth < 900) { setPaths({}); return }
+      if (window.innerWidth < 1100) { setPaths({}); return }
       const hy = h.top + h.height / 2 - box.top
       const next = {}
       for (const id of ORDER) {
@@ -165,7 +165,7 @@ export default function IntegrationMap() {
         .imap-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
         .imap-col { display: grid; gap: 28px; position: relative; z-index: 1; }
         .imap-group { display: grid; gap: 10px; }
-        .imap-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #94a3b8; padding-left: 2px; }
+        .imap-label { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #334155; padding-left: 2px; }
         .imap-right .imap-label { text-align: right; padding: 0 2px 0 0; }
         .imap-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; transition: border-color .35s, box-shadow .35s; }
         .imap-logo { display: flex; flex-shrink: 0; border-radius: 8px; box-shadow: 0 0 0 1px #f1f5f9; }
@@ -183,15 +183,22 @@ export default function IntegrationMap() {
         .imap-flow { animation: imapFlow .6s linear infinite; }
         @keyframes imapFlow { to { stroke-dashoffset: -24; } }
         @keyframes imapPulse { 0%,100% { opacity: .5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.02); } }
-        @media (max-width: 899px) {
-          .imap { grid-template-columns: 1fr; row-gap: 28px; max-width: 520px; }
+        /* Tablet: SpacioHub across the top, the four groups in two columns, no lines */
+        @media (max-width: 1099px) {
+          .imap { grid-template-columns: 1fr 1fr; column-gap: 20px; row-gap: 24px; max-width: 760px; align-items: start; }
           .imap-lines { display: none; }
-          .imap-center { order: -1; }
-          .imap-hub { width: 100%; flex-direction: row; justify-content: center; padding: 16px 18px; border-radius: 20px; gap: 16px; }
+          .imap-center { order: -1; grid-column: 1 / -1; }
+          .imap-hub { width: 100%; flex-direction: row; justify-content: center; padding: 14px 18px; border-radius: 20px; gap: 18px; }
           .imap-hub img { width: 96px !important; height: 96px !important; }
           .imap-ring { display: none; }
           .imap-right .imap-label { text-align: left; padding-left: 2px; }
           .imap-more { margin-top: 8px; }
+        }
+        /* Phone: one column */
+        @media (max-width: 639px) {
+          .imap { grid-template-columns: 1fr; max-width: 520px; }
+          .imap-hub { flex-direction: column; gap: 8px; }
+          .imap-hub img { width: 88px !important; height: 88px !important; }
         }
         @media (prefers-reduced-motion: reduce) { .imap-ring, .imap-flow { animation: none; } }
       `}</style>
