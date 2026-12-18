@@ -140,7 +140,7 @@ export default function Footer() {
             <a href="https://risertechnologies.net" target="_blank" rel="noreferrer" style={{ color:'#475569', textDecoration:'none' }}
               onMouseEnter={e=>e.target.style.color='#00c07a'} onMouseLeave={e=>e.target.style.color='#475569'}>
               Riser Technologies
-            </a>. All rights reserved.
+            </a>. All rights reserved. · 🇦🇪 Made in the UAE
           </p>
           <div style={{ display:'flex', alignItems:'center', gap:16 }}>
             <div style={{ position:'relative' }}>
