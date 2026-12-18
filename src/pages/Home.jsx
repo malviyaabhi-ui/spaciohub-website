@@ -5,6 +5,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useModal } from '../components/ModalContext'
 import Icon from '../components/Icon'
+import IntegrationMap from '../components/IntegrationMap'
 
 const LOGO = 'https://svksiwnalmrjjnskycqb.supabase.co/storage/v1/object/public/assets/logo-no-background.png'
 
@@ -83,116 +84,6 @@ const STEPS = [
   { num: '04', icon: 'trendUp', title: 'Track & optimise', desc: 'Live analytics reveal peak hours, no-shows, and underused spaces to right-size your real estate.' },
 ]
 
-// Integration hub data
-const INTEGRATIONS = [
-  { name: 'Google Calendar', action: 'Event synced', color: '#4285F4', bg: '#eff6ff', logo: <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="6" fill="#fff"/><rect x="6" y="8" width="20" height="18" rx="2" fill="#4285F4"/><rect x="6" y="8" width="20" height="6" rx="2" fill="#1a73e8"/><rect x="10" y="4" width="3" height="7" rx="1.5" fill="#1a73e8"/><rect x="19" y="4" width="3" height="7" rx="1.5" fill="#1a73e8"/><rect x="9" y="18" width="4" height="4" rx="1" fill="#fff"/><rect x="14" y="18" width="4" height="4" rx="1" fill="#fff"/></svg> },
-  { name: 'Microsoft 365', action: 'Meeting created', color: '#0078D4', bg: '#eff6ff', logo: <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="6" fill="#fff"/><rect x="5" y="5" width="10" height="10" rx="1" fill="#F25022"/><rect x="17" y="5" width="10" height="10" rx="1" fill="#7FBA00"/><rect x="5" y="17" width="10" height="10" rx="1" fill="#00A4EF"/><rect x="17" y="17" width="10" height="10" rx="1" fill="#FFB900"/></svg> },
-  { name: 'Zoom', action: 'Meeting link sent', color: '#2D8CFF', bg: '#eff6ff', logo: <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="6" fill="#2D8CFF"/><rect x="5" y="10" width="16" height="12" rx="2" fill="#fff"/><path d="M23 13l5-3v12l-5-3V13z" fill="#fff"/></svg> },
-  { name: 'Google SSO', action: 'User signed in', color: '#34A853', bg: '#ecfdf5', logo: <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="6" fill="#fff"/><path fill="#4285F4" d="M28 16.3c0-.9-.1-1.7-.2-2.5H16v4.7h6.7c-.3 1.5-1.2 2.8-2.5 3.6v3h4c2.3-2.2 3.8-5.3 3.8-8.8z"/><path fill="#34A853" d="M16 28c3.2 0 5.9-1.1 7.9-2.9l-4-3.1c-1.1.7-2.4 1.2-3.9 1.2-3 0-5.6-2-6.5-4.8H3.4v3.2C5.4 25.3 10.4 28 16 28z"/><path fill="#FBBC05" d="M9.5 18.4c-.2-.7-.4-1.5-.4-2.4 0-.9.1-1.7.4-2.4V10.4H3.4C2.5 12.2 2 14.1 2 16s.5 3.8 1.4 5.6l6.1-3.2z"/><path fill="#EA4335" d="M16 9.2c1.7 0 3.2.6 4.4 1.7l3.3-3.3C21.8 5.7 19.1 4.5 16 4.5c-5.6 0-10.6 3.2-12.6 7.9l6.1 3.2c.9-2.8 3.5-4.8 6.5-4.8z"/></svg> },
-  { name: 'Microsoft SSO', action: 'SSO login success', color: '#0078D4', bg: '#eff6ff', logo: <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="6" fill="#0078D4"/><rect x="7" y="7" width="8" height="8" rx="1" fill="#fff" opacity=".9"/><rect x="17" y="7" width="8" height="8" rx="1" fill="#fff" opacity=".9"/><rect x="7" y="17" width="8" height="8" rx="1" fill="#fff" opacity=".9"/><rect x="17" y="17" width="8" height="8" rx="1" fill="#fff" opacity=".9"/></svg> },
-  { name: 'iCal Feed', action: 'Calendar subscribed', color: '#FF3B30', bg: '#fff1f2', logo: <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="6" fill="#FF3B30"/><rect x="5" y="10" width="22" height="16" rx="2" fill="#fff"/><rect x="5" y="10" width="22" height="6" rx="2" fill="#FF3B30"/><rect x="10" y="5" width="3" height="6" rx="1.5" fill="#CC2D26"/><rect x="19" y="5" width="3" height="6" rx="1.5" fill="#CC2D26"/><text x="16" y="23" textAnchor="middle" fontSize="7" fontWeight="800" fill="#FF3B30">iCal</text></svg> },
-  { name: 'Door Display', action: 'Panel connected', color: '#00c07a', bg: '#ecfdf5', logo: <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="6" fill="#ecfdf5"/><rect x="8" y="5" width="16" height="22" rx="2" fill="#0f172a"/><rect x="10" y="7" width="12" height="16" rx="1" fill="#1e293b"/><circle cx="16" cy="25" r="1" fill="#475569"/><rect x="11" y="8" width="10" height="2" rx="1" fill="#00c07a"/><rect x="11" y="12" width="7" height="1.5" rx="0.75" fill="#334155"/><rect x="11" y="15" width="9" height="1.5" rx="0.75" fill="#334155"/></svg> },
-  { name: 'Email Alerts', action: 'Notification sent', color: '#00c07a', bg: '#ecfdf5', logo: <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="6" fill="#ecfdf5"/><rect x="5" y="9" width="22" height="15" rx="2" fill="#00c07a"/><path d="M5 11l11 8 11-8" stroke="#fff" strokeWidth="1.5" fill="none"/></svg> },
-]
-
-const CX = 370, CY = 270, W = 800, H = 560, CARD_W = 138, CARD_H = 70
-const HUB_NODES = [
-  { idx: 0, x: 320, y: 10 }, { idx: 1, x: 590, y: 55 }, { idx: 2, x: 650, y: 230 },
-  { idx: 3, x: 560, y: 430 }, { idx: 4, x: 270, y: 480 }, { idx: 5, x: 20, y: 430 },
-  { idx: 6, x: -20, y: 230 }, { idx: 7, x: 70, y: 55 },
-]
-
-function IntegrationHub() {
-  const [activeIdx, setActiveIdx] = useState(-1)
-  const [doneSet, setDoneSet] = useState(new Set())
-  const [visible, setVisible] = useState(false)
-  const ref = useRef(null)
-  const timer = useRef(null)
-
-  useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setVisible(true) }, { threshold: 0.2 })
-    if (ref.current) obs.observe(ref.current)
-    return () => obs.disconnect()
-  }, [])
-
-  useEffect(() => {
-    if (!visible) return
-    let i = 0
-    const run = () => {
-      setActiveIdx(i)
-      timer.current = setTimeout(() => {
-        const ci = i
-        setDoneSet(prev => new Set([...prev, ci]))
-        i++
-        if (i < INTEGRATIONS.length) { timer.current = setTimeout(run, 400) }
-        else {
-          timer.current = setTimeout(() => {
-            setActiveIdx(-1); setDoneSet(new Set()); i = 0
-            timer.current = setTimeout(run, 800)
-          }, 3500)
-        }
-      }, 900)
-    }
-    timer.current = setTimeout(run, 600)
-    return () => clearTimeout(timer.current)
-  }, [visible])
-
-  return (
-    <div ref={ref} style={{ maxWidth: 820, margin: '0 auto', position: 'relative' }}>
-      <div style={{ position: 'relative', width: '100%', paddingBottom: `${(H/W)*100}%` }}>
-        <div style={{ position: 'absolute', inset: 0 }}>
-          <svg style={{ position:'absolute', inset:0, width:'100%', height:'100%', overflow:'visible' }}
-            viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet">
-            <defs>
-              {INTEGRATIONS.map((item, i) => (
-                <marker key={i} id={`arr-${i}`} markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
-                  <path d="M0,0 L0,7 L7,3.5 z" fill={doneSet.has(i) ? item.color : activeIdx===i ? item.color : '#d1d5db'} />
-                </marker>
-              ))}
-            </defs>
-            {HUB_NODES.map(({ idx, x, y }) => {
-              const item = INTEGRATIONS[idx]
-              const isDone = doneSet.has(idx), isActive = activeIdx === idx
-              const cx2 = x+CARD_W/2, cy2 = y+CARD_H/2
-              const dx = cx2-CX, dy = cy2-CY, dist = Math.sqrt(dx*dx+dy*dy)
-              const sx = CX+(dx/dist)*115, sy = CY+(dy/dist)*115
-              const ex = cx2-(dx/dist)*14, ey = cy2-(dy/dist)*14
-              return <line key={idx} x1={sx} y1={sy} x2={ex} y2={ey}
-                stroke={isDone ? item.color : isActive ? item.color : '#e2e8f0'}
-                strokeWidth={isDone ? 2 : isActive ? 1.5 : 1}
-                strokeDasharray={isDone ? 'none' : isActive ? '5 3' : '4 4'}
-                markerEnd={`url(#arr-${idx})`}
-                style={{ transition: 'stroke 0.4s, stroke-width 0.3s' }} />
-            })}
-          </svg>
-
-          <div style={{ position:'absolute', left:`${(CX/W)*100}%`, top:`${(CY/H)*100}%`, transform:'translate(-50%,-50%)', zIndex:10, display:'flex', alignItems:'center', justifyContent:'center' }}>
-            <div style={{ position:'absolute', width:200, height:200, borderRadius:'50%', background:'radial-gradient(circle, rgba(0,192,122,0.14) 0%, rgba(0,192,122,0.05) 50%, transparent 70%)', animation:'pulseRing 2.5s ease-in-out infinite' }}/>
-            <img src={LOGO} alt="SpacioHub" style={{ width:200, height:200, objectFit:'contain', position:'relative', zIndex:2, filter:'drop-shadow(0 8px 32px rgba(0,192,122,0.5))' }}/>
-          </div>
-
-          {HUB_NODES.map(({ idx, x, y }) => {
-            const item = INTEGRATIONS[idx]
-            const isDone = doneSet.has(idx), isActive = activeIdx === idx
-            return (
-              <div key={idx} style={{ position:'absolute', left:`${(x/W)*100}%`, top:`${(y/H)*100}%`, width:CARD_W, height:CARD_H, background:isDone?item.bg:'#fff', border:`2px solid ${isDone?item.color:isActive?item.color+'99':'#e2e8f0'}`, borderRadius:14, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:3, boxShadow:isDone?`0 6px 24px ${item.color}30`:isActive?`0 4px 16px ${item.color}20`:'0 2px 8px rgba(0,0,0,0.06)', transition:'all 0.4s cubic-bezier(.16,1,.3,1)', transform:isDone?'scale(1.05)':isActive?'scale(1.02)':'scale(1)', opacity:visible?1:0, zIndex:5 }}>
-                {item.logo}
-                <div style={{ fontSize:10, fontWeight:700, color:isDone?'#0f172a':'#94a3b8', textAlign:'center', lineHeight:1.2, padding:'0 6px' }}>{item.name}</div>
-                {(isDone||isActive) && <div style={{ fontSize:8, fontWeight:700, color:item.color, background:`${item.color}15`, padding:'1px 7px', borderRadius:100, whiteSpace:'nowrap' }}>{isDone?`✓ ${item.action}`:'⟳ Connecting...'}</div>}
-              </div>
-            )
-          })}
-        </div>
-      </div>
-      <div style={{ textAlign:'center', marginTop:12, fontSize:13, color:'#64748b', fontWeight:500 }}>
-        {doneSet.size === INTEGRATIONS.length ? <span style={{ color:'#00c07a', fontWeight:700 }}>✓ All {INTEGRATIONS.length} integrations connected</span>
-          : doneSet.size > 0 ? <span>{doneSet.size} of {INTEGRATIONS.length} connected...</span>
-          : <span style={{ opacity:0.5 }}>Initialising connections...</span>}
-      </div>
-      <style>{`@keyframes pulseRing{0%,100%{box-shadow:0 0 0 10px rgba(0,192,122,0.10),0 8px 32px rgba(0,192,122,0.35);}50%{box-shadow:0 0 0 16px rgba(0,192,122,0.06),0 8px 40px rgba(0,192,122,0.45);}}`}</style>
-    </div>
-  )
-}
 
 function useCountUp(target, duration = 1200, start = false) {
   const [val, setVal] = useState(0)
@@ -700,28 +591,9 @@ export default function Home() {
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
             <span className="tag reveal">Integrations</span>
             <h2 className="h2 reveal">Connects with <span style={{ background:'linear-gradient(135deg,#00c07a,#0F799B)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text', fontWeight:900 }}>everything</span><br />your team already uses</h2>
-            <p className="body reveal" style={{ color: '#64748b', maxWidth: 380, margin: '12px auto 0' }}>Watch SpacioHub connect to your entire stack -- one integration at a time.</p>
+            <p className="body reveal" style={{ color: '#64748b', maxWidth: 580, margin: '12px auto 0' }}>SpacioHub works with the calendars, video meetings and sign-in your team already uses, so nobody has to change how they work.</p>
           </div>
-          {/* Desktop: animated hub */}
-          <div className="reveal hidden md:block"><IntegrationHub /></div>
-          {/* Mobile: simple logo grid */}
-          <div className="grid grid-cols-2 gap-3 md:hidden mt-8">
-            {[
-              { name: 'Google Calendar', color: '#4285F4', bg: '#eff6ff' },
-              { name: 'Microsoft 365',   color: '#0078D4', bg: '#eff6ff' },
-              { name: 'Zoom',            color: '#2D8CFF', bg: '#eff6ff' },
-              { name: 'MS Teams',        color: '#5558AF', bg: '#f0f0ff' },
-              { name: 'Google SSO',      color: '#34A853', bg: '#ecfdf5' },
-              { name: 'Microsoft SSO',   color: '#0078D4', bg: '#eff6ff' },
-              { name: 'iCal Feed',       color: '#FF3B30', bg: '#fff1f2' },
-              { name: 'Door Display',    color: '#00c07a', bg: '#ecfdf5' },
-            ].map(item => (
-              <div key={item.name} style={{ background: item.bg, borderRadius: 14, padding: '16px', textAlign: 'center', border: `1px solid ${item.color}25` }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: item.color }}>{item.name}</div>
-                <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 4 }}>✓ Connected</div>
-              </div>
-            ))}
-          </div>
+          <IntegrationMap />
         </div>
       </section>
 
