@@ -4,16 +4,17 @@ import PlatformShowcase from '../components/PlatformShowcase'
 import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useModal } from '../components/ModalContext'
+import Icon from '../components/Icon'
 
 const LOGO = 'https://svksiwnalmrjjnskycqb.supabase.co/storage/v1/object/public/assets/logo-no-background.png'
 
 const FEATURES = [
-  { icon: '📅', color: '#ecfdf5', border: '#a7f3d0', title: 'Smart Room Booking', desc: 'Visual time grid, 15-min buffer, AI suggestions, booking tags, and Zoom auto-links on every booking.', tag: 'CORE', link: '/platform/booking' },
-  { icon: '🖥️', color: '#eff6ff', border: '#bfdbfe', title: 'Door Display Panel', desc: 'Real-time status on any tablet. Quick book, check-in, and guest booking -- no login required.', tag: 'HARDWARE', link: '/platform/booking#door-display' },
-  { icon: '📊', color: '#f5f3ff', border: '#ddd6fe', title: 'Analytics & Reports', desc: 'Peak hours, utilisation, no-show tracking, tag breakdowns, and full CSV export.', tag: 'INSIGHTS', link: '/platform/booking#analytics' },
-  { icon: '👥', color: '#fff7ed', border: '#fed7aa', title: 'Visitor Management', desc: 'Pre-register guests, self-service check-in kiosk, custom badges, and instant host notifications.', tag: 'ENTERPRISE', link: '/platform/visitors' },
-  { icon: '🔗', color: '#fdf2f8', border: '#fbcfe8', title: 'Calendar & iCal', desc: "Subscribe to any room's live calendar in Google or Outlook. Always in sync, automatically.", tag: 'INTEGRATION', link: '/platform/booking#integrations' },
-  { icon: '✨', color: '#fefce8', border: '#fde68a', title: 'AI Room Booker', desc: 'Describe what you need in plain language and AI finds and books the best available room.', tag: 'AI', link: '/platform/booking' },
+  { icon: 'calendar', color: '#ecfdf5', border: '#a7f3d0', title: 'Smart Room Booking', desc: 'Visual time grid, 15-min buffer, AI suggestions, booking tags, and Zoom auto-links on every booking.', tag: 'CORE', link: '/platform/booking' },
+  { icon: 'monitor', color: '#eff6ff', border: '#bfdbfe', title: 'Door Display Panel', desc: 'Real-time status on any tablet. Quick book, check-in, and guest booking -- no login required.', tag: 'HARDWARE', link: '/platform/booking#door-display' },
+  { icon: 'barChart', color: '#f5f3ff', border: '#ddd6fe', title: 'Analytics & Reports', desc: 'Peak hours, utilisation, no-show tracking, tag breakdowns, and full CSV export.', tag: 'INSIGHTS', link: '/platform/booking#analytics' },
+  { icon: 'users', color: '#fff7ed', border: '#fed7aa', title: 'Visitor Management', desc: 'Pre-register guests, self-service check-in kiosk, custom badges, and instant host notifications.', tag: 'ENTERPRISE', link: '/platform/visitors' },
+  { icon: 'link', color: '#fdf2f8', border: '#fbcfe8', title: 'Calendar & iCal', desc: "Subscribe to any room's live calendar in Google or Outlook. Always in sync, automatically.", tag: 'INTEGRATION', link: '/platform/booking#integrations' },
+  { icon: 'sparkles', color: '#fefce8', border: '#fde68a', title: 'AI Room Booker', desc: 'Describe what you need in plain language and AI finds and books the best available room.', tag: 'AI', link: '/platform/booking' },
 ]
 
 const UC_ICONS = {
@@ -76,10 +77,10 @@ const TESTIMONIALS = [
 ]
 
 const STEPS = [
-  { num: '01', icon: '🏗️', title: 'Add your spaces', desc: 'Upload your floor plan, add rooms, desks, and resources. Assign rules and capacities in minutes.' },
-  { num: '02', icon: '✉️', title: 'Invite your team', desc: 'Send invite links or connect via Google / Microsoft SSO. Permissions auto-apply by role.' },
-  { num: '03', icon: '✅', title: 'Book from anywhere', desc: 'Web, mobile, door panel, or AI chat -- confirm a room in seconds from any device.' },
-  { num: '04', icon: '📈', title: 'Track & optimise', desc: 'Live analytics reveal peak hours, no-shows, and underused spaces to right-size your real estate.' },
+  { num: '01', icon: 'layout', title: 'Add your spaces', desc: 'Upload your floor plan, add rooms, desks, and resources. Assign rules and capacities in minutes.' },
+  { num: '02', icon: 'mail', title: 'Invite your team', desc: 'Send invite links or connect via Google / Microsoft SSO. Permissions auto-apply by role.' },
+  { num: '03', icon: 'checkCircle', title: 'Book from anywhere', desc: 'Web, mobile, door panel, or AI chat -- confirm a room in seconds from any device.' },
+  { num: '04', icon: 'trendUp', title: 'Track & optimise', desc: 'Live analytics reveal peak hours, no-shows, and underused spaces to right-size your real estate.' },
 ]
 
 // Integration hub data
@@ -228,7 +229,7 @@ export default function Home() {
   const { openModal } = useModal()
   const heroRef = useRef(null)
   const [statsStarted, setStatsStarted] = useState(false)
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 900)
+  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth <= 900)
 
   useEffect(() => {
     const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setStatsStarted(true) }, { threshold: 0.3 })
@@ -385,16 +386,23 @@ export default function Home() {
           <p className="reveal" style={{ textAlign:'center', fontSize:12, fontWeight:700, color:'#94a3b8', textTransform:'uppercase', letterSpacing:'1px', marginBottom:28 }}>One login. Five powerful modules.</p>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             {[
-              { bg:'#ecfdf5', col:'#00c07a', name:'Room Booking',       desc:'Visual grid, AI, Zoom links' },
-              { bg:'#fef3c7', col:'#d97706', name:'Digital Signage',    desc:'Playlists, schedules, alerts' },
-              { bg:'#dbeafe', col:'#3b82f6', name:'Visitor Management', desc:'Kiosk, badges, notifications' },
-              { bg:'#fce7f3', col:'#ec4899', name:'Door Displays',      desc:'Live status, no login needed' },
-              { bg:'#ede9fe', col:'#8b5cf6', name:'Mira AI Booker',     desc:'Describe it, AI books it' },
+              { bg:'#ecfdf5', col:'#00c07a', name:'Room Booking',       desc:'Visual grid, AI, Zoom links',
+                icon: <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/></> },
+              { bg:'#fef3c7', col:'#d97706', name:'Digital Signage',    desc:'Playlists, schedules, alerts',
+                icon: <><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M10 8l5 2.5-5 2.5z"/><path d="M12 17v4M8 21h8"/></> },
+              { bg:'#dbeafe', col:'#3b82f6', name:'Visitor Management', desc:'Kiosk, badges, notifications',
+                icon: <><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></> },
+              { bg:'#fce7f3', col:'#ec4899', name:'Door Displays',      desc:'Live status, no login needed',
+                icon: <><rect x="6" y="2" width="12" height="20" rx="2"/><rect x="8.5" y="5" width="7" height="5" rx="1"/><path d="M9 14h6M9 17h4"/></> },
+              { bg:'#ede9fe', col:'#8b5cf6', name:'Mira AI Booker',     desc:'Describe it, AI books it',
+                icon: <><path d="M11 3l1.8 4.7L17.5 9.5l-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M18 14v6M15 17h6"/></> },
             ].map(p => (
               <div key={p.name} className="reveal" style={{ display:'flex', flexDirection:'column', alignItems:'center', textAlign:'center', padding:'20px 16px', borderRadius:16, border:'1px solid #f1f5f9', background:'#fafafa', transition:'all 0.2s' }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = p.col + '44'; e.currentTarget.style.background = '#fff'; e.currentTarget.style.transform = 'translateY(-3px)'; }}
                 onMouseLeave={e => { e.currentTarget.style.borderColor = '#f1f5f9'; e.currentTarget.style.background = '#fafafa'; e.currentTarget.style.transform = 'translateY(0)'; }}>
-                <div style={{ width:48, height:48, borderRadius:14, background:p.bg, marginBottom:12 }} />
+                <div style={{ width:48, height:48, borderRadius:14, background:p.bg, marginBottom:12, display:'flex', alignItems:'center', justifyContent:'center' }}>
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke={p.col} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{p.icon}</svg>
+                </div>
                 <div style={{ fontSize:13, fontWeight:700, color:'#0f172a', marginBottom:4 }}>{p.name}</div>
                 <div style={{ fontSize:11, color:'#94a3b8', lineHeight:1.5 }}>{p.desc}</div>
               </div>
@@ -411,7 +419,7 @@ export default function Home() {
               <span style={{ width:20,height:20,borderRadius:'50%',background:'#00c07a',display:'flex',alignItems:'center',justifyContent:'center',fontSize:10,color:'#fff',fontWeight:800 }}>✓</span>
               Board Room booked!
             </div>
-            <div className="float-badge animate-fade-up delay-6" style={{ position:'absolute', bottom:40, left:-10, zIndex:20, animation:'float 5s ease-in-out infinite 1.5s', fontSize:11 }}>
+            <div className="float-badge animate-fade-up delay-6" style={{ position:'absolute', bottom:-18, left:24, zIndex:20, animation:'float 5s ease-in-out infinite 1.5s', fontSize:11 }}>
               <span style={{ width:8,height:8,borderRadius:'50%',background:'#00c07a',display:'inline-block',animation:'pulse 2s infinite' }}/> Live · 94% utilised
             </div>
           <div className="reveal" style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 14, overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,0.07)' }}>
@@ -425,9 +433,9 @@ export default function Home() {
                   <img src={LOGO} alt="S" style={{ width: 26, height: 26, objectFit: 'contain' }} />
                   <div><div style={{ fontSize: 12, fontWeight: 600, color: '#334155' }}>SpacioHub</div><div style={{ fontSize: 10, color: '#94a3b8' }}>Acme Corp</div></div>
                 </div>
-                {[['📊','Dashboard',true],['📅','Book a Room'],['🚪','Rooms'],['📋','My Bookings'],['🖥️','Door Display'],['👥','Visitors'],['📈','Analytics'],['💡','AI Booker']].map(([ic, label, active]) => (
-                  <div key={label} style={{ padding: '7px 10px', borderRadius: 6, fontSize: 12, color: active ? '#00c07a' : '#94a3b8', background: active ? '#f0fdf8' : 'transparent', fontWeight: active ? 600 : 400, marginBottom: 1, display: 'flex', alignItems: 'center', gap: 7 }}>
-                    <span>{ic}</span>{label}
+                {[['Dashboard',true],['Book a Room'],['Rooms'],['My Bookings'],['Door Display'],['Visitors'],['Analytics'],['AI Booker']].map(([label, active]) => (
+                  <div key={label} style={{ padding: '7px 10px', borderRadius: 6, fontSize: 12, color: active ? '#00c07a' : '#94a3b8', background: active ? '#f0fdf8' : 'transparent', fontWeight: active ? 600 : 400, marginBottom: 1 }}>
+                    {label}
                   </div>
                 ))}
               </div>
@@ -478,7 +486,6 @@ export default function Home() {
               onMouseEnter={e=>{e.currentTarget.style.transform='translateY(-4px)';e.currentTarget.style.boxShadow='0 20px 60px rgba(0,192,122,0.15)'}}
               onMouseLeave={e=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='none'}}>
               <div style={{ position:'absolute',top:-30,right:-30,width:160,height:160,borderRadius:'50%',background:'radial-gradient(circle,rgba(0,192,122,0.15),transparent 70%)' }}/>
-              <div style={{ fontSize:36,marginBottom:20 }}>📅</div>
               <span style={{ fontSize:10,fontWeight:700,color:'#009960',letterSpacing:'1px',textTransform:'uppercase',marginBottom:10,background:'rgba(0,192,122,0.15)',padding:'3px 10px',borderRadius:100,display:'inline-block',width:'fit-content' }}>CORE</span>
               <h3 style={{ fontSize:20,fontWeight:800,color:'#0f172a',marginBottom:12,letterSpacing:-0.5 }}>Smart Room Booking</h3>
               <p style={{ fontSize:14,color:'#374151',lineHeight:1.7,flex:1 }}>Visual time grid, 15-min buffer, AI suggestions, booking tags, and Zoom auto-links on every booking.</p>
@@ -490,7 +497,6 @@ export default function Home() {
               onMouseEnter={e=>{e.currentTarget.style.transform='translateY(-4px)';e.currentTarget.style.boxShadow='0 20px 60px rgba(59,130,246,0.15)'}}
               onMouseLeave={e=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='none'}}>
               <div style={{ position:'absolute',top:-20,right:-20,width:130,height:130,borderRadius:'50%',background:'radial-gradient(circle,rgba(59,130,246,0.12),transparent 70%)' }}/>
-              <div style={{ fontSize:36,marginBottom:20 }}>🖥️</div>
               <span style={{ fontSize:10,fontWeight:700,color:'#2563eb',letterSpacing:'1px',textTransform:'uppercase',marginBottom:10,background:'rgba(59,130,246,0.12)',padding:'3px 10px',borderRadius:100,display:'inline-block',width:'fit-content' }}>HARDWARE</span>
               <h3 style={{ fontSize:20,fontWeight:800,color:'#0f172a',marginBottom:12,letterSpacing:-0.5 }}>Door Display Panel</h3>
               <p style={{ fontSize:14,color:'#374151',lineHeight:1.7,flex:1 }}>Real-time status on any tablet. Quick book, check-in, and guest booking -- no login required.</p>
@@ -502,7 +508,6 @@ export default function Home() {
               onMouseEnter={e=>{e.currentTarget.style.transform='translateY(-4px)';e.currentTarget.style.boxShadow='0 20px 60px rgba(0,0,0,0.25)'}}
               onMouseLeave={e=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='none'}}>
               <div style={{ position:'absolute',top:-40,right:-40,width:180,height:180,borderRadius:'50%',background:'radial-gradient(circle,rgba(0,192,122,0.15),transparent 70%)' }}/>
-              <div style={{ fontSize:36,marginBottom:20 }}>✨</div>
               <span style={{ fontSize:10,fontWeight:700,color:'#00c07a',letterSpacing:'1px',textTransform:'uppercase',marginBottom:10,background:'rgba(0,192,122,0.15)',padding:'3px 10px',borderRadius:100,display:'inline-block',width:'fit-content' }}>AI</span>
               <h3 style={{ fontSize:18,fontWeight:800,color:'#fff',marginBottom:10,letterSpacing:-0.5 }}>AI Room Booker</h3>
               <p style={{ fontSize:13,color:'#94a3b8',lineHeight:1.7,flex:1 }}>Describe what you need in plain language -- AI finds and books the perfect room instantly.</p>
@@ -544,9 +549,9 @@ export default function Home() {
               onMouseEnter={e=>{e.currentTarget.style.transform='translateY(-4px)';e.currentTarget.style.boxShadow='0 20px 60px rgba(236,72,153,0.12)'}}
               onMouseLeave={e=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='none'}}>
               <div style={{ display:'flex',alignItems:'center',gap:8,marginBottom:20 }}>
-                <div style={{ width:32,height:32,borderRadius:8,background:'#fff',border:'1px solid #fbcfe8',display:'flex',alignItems:'center',justifyContent:'center',fontSize:18 }}>📅</div>
+                <div style={{ width:32,height:32,borderRadius:8,background:'#fff',border:'1px solid #fbcfe8',display:'flex',alignItems:'center',justifyContent:'center' }}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ec4899" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
                 <div style={{ display:'flex',gap:3 }}>{[0,1,2].map(i=><div key={i} style={{ width:5,height:5,borderRadius:'50%',background:'#ec4899',opacity:0.3+i*0.3,animation:`pulse ${1+i*0.3}s infinite` }}/>)}</div>
-                <div style={{ width:32,height:32,borderRadius:8,background:'#fff',border:'1px solid #fbcfe8',display:'flex',alignItems:'center',justifyContent:'center',fontSize:18 }}>📆</div>
+                <div style={{ width:32,height:32,borderRadius:8,background:'#fff',border:'1px solid #fbcfe8',display:'flex',alignItems:'center',justifyContent:'center' }}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ec4899" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/></svg></div>
               </div>
               <span style={{ fontSize:10,fontWeight:700,color:'#be185d',letterSpacing:'1px',textTransform:'uppercase',marginBottom:10,background:'rgba(236,72,153,0.1)',padding:'3px 10px',borderRadius:100,display:'inline-block',width:'fit-content' }}>INTEGRATION</span>
               <h3 style={{ fontSize:18,fontWeight:800,color:'#0f172a',marginBottom:8,letterSpacing:-0.5 }}>Calendar & iCal</h3>
@@ -613,15 +618,15 @@ export default function Home() {
             <div className="hidden md:block" style={{ position:'absolute', top:36, left:'12.5%', right:'12.5%', height:2, background:'linear-gradient(90deg,#00c07a,#0F799B,#3b82f6,#8b5cf6)', borderRadius:2, opacity:0.25 }} />
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
               {[
-                { num:'01', icon:'🏗️', color:'#00c07a', bg:'#ecfdf5', border:'#a7f3d0', title:'Add your spaces', desc:'Upload your floor plan, name your rooms, set capacities and rules. Takes about 2 minutes.' },
-                { num:'02', icon:'✉️', color:'#0F799B', bg:'#eff6ff', border:'#bfdbfe', title:'Invite your team', desc:'Send invite links or connect via Google or Microsoft SSO. Permissions auto-apply by role.' },
-                { num:'03', icon:'✅', color:'#8b5cf6', bg:'#f5f3ff', border:'#ddd6fe', title:'Book from anywhere', desc:'Web, mobile, door panel, or AI chat -- confirm a room in seconds from any device.' },
-                { num:'04', icon:'📈', color:'#f59e0b', bg:'#fefce8', border:'#fde68a', title:'Track and optimise', desc:'Live analytics reveal peak hours, no-shows, and underused spaces to right-size your real estate.' },
+                { num:'01', icon:'layout', color:'#00c07a', bg:'#ecfdf5', border:'#a7f3d0', title:'Add your spaces', desc:'Upload your floor plan, name your rooms, set capacities and rules. Takes about 2 minutes.' },
+                { num:'02', icon:'mail', color:'#0F799B', bg:'#eff6ff', border:'#bfdbfe', title:'Invite your team', desc:'Send invite links or connect via Google or Microsoft SSO. Permissions auto-apply by role.' },
+                { num:'03', icon:'checkCircle', color:'#8b5cf6', bg:'#f5f3ff', border:'#ddd6fe', title:'Book from anywhere', desc:'Web, mobile, door panel, or AI chat -- confirm a room in seconds from any device.' },
+                { num:'04', icon:'trendUp', color:'#f59e0b', bg:'#fefce8', border:'#fde68a', title:'Track and optimise', desc:'Live analytics reveal peak hours, no-shows, and underused spaces to right-size your real estate.' },
               ].map((step, i) => (
                 <div key={step.num} className="reveal" style={{ textAlign:'center', animationDelay:`${i*0.1}s` }}>
                   <div style={{ position:'relative', display:'inline-flex', marginBottom:20 }}>
-                    <div style={{ width:72, height:72, borderRadius:20, background:step.bg, border:`2px solid ${step.border}`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:30 }}>
-                      {step.icon}
+                    <div style={{ width:72, height:72, borderRadius:20, background:step.bg, border:`2px solid ${step.border}`, display:'flex', alignItems:'center', justifyContent:'center' }}>
+                      <Icon name={step.icon} size={30} color={step.color} />
                     </div>
                     <div style={{ position:'absolute', top:-8, right:-8, width:22, height:22, borderRadius:'50%', background:step.color, color:'#fff', fontSize:9, fontWeight:800, display:'flex', alignItems:'center', justifyContent:'center', border:'2px solid #fff' }}>
                       {step.num}

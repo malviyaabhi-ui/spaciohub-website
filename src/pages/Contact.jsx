@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import SEO from '../components/SEO'
 import { useModal } from '../components/ModalContext'
+import Icon from '../components/Icon'
 
 // ── ZOHO CRM WEB-TO-LEAD ENDPOINT ──────────────────────────────
 // TODO: Replace with your actual Zoho CRM Web-to-Lead URL
@@ -73,16 +74,16 @@ export default function Contact() {
               {/* Left — info cards */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {[
-                  { icon: '📧', title: 'Email us', body: 'contact@spaciohub.com', sub: 'We reply within 24 hours', href: 'mailto:contact@spaciohub.com' },
-                  { icon: '💬', title: 'WhatsApp', body: '+971 58 588 9306', sub: 'Quick questions? Chat now', href: 'https://wa.me/971585889306' },
-                  { icon: '📍', title: 'Based in', body: 'Dubai, UAE', sub: 'Serving teams globally', href: null },
-                  { icon: '🗓️', title: 'Book a demo', body: 'See it live in 20 mins', sub: 'We\'ll walk you through everything', href: null, onClick: openModal },
+                  { icon: 'mail', title: 'Email us', body: 'contact@spaciohub.com', sub: 'We reply within 24 hours', href: 'mailto:contact@spaciohub.com' },
+                  { icon: 'message', title: 'WhatsApp', body: '+971 58 588 9306', sub: 'Quick questions? Chat now', href: 'https://wa.me/971585889306' },
+                  { icon: 'mapPin', title: 'Based in', body: 'Dubai, UAE', sub: 'Serving teams globally', href: null },
+                  { icon: 'calendar', title: 'Book a demo', body: 'See it live in 20 mins', sub: 'We\'ll walk you through everything', href: null, onClick: openModal },
                 ].map(c => (
                   <div key={c.title} style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 14, padding: '20px 22px', display: 'flex', gap: 14, alignItems: 'flex-start', cursor: c.href || c.onClick ? 'pointer' : 'default', transition: 'all 0.2s' }}
                     onClick={c.onClick}
                     onMouseEnter={e => { if(c.href||c.onClick) e.currentTarget.style.borderColor='#00c07a' }}
                     onMouseLeave={e => { e.currentTarget.style.borderColor='#e2e8f0' }}>
-                    <div style={{ fontSize: 24, flexShrink: 0 }}>{c.icon}</div>
+                    <Icon name={c.icon} size={24} color="#00c07a" />
                     <div>
                       <div style={{ fontSize: 13, fontWeight: 700, color: '#0f172a', marginBottom: 2 }}>{c.title}</div>
                       {c.href ? (
@@ -102,7 +103,7 @@ export default function Contact() {
                 <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 20, padding: '40px' }}>
                   {sent ? (
                     <div style={{ textAlign: 'center', padding: '40px 0' }}>
-                      <div style={{ fontSize: 56, marginBottom: 16 }}>✅</div>
+                      <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'center' }}><Icon name="checkCircle" size={48} color="#00c07a" /></div>
                       <h2 style={{ fontSize: 22, fontWeight: 800, color: '#0f172a', marginBottom: 12 }}>Message received!</h2>
                       <p style={{ fontSize: 14, color: '#64748b', lineHeight: 1.7, maxWidth: 340, margin: '0 auto 24px' }}>
                         Thanks for reaching out. Our team will get back to you within 24 hours. In the meantime, feel free to explore SpacioHub.

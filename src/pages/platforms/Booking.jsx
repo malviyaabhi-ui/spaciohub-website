@@ -2,21 +2,22 @@ import SEO from '../../components/SEO'
 import { PAGE_SEO } from '../../components/pageSEO'
 import React, { useState, useEffect, useRef } from 'react'
 import { useModal } from '../../components/ModalContext'
+import Icon from '../../components/Icon'
 
 const FEATURES = [
-  { icon: '📅', title: 'Visual Time Grid', desc: 'See all rooms side by side in a live time grid. Click any slot to book instantly.', color: '#ecfdf5', border: '#a7f3d0' },
-  { icon: '✨', title: 'AI Room Booker', desc: 'Describe what you need in plain language. AI picks the best available room automatically.', color: '#fefce8', border: '#fde68a' },
-  { icon: '🏷️', title: 'Booking Tags', desc: 'Tag bookings as Client Meeting, Training, All-Hands, Interview. Filter and analyse by tag.', color: '#f5f3ff', border: '#ddd6fe' },
-  { icon: '⏱️', title: '15-min Buffer', desc: 'Automatic gap between meetings so rooms are always ready for the next booking.', color: '#fff7ed', border: '#fed7aa' },
-  { icon: '🔵', title: 'Zoom Meeting Links', desc: 'Every booking automatically gets a Zoom meeting link. No manual setup needed.', color: '#eff6ff', border: '#bfdbfe' },
-  { icon: '🔗', title: 'iCal Feed per Room', desc: "Subscribe to any room's live calendar in Google or Outlook.", color: '#fdf2f8', border: '#fbcfe8' },
-  { icon: '📧', title: 'Email Confirmations', desc: 'Instant booking confirmations sent to organisers and attendees with all details.', color: '#ecfdf5', border: '#a7f3d0' },
-  { icon: '🚫', title: 'No-show Auto-release', desc: "If no one checks in within 15 minutes, the room is automatically freed.", color: '#fff1f2', border: '#fecdd3' },
+  { icon: 'calendar', title: 'Visual Time Grid', desc: 'See all rooms side by side in a live time grid. Click any slot to book instantly.', color: '#ecfdf5', border: '#a7f3d0' },
+  { icon: 'sparkles', title: 'AI Room Booker', desc: 'Describe what you need in plain language. AI picks the best available room automatically.', color: '#fefce8', border: '#fde68a' },
+  { icon: 'tag', title: 'Booking Tags', desc: 'Tag bookings as Client Meeting, Training, All-Hands, Interview. Filter and analyse by tag.', color: '#f5f3ff', border: '#ddd6fe' },
+  { icon: 'timer', title: '15-min Buffer', desc: 'Automatic gap between meetings so rooms are always ready for the next booking.', color: '#fff7ed', border: '#fed7aa' },
+  { icon: 'video', title: 'Zoom Meeting Links', desc: 'Every booking automatically gets a Zoom meeting link. No manual setup needed.', color: '#eff6ff', border: '#bfdbfe' },
+  { icon: 'link', title: 'iCal Feed per Room', desc: "Subscribe to any room's live calendar in Google or Outlook.", color: '#fdf2f8', border: '#fbcfe8' },
+  { icon: 'mail', title: 'Email Confirmations', desc: 'Instant booking confirmations sent to organisers and attendees with all details.', color: '#ecfdf5', border: '#a7f3d0' },
+  { icon: 'ban', title: 'No-show Auto-release', desc: "If no one checks in within 15 minutes, the room is automatically freed.", color: '#fff1f2', border: '#fecdd3' },
 ]
 
 const DOOR_FEATURES = [
   {
-    icon: '🟢',
+    icon: 'dot',
     label: 'Free Room',
     title: "Instantly see what's available",
     desc: 'The display turns green and shows "Free" with a full-day schedule. Anyone can walk up and book directly — no login needed.',
@@ -29,7 +30,7 @@ const DOOR_FEATURES = [
     time: '10:30 AM',
   },
   {
-    icon: '🟡',
+    icon: 'dot',
     label: 'Starts Soon',
     title: 'Never get caught off-guard',
     desc: 'Amber alert shows the upcoming meeting and start time. The current occupant knows to wrap up — no awkward interruptions.',
@@ -43,7 +44,7 @@ const DOOR_FEATURES = [
     time: '10:55 AM',
   },
   {
-    icon: '🔴',
+    icon: 'dot',
     label: 'In Use',
     title: 'Extend or end meetings on the spot',
     desc: 'Red panel shows the live meeting. Staff can extend by 15 mins or end early directly from the panel — no need to log in anywhere.',
@@ -57,7 +58,7 @@ const DOOR_FEATURES = [
     time: '11:05 AM',
   },
   {
-    icon: '🔒',
+    icon: 'lock',
     label: 'PIN Admin Access',
     title: 'PIN-protected settings entry',
     desc: "Tap the settings gear and a PIN pad appears. Only authorised admins can access configuration — guests can't accidentally change settings.",
@@ -66,7 +67,7 @@ const DOOR_FEATURES = [
     time: '11:05 AM',
   },
   {
-    icon: '⚙️',
+    icon: 'settings',
     label: '4-Tab Settings',
     title: 'Full control from the display itself',
     desc: 'Room, Display, Booking and System tabs let you configure everything on-device — themes, visibility, booking permissions, and refresh intervals.',
@@ -82,7 +83,7 @@ function TabletScreen({ feature, settingsTab, setSettingsTab }) {
   if (feature.isPin) {
     return (
       <div style={{ background: 'linear-gradient(160deg,#0f172a,#1e293b)', padding: '28px 20px', display: 'flex', flexDirection: 'column', alignItems: 'center', minHeight: 300, animation: 'fadeIn 0.35s ease' }}>
-        <div style={{ width: 50, height: 50, borderRadius: 14, background: '#1e293b', border: '1px solid #334155', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, marginBottom: 14 }}>⚙️</div>
+        <div style={{ width: 50, height: 50, borderRadius: 14, background: '#1e293b', border: '1px solid #334155', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}><Icon name="settings" size={22} color="#94a3b8" /></div>
         <div style={{ fontSize: 18, fontWeight: 800, color: '#fff', marginBottom: 4 }}>Admin Access</div>
         <div style={{ fontSize: 12, color: '#475569', marginBottom: 20 }}>Enter your 4-digit PIN</div>
         <div style={{ display: 'flex', gap: 10, marginBottom: 22 }}>
@@ -101,7 +102,7 @@ function TabletScreen({ feature, settingsTab, setSettingsTab }) {
     return (
       <div style={{ background: '#0f172a', padding: '18px 16px', minHeight: 300, animation: 'fadeIn 0.35s ease' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14, paddingBottom: 12, borderBottom: '1px solid #1e293b' }}>
-          <div style={{ width: 32, height: 32, borderRadius: 9, background: '#1e40af', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15 }}>🖥️</div>
+          <div style={{ width: 32, height: 32, borderRadius: 9, background: '#1e40af', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="monitor" size={16} color="#fff" /></div>
           <span style={{ fontSize: 13, fontWeight: 700, color: '#fff' }}>Door Display Settings</span>
           <span style={{ marginLeft: 'auto', color: '#475569', cursor: 'pointer', fontSize: 14 }}>✕</span>
         </div>
@@ -160,10 +161,10 @@ function TabletScreen({ feature, settingsTab, setSettingsTab }) {
               ))}
             </div>
             <div style={{ padding:'9px 10px', borderRadius:8, border:'1px solid #1e293b', marginBottom:7, display:'flex', alignItems:'center', gap:6, cursor:'pointer' }}>
-              <span style={{ fontSize:13 }}>🔄</span><span style={{ fontSize:11, color:'#e2e8f0', fontWeight:600 }}>Reload Display</span>
+              <Icon name="refresh" size={13} color="#e2e8f0" /><span style={{ fontSize:11, color:'#e2e8f0', fontWeight:600 }}>Reload Display</span>
             </div>
             <div style={{ padding:'9px 10px', borderRadius:8, border:'1px solid rgba(239,68,68,0.3)', background:'rgba(239,68,68,0.06)', display:'flex', alignItems:'center', gap:6, cursor:'pointer' }}>
-              <span style={{ fontSize:13 }}>🗑️</span><span style={{ fontSize:11, color:'#ef4444', fontWeight:700 }}>Reset Setup (Clear Room & PIN)</span>
+              <Icon name="trash" size={13} color="#ef4444" /><span style={{ fontSize:11, color:'#ef4444', fontWeight:700 }}>Reset Setup (Clear Room & PIN)</span>
             </div>
           </div>
         )}
@@ -177,7 +178,7 @@ function TabletScreen({ feature, settingsTab, setSettingsTab }) {
       <div style={{ background: '#0f172a', padding: '16px 14px', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 14 }}>
           <div style={{ fontSize: 9, color: '#334155', fontWeight: 600 }}>Fri, Mar 27</div>
-          <div style={{ display: 'flex', gap: 6, fontSize: 11, color: '#334155' }}>⤢ ⌂ ⚙</div>
+          <div style={{ display: 'flex', gap: 6, fontSize: 11, color: '#334155' }}><Icon name="expand" size={12} /><Icon name="home" size={12} /><Icon name="settings" size={12} /></div>
         </div>
         <div style={{ fontSize: 18, fontWeight: 900, color: '#fff', lineHeight: 1.1, marginBottom: 10, letterSpacing: -0.5 }}>{feature.roomName}</div>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, background: `${feature.statusColor}22`, border: `1px solid ${feature.statusColor}44`, borderRadius: 7, padding: '4px 9px', marginBottom: 10, width: 'fit-content' }}>
@@ -202,14 +203,14 @@ function TabletScreen({ feature, settingsTab, setSettingsTab }) {
             : <div style={{ background: 'rgba(255,255,255,0.15)', borderRadius: 7, padding: '9px 10px' }}>
                 <div style={{ fontSize: 9, color: 'rgba(255,255,255,0.65)', fontWeight: 700, marginBottom: 3 }}>{feature.schedule.time}</div>
                 <div style={{ fontSize: 12, fontWeight: 800, color: '#fff' }}>{feature.schedule.title}</div>
-                <div style={{ fontSize: 9, color: 'rgba(255,255,255,0.55)', marginTop: 3 }}>sarah@acme.com · 👥 {feature.schedule.people}</div>
+                <div style={{ fontSize: 9, color: 'rgba(255,255,255,0.55)', marginTop: 3 }}>sarah@acme.com · {feature.schedule.people}</div>
               </div>
           }
         </div>
         <div style={{ padding: '8px', borderTop: 'rgba(0,0,0,0.15) 1px solid', background: 'rgba(0,0,0,0.1)', display: 'flex', gap: 5, justifyContent: 'flex-end' }}>
           {feature.actions.map((a, i) => (
             <div key={a} style={{ padding: '5px 8px', borderRadius: 6, background: i===0?'#fff':'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.2)', fontSize: 9, fontWeight: 700, color: i===0?'#0f172a':'#fff', cursor: 'pointer', whiteSpace: 'nowrap' }}>
-              {a==='Book Now'&&'📅 '}{a==='End Now'&&'⊗ '}{a==='+15 min'&&'⊕ '}{a==='Guest Booking'&&'👤 '}{a}
+              {a==='End Now'&&'⊗ '}{a==='+15 min'&&'⊕ '}{a}
             </div>
           ))}
         </div>
@@ -267,7 +268,7 @@ function DoorDisplaySection() {
             <div key={i} onClick={() => handleClick(i)}
               style={{ background: active===i ? '#fff' : 'transparent', border: `1px solid ${active===i ? '#e2e8f0' : 'transparent'}`, borderRadius: 14, padding: active===i ? '16px 18px' : '12px 18px', cursor: 'pointer', transition: 'all 0.25s cubic-bezier(.16,1,.3,1)', boxShadow: active===i ? '0 4px 20px rgba(0,0,0,0.07)' : 'none', position: 'relative', overflow: 'hidden' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <div style={{ width: 36, height: 36, borderRadius: 10, background: active===i ? '#f8fafc' : '#f1f5f9', border: `1px solid ${active===i ? '#e2e8f0' : 'transparent'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0, transition: 'all 0.25s' }}>{f.icon}</div>
+                <div style={{ width: 36, height: 36, borderRadius: 10, background: active===i ? '#f8fafc' : '#f1f5f9', border: `1px solid ${active===i ? '#e2e8f0' : 'transparent'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, transition: 'all 0.25s' }}><Icon name={f.icon} size={18} color={f.icon === 'dot' ? f.statusColor : '#475569'} /></div>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 14, fontWeight: 700, color: active===i ? '#0f172a' : '#64748b', transition: 'color 0.2s' }}>{f.title}</div>
                   {active === i && <div style={{ fontSize: 13, color: '#64748b', lineHeight: 1.6, marginTop: 4, animation: 'fadeIn 0.3s ease' }}>{f.desc}</div>}
@@ -371,7 +372,7 @@ export default function PlatformBooking() {
         <div className="container" style={{ position:'relative', textAlign:'center' }}>
           <span className="tag animate-fade-up" style={{ color:'#00c07a' }}>Platform</span>
           <h1 className="animate-fade-up delay-1" style={{ fontSize:'clamp(36px,5vw,64px)', fontWeight:900, letterSpacing:'-2.5px', lineHeight:1.05, color:'#fff', marginBottom:20, maxWidth:700, margin:'0 auto 20px' }}>
-            Room Booking <span style={{ background:'linear-gradient(135deg,#00c07a,#0cb8b6)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>System</span>
+            Meeting Room Booking <span style={{ background:'linear-gradient(135deg,#00c07a,#0cb8b6)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>System</span>
           </h1>
           <p className="animate-fade-up delay-2" style={{ maxWidth:520, margin:'0 auto 40px', fontSize:17, color:'rgba(255,255,255,0.55)', lineHeight:1.7 }}>The complete meeting room booking platform. Visual time grid, smart suggestions, Zoom integration, door displays, and analytics — all in one place.</p>
           <div className="animate-fade-up delay-3" style={{ display:'flex', gap:12, flexWrap:'wrap', justifyContent:'center', marginBottom:48 }}>
@@ -392,7 +393,7 @@ export default function PlatformBooking() {
               <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:12 }}>
                 <div style={{ fontSize:12, fontWeight:700, color:'#e2e8f0' }}>Today's Availability</div>
                 <div style={{ display:'flex', gap:6 }}>
-                  <div style={{ padding:'4px 10px', borderRadius:6, background:'rgba(0,192,122,0.15)', border:'1px solid rgba(0,192,122,0.3)', fontSize:10, color:'#00c07a', fontWeight:600 }}>✨ AI Book</div>
+                  <div style={{ padding:'4px 10px', borderRadius:6, background:'rgba(0,192,122,0.15)', border:'1px solid rgba(0,192,122,0.3)', fontSize:10, color:'#00c07a', fontWeight:600 }}>AI Book</div>
                   <div style={{ padding:'4px 10px', borderRadius:6, background:'rgba(255,255,255,0.05)', border:'1px solid #1e293b', fontSize:10, color:'#64748b', fontWeight:600 }}>Today ▾</div>
                 </div>
               </div>
@@ -408,7 +409,7 @@ export default function PlatformBooking() {
                 </div>
               ))}
               <div style={{ marginTop:12, padding:'10px 12px', background:'rgba(0,192,122,0.08)', borderRadius:10, border:'1px solid rgba(0,192,122,0.2)', display:'flex', alignItems:'center', gap:8 }}>
-                <span style={{ fontSize:16 }}>✨</span>
+                <Icon name="sparkles" size={16} color="#00c07a" />
                 <div style={{ fontSize:12, color:'#94a3b8' }}><strong style={{ color:'#00c07a' }}>AI Suggestion:</strong> "Focus Room is free for your 1hr slot at 11AM — no conflicts"</div>
                 <div style={{ marginLeft:'auto', padding:'4px 10px', background:'#00c07a', borderRadius:6, fontSize:10, fontWeight:700, color:'#fff', cursor:'pointer' }}>Book →</div>
               </div>
@@ -429,7 +430,7 @@ export default function PlatformBooking() {
               <div key={f.title} className="reveal" style={{ animationDelay:`${i*0.06}s`, background:f.color, border:`1px solid ${f.border}`, borderRadius:16, padding:'24px 22px', transition:'transform 0.25s, box-shadow 0.25s' }}
                 onMouseEnter={e=>{e.currentTarget.style.transform='translateY(-4px)';e.currentTarget.style.boxShadow=`0 16px 40px ${f.border}80`}}
                 onMouseLeave={e=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='none'}}>
-                <div style={{ fontSize:28, marginBottom:14 }}>{f.icon}</div>
+                <div style={{ marginBottom:14 }}><Icon name={f.icon} size={28} color="#0f172a" /></div>
                 <h3 style={{ fontSize:14, fontWeight:700, marginBottom:8, color:'#0f172a' }}>{f.title}</h3>
                 <p style={{ fontSize:13, color:'#64748b', lineHeight:1.65 }}>{f.desc}</p>
               </div>
@@ -508,7 +509,7 @@ export default function PlatformBooking() {
                     </div>
                   ))}
                   <div style={{ marginTop:14, padding:'10px 14px', background:'#fef2f2', border:'1px solid #fecaca', borderRadius:10, display:'flex', alignItems:'center', gap:10 }}>
-                    <span style={{ fontSize:16 }}>⚠️</span>
+                    <Icon name="alert" size={16} color="#dc2626" />
                     <div>
                       <div style={{ fontSize:12, fontWeight:700, color:'#dc2626' }}>Conflict prevented</div>
                       <div style={{ fontSize:11, color:'#ef4444' }}>Board Room 11AM already booked — showing next available</div>
@@ -528,7 +529,7 @@ export default function PlatformBooking() {
             <div className="reveal">
               <div style={{ background:'linear-gradient(160deg,#0f172a,#1a2744)', borderRadius:20, padding:28, boxShadow:'0 24px 60px rgba(0,0,0,0.2)' }}>
                 <div style={{ fontSize:11, fontWeight:700, color:'#475569', letterSpacing:'1px', textTransform:'uppercase', marginBottom:16 }}>Check-in Flow</div>
-                {[{time:'10:00',label:'Meeting starts',sub:'Booking confirmed · Board Room',color:'#00c07a',done:true},{time:'10:05',label:'QR check-in scanned',sub:'sarah@acme.com checked in ✓',color:'#00c07a',done:true},{time:'10:15',label:'Grace period ends',sub:'Auto-release cancelled — room in use',color:'#3b82f6',done:true},{time:'10:30',label:'No-show detected',sub:'No check-in → room auto-released 🔓',color:'#f59e0b',done:false}].map((s,i)=>(
+                {[{time:'10:00',label:'Meeting starts',sub:'Booking confirmed · Board Room',color:'#00c07a',done:true},{time:'10:05',label:'QR check-in scanned',sub:'sarah@acme.com checked in ✓',color:'#00c07a',done:true},{time:'10:15',label:'Grace period ends',sub:'Auto-release cancelled — room in use',color:'#3b82f6',done:true},{time:'10:30',label:'No-show detected',sub:'No check-in → room auto-released',color:'#f59e0b',done:false}].map((s,i)=>(
                   <div key={i} style={{ display:'flex', gap:14, marginBottom:16 }}>
                     <div style={{ display:'flex', flexDirection:'column', alignItems:'center' }}>
                       <div style={{ width:10, height:10, borderRadius:'50%', background:s.done?s.color:'#1e293b', border:'2px solid '+s.color, flexShrink:0, marginTop:3 }}/>

@@ -59,6 +59,15 @@ function RevealObserver() {
 export default function App() {
   return (
     <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  )
+}
+
+// Everything inside the router. The build-time prerender (src/entry-server.jsx)
+// wraps this in a StaticRouter so each page is saved as real HTML.
+export function AppContent() {
+  return (
       <ModalProvider>
         <ScrollTop />
         <RevealObserver />
@@ -105,6 +114,5 @@ export default function App() {
         <DemoModal />
         <WhatsApp />
       </ModalProvider>
-    </BrowserRouter>
   )
 }
