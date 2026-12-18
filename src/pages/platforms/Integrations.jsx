@@ -12,18 +12,22 @@ const LOGOS = {
   msso:    <svg viewBox="0 0 40 40" width="30" height="30" fill="none"><rect width="40" height="40" rx="10" fill="#0078D4"/><rect x="9" y="9" width="9" height="9" rx="1" fill="#fff" opacity=".9"/><rect x="22" y="9" width="9" height="9" rx="1" fill="#fff" opacity=".9"/><rect x="9" y="22" width="9" height="9" rx="1" fill="#fff" opacity=".9"/><rect x="22" y="22" width="9" height="9" rx="1" fill="#fff" opacity=".9"/></svg>,
   ical:    <svg viewBox="0 0 40 40" width="30" height="30" fill="none"><rect width="40" height="40" rx="10" fill="#FF3B30"/><rect x="6" y="13" width="28" height="20" rx="2" fill="#fff"/><rect x="6" y="13" width="28" height="8" rx="2" fill="#FF3B30"/><rect x="13" y="6" width="3.5" height="9" rx="1.75" fill="#CC2D26"/><rect x="23.5" y="6" width="3.5" height="9" rx="1.75" fill="#CC2D26"/><text x="20" y="28" textAnchor="middle" fontSize="8" fontWeight="800" fill="#FF3B30" fontFamily="Inter,sans-serif">iCal</text></svg>,
   door:    <svg viewBox="0 0 40 40" width="30" height="30" fill="none"><rect width="40" height="40" rx="10" fill="#ecfdf5"/><rect x="10" y="6" width="20" height="28" rx="3" fill="#0f172a"/><rect x="12" y="8" width="16" height="20" rx="1.5" fill="#1e293b"/><rect x="12" y="9" width="16" height="4" rx="0.5" fill="#00c07a" opacity="0.8"/><circle cx="26" cy="21" r="1.8" fill="#475569"/></svg>,
+  mail:    <svg viewBox="0 0 40 40" width="30" height="30" fill="none"><rect width="40" height="40" rx="10" fill="#ecfdf5"/><rect x="7" y="11" width="26" height="18" rx="2.5" fill="#00c07a"/><path d="M7 13.5l13 9 13-9" stroke="#fff" strokeWidth="1.8" fill="none"/></svg>,
   teams:   <svg viewBox="0 0 40 40" width="30" height="30" fill="none"><rect width="40" height="40" rx="10" fill="#5558AF"/><circle cx="25" cy="14" r="5" fill="#fff" opacity="0.9"/><rect x="16" y="20" width="18" height="11" rx="3" fill="#fff" opacity="0.9"/><circle cx="15" cy="16" r="4" fill="#fff"/><rect x="7" y="22" width="13" height="9" rx="2.5" fill="#fff" opacity="0.8"/></svg>,
 }
 
+// Floating logos beside the hero heading (wide screens only).
+// x = centre position across that side, settleY = how high it floats.
 const FALLING = [
-  { key: 'gcal',    label: 'Google Calendar', delay: 0, settleY: 280, floatDur: '3.8s', floatPhase: '0s'    },
-  { key: 'outlook', label: 'Microsoft 365',   delay: 0, settleY: 200, floatDur: '4.4s', floatPhase: '-1.2s' },
-  { key: 'zoom',    label: 'Zoom',            delay: 0, settleY: 320, floatDur: '3.2s', floatPhase: '-0.5s' },
-  { key: 'teams',   label: 'MS Teams',        delay: 0, settleY: 160, floatDur: '5.0s', floatPhase: '-2.1s' },
-  { key: 'google',  label: 'Google SSO',      delay: 0, settleY: 260, floatDur: '3.6s', floatPhase: '-0.8s' },
-  { key: 'msso',    label: 'Microsoft SSO',   delay: 0, settleY: 190, floatDur: '4.2s', floatPhase: '-1.7s' },
-  { key: 'ical',    label: 'iCal Feed',       delay: 0, settleY: 340, floatDur: '2.9s', floatPhase: '-0.3s' },
-  { key: 'door',    label: 'Door Display',    delay: 0, settleY: 230, floatDur: '4.8s', floatPhase: '-1.4s' },
+  { key: 'gcal',    label: 'Google Calendar', side: 'left',  x: 18, settleY: 300, floatDur: '3.8s', floatPhase: '0s'    },
+  { key: 'zoom',    label: 'Zoom',            side: 'left',  x: 36, settleY: 150, floatDur: '3.2s', floatPhase: '-0.5s' },
+  { key: 'outlook', label: 'Microsoft 365',   side: 'left',  x: 52, settleY: 300, floatDur: '4.4s', floatPhase: '-1.2s' },
+  { key: 'teams',   label: 'MS Teams',        side: 'left',  x: 70, settleY: 150, floatDur: '5.0s', floatPhase: '-2.1s' },
+  { key: 'ical',    label: 'iCal Feed',       side: 'left',  x: 84, settleY: 300, floatDur: '2.9s', floatPhase: '-0.3s' },
+  { key: 'google',  label: 'Google SSO',      side: 'right', x: 18, settleY: 150, floatDur: '3.6s', floatPhase: '-0.8s' },
+  { key: 'msso',    label: 'Microsoft SSO',   side: 'right', x: 40, settleY: 300, floatDur: '4.2s', floatPhase: '-1.7s' },
+  { key: 'door',    label: 'Door Display',    side: 'right', x: 62, settleY: 150, floatDur: '4.8s', floatPhase: '-1.4s' },
+  { key: 'mail',    label: 'Email Alerts',    side: 'right', x: 82, settleY: 300, floatDur: '4.0s', floatPhase: '-2.4s' },
 ]
 
 const INTEGRATIONS = [
@@ -52,7 +56,7 @@ const INTEGRATIONS = [
   {
     category: 'Notifications', color: '#f97316', bg: '#fff7ed', border: '#fed7aa',
     items: [
-      { name: 'Email Alerts', logo: 'gcal', plan: 'Starter', planColor: '#00c07a', planBg: '#ecfdf5', desc: 'Instant booking confirmations, visitor arrival alerts, and no-show notifications sent automatically.', features: ['Booking confirmations', 'Visitor arrival alerts', 'No-show notifications', 'Custom email templates'] },
+      { name: 'Email Alerts', logo: 'mail', plan: 'Starter', planColor: '#00c07a', planBg: '#ecfdf5', desc: 'Instant booking confirmations, visitor arrival alerts, and no-show notifications sent automatically.', features: ['Booking confirmations', 'Visitor arrival alerts', 'No-show notifications', 'Custom email templates'] },
       { name: 'Door Display', logo: 'door', plan: 'Pro',     planColor: '#0F799B', planBg: '#eff6ff', desc: 'Any iPad or Android tablet becomes a live room panel. Real-time status, no-login booking, guest access.', features: ['Real-time status', 'No-login booking', 'Guest check-in', 'Any tablet device'] },
     ]
   },
@@ -242,12 +246,6 @@ function IntegrationShowcase() {
 
 export default function Integrations() {
   const { openModal } = useModal()
-  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth <= 768)
-  useEffect(() => {
-    const onResize = () => setIsMobile(window.innerWidth <= 768)
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
 
   return (
     <>
@@ -255,28 +253,25 @@ export default function Integrations() {
       <main style={{ paddingTop: 64, fontFamily: 'Inter,sans-serif' }}>
 
       {/* ══ HERO — falling logos ════════════════════════════════ */}
-      <section style={{ position: 'relative', overflow: 'hidden', borderBottom: '1px solid #e2e8f0', background: '#fff', minHeight: isMobile ? 'auto' : 580 }}>
+      <section style={{ position: 'relative', overflow: 'hidden', borderBottom: '1px solid #e2e8f0', background: '#fff', minHeight: 580 }} className="int-hero">
         {/* Grid background */}
         <div style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(0,192,122,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,192,122,0.045) 1px,transparent 1px)', backgroundSize: '64px 64px', pointerEvents: 'none' }} />
         {/* Centre glow */}
         <div style={{ position: 'absolute', top: '40%', left: '50%', transform: 'translate(-50%,-50%)', width: 700, height: 500, background: 'radial-gradient(ellipse,rgba(0,192,122,0.07),transparent 65%)', pointerEvents: 'none' }} />
 
-        {/* LEFT logos — hidden on mobile */}
-        {!isMobile && <div style={{ position: 'absolute', bottom: 0, left: 0, width: '22%', height: 440, display: 'flex', justifyContent: 'space-around', alignItems: 'flex-end', padding: '0 8px', pointerEvents: 'none', zIndex: 2 }}>
-          {FALLING.slice(0, 4).map(item => (
-            <FallingLogo key={item.key} logoKey={item.key} label={item.label} delay={item.delay} settleY={item.settleY} floatDur={item.floatDur} floatPhase={item.floatPhase} />
-          ))}
-        </div>}
-
-        {/* RIGHT logos — hidden on mobile */}
-        {!isMobile && <div style={{ position: 'absolute', bottom: 0, right: 0, width: '22%', height: 440, display: 'flex', justifyContent: 'space-around', alignItems: 'flex-end', padding: '0 8px', pointerEvents: 'none', zIndex: 2 }}>
-          {FALLING.slice(4).map(item => (
-            <FallingLogo key={item.key} logoKey={item.key} label={item.label} delay={item.delay} settleY={item.settleY} floatDur={item.floatDur} floatPhase={item.floatPhase} />
-          ))}
-        </div>}
+        {/* Floating logos either side of the heading — wide screens only */}
+        {['left','right'].map(side => (
+          <div key={side} className="int-side" style={{ position: 'absolute', bottom: 0, [side]: 0, width: 'calc((100% - 720px) / 2)', height: 440, pointerEvents: 'none', zIndex: 2 }}>
+            {FALLING.filter(f => f.side === side).map(item => (
+              <div key={item.key} style={{ position: 'absolute', bottom: 0, left: `${item.x}%`, transform: 'translateX(-50%)' }}>
+                <FallingLogo logoKey={item.key} label={item.label} delay={0} settleY={item.settleY} floatDur={item.floatDur} floatPhase={item.floatPhase} />
+              </div>
+            ))}
+          </div>
+        ))}
 
         {/* Centre content */}
-        <div style={{ position: 'relative', zIndex: 6, textAlign: 'center', padding: '80px 24px 200px' }}>
+        <div className="int-hero-body" style={{ position: 'relative', zIndex: 6, textAlign: 'center', padding: '80px 24px 200px' }}>
           <span className="tag animate-fade-up">Integrations</span>
           <h1 className="h1 animate-fade-up delay-1" style={{ fontSize: 'clamp(28px,3.5vw,52px)', marginBottom: 18 }}>
             Connects with <span style={{ background: 'linear-gradient(135deg,#00c07a,#0F799B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 900 }}>everything</span><br />your team already uses
@@ -289,14 +284,40 @@ export default function Integrations() {
             <a href="https://go.spaciohub.com" target="_blank" rel="noreferrer" className="btn btn-outline btn-lg">Try free for 14 days</a>
           </div>
           <div className="animate-fade-up delay-4" style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-            {[['8+','Integrations','#00c07a','#ecfdf5','#a7f3d0'],['2','Calendar apps','#4285F4','#eff6ff','#bfdbfe'],['2','SSO providers','#0078D4','#eff6ff','#bfdbfe']].map(([n,l,col,bg,border]) => (
+            {[['9','Integrations','#00c07a','#ecfdf5','#a7f3d0'],['3','Calendar apps','#4285F4','#eff6ff','#bfdbfe'],['2','Video platforms','#2D8CFF','#eff6ff','#bfdbfe'],['2','Sign-in providers','#0078D4','#eff6ff','#bfdbfe']].map(([n,l,col,bg,border]) => (
               <div key={l} style={{ background: bg, border: `1.5px solid ${border}`, borderRadius: 12, padding: '10px 20px', textAlign: 'center' }}>
                 <div style={{ fontSize: 22, fontWeight: 900, color: col, lineHeight: 1 }}>{n}</div>
                 <div style={{ fontSize: 11, color: '#64748b', marginTop: 3, fontWeight: 500 }}>{l}</div>
               </div>
             ))}
           </div>
+          <div className="int-strip">
+            {FALLING.map(item => (
+              <div key={item.key} className="int-chip">{LOGOS[item.key]}<span>{item.label}</span></div>
+            ))}
+          </div>
         </div>
+        <style>{`
+          .int-strip { display: none; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 720px; margin: 32px auto 0; }
+          .int-chip { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 6px 12px 6px 6px; box-shadow: 0 2px 8px rgba(15,23,42,.05); font-size: 13px; font-weight: 600; color: #334155; }
+          .int-chip svg { width: 28px; height: 28px; display: block; }
+          /* The network diagram is too dense to read on a phone; the logo row and grid above cover it */
+          @media (max-width: 639px) { .int-eco { display: none; } }
+          .int-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; margin: 0 auto; }
+          @media (max-width: 519px) { .int-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .int-grid > :last-child { grid-column: 1 / -1; } }
+          @media (max-width: 1279px) {
+            .int-side { display: none; }
+            .int-strip { display: flex; }
+            .int-hero { min-height: 0 !important; }
+            .int-hero-body { padding: 64px 20px 64px !important; }
+          }
+          @media (max-width: 559px) {
+            .int-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 360px; }
+            .int-chip { font-size: 12px; padding: 5px 10px 5px 5px; }
+            .int-chip svg { width: 24px; height: 24px; }
+            .int-strip > :last-child { grid-column: 1 / -1; justify-self: center; }
+          }
+        `}</style>
       </section>
 
       {/* ══ INTERACTIVE AUTO-ADVANCING SECTION ═════════════════ */}
@@ -317,7 +338,7 @@ export default function Integrations() {
             <span className="tag reveal">Full list</span>
             <h2 className="h2 reveal">All <span style={{ background: 'linear-gradient(135deg,#00c07a,#0F799B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 900 }}>integrations</span> at a glance</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: (typeof window !== 'undefined' && window.innerWidth <= 768) ? 'repeat(2,1fr)' : 'repeat(4,1fr)', gap: 12 }}>
+          <div className="int-grid" style={{ display: 'grid', gap: 12 }}>
             {[
               { name: 'Google Calendar', sub: 'Two-way sync',       logo: 'gcal',    color: '#4285F4', bg: '#eff6ff', border: '#bfdbfe', plan: 'Pro',     planColor: '#0F799B' },
               { name: 'Microsoft 365',   sub: 'Outlook & Exchange', logo: 'outlook', color: '#0078D4', bg: '#eff6ff', border: '#bfdbfe', plan: 'Pro',     planColor: '#0F799B' },
@@ -327,6 +348,7 @@ export default function Integrations() {
               { name: 'Microsoft SSO',   sub: 'Azure AD / Entra',   logo: 'msso',    color: '#0078D4', bg: '#eff6ff', border: '#bfdbfe', plan: 'Max',     planColor: '#7c3aed' },
               { name: 'iCal Feed',       sub: 'Apple & Outlook',    logo: 'ical',    color: '#FF3B30', bg: '#fff1f2', border: '#fecdd3', plan: 'Starter', planColor: '#00c07a' },
               { name: 'Door Display',    sub: 'Real-time panels',   logo: 'door',    color: '#00c07a', bg: '#ecfdf5', border: '#a7f3d0', plan: 'Pro',     planColor: '#0F799B' },
+              { name: 'Email Alerts',    sub: 'Bookings & visitors', logo: 'mail',   color: '#00c07a', bg: '#ecfdf5', border: '#a7f3d0', plan: 'Starter', planColor: '#00c07a' },
             ].map((item, i) => (
               <div key={item.name} className="reveal" style={{ animationDelay: `${i*0.05}s`, background: '#fff', border: '1px solid #e2e8f0', borderRadius: 16, padding: '18px 16px', display: 'flex', flexDirection: 'column', gap: 10, transition: 'all 0.2s', cursor: 'default' }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = item.color; e.currentTarget.style.background = item.bg; e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = `0 10px 28px ${item.color}20` }}
@@ -352,9 +374,9 @@ export default function Integrations() {
 
 
       {/* ══ NETWORK VISUALISATION ══════════════════════════════ */}
-      <section style={{ background: '#080c18', padding: '80px 0 0' }}>
+      <section className="int-eco" style={{ background: '#080c18', padding: '80px 0 0' }}>
         <div style={{ textAlign: 'center', marginBottom: 48, padding: '0 24px' }}>
-          <span className="tag reveal" style={{ background: 'rgba(0,192,122,.15)', color: '#00c07a', border: '1px solid rgba(0,192,122,.25)' }}>Platform ecosystem</span>
+          <span className="tag reveal" style={{ display: 'inline-block', padding: '4px 12px', borderRadius: 100, background: 'rgba(0,192,122,.15)', color: '#00c07a', border: '1px solid rgba(0,192,122,.25)' }}>Platform ecosystem</span>
           <h2 className="h2 reveal" style={{ color: '#f1f5f9' }}>See how <span style={{ background: 'linear-gradient(135deg,#00c07a,#0F799B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 900 }}>everything connects</span></h2>
           <p className="lead reveal" style={{ color: '#94a3b8', maxWidth: 480, margin: '0 auto' }}>
             SpacioHub sits at the centre of your workspace stack.

@@ -240,7 +240,8 @@ export default function NetworkViz() {
       const isMobile = W < 640
       const cx = W / 2, cy = H / 2
       // On mobile use width as the reference so nodes never overflow sides
-      const m = isMobile ? W * 0.88 : Math.min(W, H)
+      // Tablets: shrink the layout so the outer ring and its labels stay on screen
+      const m = isMobile ? W * 0.88 : Math.min(W, H, (W / 2 - 140) / 0.43)
       // Scale node radii down on mobile
       const rs = isMobile ? 0.62 : 1
       nodes.forEach(n => {
@@ -286,7 +287,7 @@ export default function NetworkViz() {
       const cf     = nodes.find(n => n.id === 'cf')
       const clusterR = isMobile ? m * .34 : m * .38
       if (intHub) { intHub.bx = cx + clusterR; intHub.by = cy + clusterR; intHub.x = intHub.bx; intHub.y = intHub.by }
-      if (cf)     { cf.bx = cx + clusterR + 22; cf.by = cy + clusterR - 18; cf.x = cf.bx; cf.y = cf.by }
+      if (cf)     { cf.bx = cx + clusterR + 58 * rs; cf.by = cy + clusterR - 44 * rs; cf.x = cf.bx; cf.y = cf.by }
     }
 
     // ── Particles ─────────────────────────────────────────────────
@@ -499,7 +500,7 @@ export default function NetworkViz() {
   }
 
   return (
-    <div style={{ position: 'relative', width: '100%', height: 860 }}>
+    <div style={{ position: 'relative', width: '100%', height: 'clamp(560px, 92vw, 860px)' }}>
       <canvas
         ref={canvasRef}
         style={{ width: '100%', height: '100%', display: 'block' }}
@@ -524,7 +525,7 @@ export default function NetworkViz() {
       />
 
       {/* Legend — desktop only */}
-      <div style={{ position:'absolute', bottom:18, right:18, background:'rgba(6,9,20,.94)', border:'1px solid rgba(255,255,255,.09)', borderRadius:12, padding:'12px 16px', backdropFilter:'blur(20px)', display: typeof window !== 'undefined' && window.innerWidth < 640 ? 'none' : 'block' }}>
+      <div style={{ position:'absolute', bottom:18, right:18, background:'rgba(6,9,20,.94)', border:'1px solid rgba(255,255,255,.09)', borderRadius:12, padding:'12px 16px', backdropFilter:'blur(20px)', display: typeof window !== 'undefined' && window.innerWidth < 1024 ? 'none' : 'block' }}>
         <div style={{ fontSize:9, color:'#475569', textTransform:'uppercase', letterSpacing:'1.2px', marginBottom:9, fontWeight:600 }}>Legend</div>
         {[['#06b6d4','Core'],['#3b82f6','Spaces'],['#10b981','Billing'],['#ec4899','Comms'],['#f59e0b','Analytics'],['#8b5cf6','Integrations']].map(([color, label]) => (
           <div key={label} style={{ display:'flex', alignItems:'center', gap:8, marginBottom:5, fontSize:11, color:'#94a3b8' }}>
