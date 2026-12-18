@@ -1,6 +1,7 @@
 import SEO from '../../components/SEO'
 import React, { useState } from 'react'
 import { useModal } from '../../components/ModalContext'
+import Icon from '../../components/Icon'
 
 const SVG_ICONS = {
   zap:  `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ca8a04" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
@@ -81,8 +82,8 @@ function EnergyDashboardVisual() {
               <div style={{ height: '100%', width: `${r.util}%`, background: '#dc2626', borderRadius: 100 }} />
             </div>
             <div style={{ display: 'flex', gap: 12, fontSize: 9, color: '#94a3b8' }}>
-              <span>⚡ {r.kwhUsed} kWh used</span>
-              <span style={{ color: '#dc2626', fontWeight: 600 }}>🔴 {r.kwhWasted} kWh wasted</span>
+              <span>{r.kwhUsed} kWh used</span>
+              <span style={{ color: '#dc2626', fontWeight: 600 }}>{r.kwhWasted} kWh wasted</span>
               <span>≈ {r.co2} kg CO₂</span>
               <span>≈ {r.aed} AED</span>
             </div>
@@ -93,11 +94,11 @@ function EnergyDashboardVisual() {
       {/* Recommendation */}
       <div style={{ padding: '12px 18px' }}>
         <div style={{ padding: '10px 12px', background: '#fef9c3', border: '1px solid #fde68a', borderRadius: 10, display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-          <span style={{ fontSize: 13, flexShrink: 0 }}>⚠️</span>
+          <Icon name="alert" size={14} color="#dc2626" />
           <span style={{ fontSize: 11, color: '#92400e' }}>Board Room is only 5% utilised — consider consolidating or repurposing to save <strong>~104 AED/month</strong></span>
         </div>
         <div style={{ padding: '10px 12px', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 10, display: 'flex', alignItems: 'flex-start', gap: 8, marginTop: 6 }}>
-          <span style={{ fontSize: 13, flexShrink: 0 }}>💡</span>
+          <Icon name="lightbulb" size={14} color="#d97706" />
           <span style={{ fontSize: 11, color: '#1e40af' }}>491 kg CO₂ emitted from unused room time in 30 days. Reducing idle time by 20% would save <strong>98 kg CO₂</strong>.</span>
         </div>
       </div>
@@ -294,7 +295,7 @@ export default function EnergyPage() {
               <div className="reveal">
                 <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 16, overflow: 'hidden', boxShadow: '0 8px 32px rgba(0,0,0,0.06)' }}>
                   <div style={{ padding: '16px 20px', borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ fontSize: 18 }}>👍</span>
+                    <Icon name="thumbsUp" size={18} color="#00c07a" />
                     <span style={{ fontSize: 14, fontWeight: 700, color: '#0f172a' }}>Recommendations</span>
                   </div>
                   <div style={{ padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>

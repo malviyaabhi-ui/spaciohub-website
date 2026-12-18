@@ -2,6 +2,7 @@ import SEO from '../../components/SEO'
 import { PAGE_SEO } from '../../components/pageSEO'
 import React, { useState, useEffect, useRef } from 'react'
 import { useModal } from '../../components/ModalContext'
+import Icon from '../../components/Icon'
 
 const PROMPTS = [
   { text: '"Book a quiet room for 2 hours this afternoon"',    result: { room:'Focus Room',time:'2:00 – 4:00 PM',floor:'Floor 1',cap:'4 people',reason:'Quiet, soundproofed, no conflicts' } },
@@ -46,7 +47,7 @@ function AIDemo() {
   return (
     <div style={{ background:'linear-gradient(160deg,#0f172a,#1a2744)', borderRadius:20, padding:28, boxShadow:'0 24px 60px rgba(0,0,0,0.25)', border:'1px solid #1e293b' }}>
       <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:20 }}>
-        <div style={{ width:32,height:32,borderRadius:9,background:'linear-gradient(135deg,#f59e0b,#d97706)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:16 }}>✨</div>
+        <div style={{ width:32,height:32,borderRadius:9,background:'linear-gradient(135deg,#f59e0b,#d97706)',display:'flex',alignItems:'center',justifyContent:'center' }}><Icon name="sparkles" size={16} color="#fff" /></div>
         <div>
           <div style={{ fontSize:12,fontWeight:700,color:'#fff' }}>AI Room Booker</div>
           <div style={{ fontSize:10,color:'#475569' }}>Powered by SpacioHub AI</div>
@@ -169,7 +170,7 @@ export default function AIBooker() {
               { title:'Learns your patterns',  desc:'Notices your preferred rooms, usual times, and recurring bookings to make smarter suggestions over time.' },
             ].map((f,i) => (
               <div key={f.title} className="card reveal" style={{ animationDelay:`${i*0.08}s` }}>
-                <div style={{ width:36,height:36,borderRadius:9,background:'#fefce8',border:'1px solid #fde68a',display:'flex',alignItems:'center',justifyContent:'center',marginBottom:14,fontSize:18 }}>✨</div>
+                <div style={{ width:36,height:36,borderRadius:9,background:'#fefce8',border:'1px solid #fde68a',display:'flex',alignItems:'center',justifyContent:'center',marginBottom:14 }}><Icon name="sparkles" size={18} color="#d97706" /></div>
                 <h3 style={{ fontSize:15,fontWeight:700,marginBottom:8,color:'#0f172a' }}>{f.title}</h3>
                 <p style={{ fontSize:13,color:'#64748b',lineHeight:1.65 }}>{f.desc}</p>
               </div>
@@ -181,7 +182,7 @@ export default function AIBooker() {
       <section style={{ background:'linear-gradient(135deg,#0a1628,#0f172a)', borderTop:'1px solid #1e293b', padding:'80px 0', textAlign:'center', position:'relative', overflow:'hidden' }}>
         <div style={{ position:'absolute',top:-80,left:'50%',transform:'translateX(-50%)',width:600,height:300,background:'radial-gradient(ellipse,rgba(245,158,11,0.08),transparent 65%)',pointerEvents:'none' }}/>
         <div className="container" style={{ position:'relative' }}>
-          <div style={{ fontSize:56, marginBottom:16 }}>✨</div>
+          <div style={{ marginBottom:16, display:'flex', justifyContent:'center' }}><Icon name="sparkles" size={48} color="#d97706" /></div>
           <h2 className="h2 reveal" style={{ marginBottom:14 }}>Book any room by just <span style={{ background:'linear-gradient(135deg,#f59e0b,#ea580c)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text', fontWeight:900 }}>describing it</span></h2>
           <p className="lead reveal" style={{ marginBottom:36, color:'#64748b' }}>14-day free trial. No credit card required.</p>
           <div className="reveal" style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap' }}>

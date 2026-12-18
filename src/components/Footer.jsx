@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useModal } from './ModalContext'
+import Icon, { UaeFlag } from './Icon'
 
 const LOGO = 'https://svksiwnalmrjjnskycqb.supabase.co/storage/v1/object/public/assets/logo-no-background.png'
 const LANGUAGES = ['English', 'Arabic', 'French', 'German', 'Spanish']
@@ -45,14 +46,14 @@ export default function Footer() {
               <div style={{ display:'flex', flexDirection:'column', gap:6 }}>
                 <a href="mailto:contact@spaciohub.com" style={{ fontSize:12, color:'#475569', textDecoration:'none', display:'flex', alignItems:'center', gap:7, transition:'color 0.15s' }}
                   onMouseEnter={e=>e.currentTarget.style.color='#00c07a'} onMouseLeave={e=>e.currentTarget.style.color='#475569'}>
-                  <span>✉</span> contact@spaciohub.com
+                  <Icon name="mail" size={14} /> contact@spaciohub.com
                 </a>
                 <a href="https://wa.me/971585889306" target="_blank" rel="noreferrer" style={{ fontSize:12, color:'#475569', textDecoration:'none', display:'flex', alignItems:'center', gap:7, transition:'color 0.15s' }}
                   onMouseEnter={e=>e.currentTarget.style.color='#00c07a'} onMouseLeave={e=>e.currentTarget.style.color='#475569'}>
-                  <span>📱</span> +971 58 588 9306
+                  <Icon name="phone" size={14} /> +971 58 588 9306
                 </a>
                 <span style={{ fontSize:12, color:'#475569', display:'flex', alignItems:'center', gap:7 }}>
-                  <span>📍</span> Dubai, UAE
+                  <Icon name="mapPin" size={14} /> Dubai, UAE
                 </span>
               </div>
             </div>
@@ -140,13 +141,13 @@ export default function Footer() {
             <a href="https://risertechnologies.net" target="_blank" rel="noreferrer" style={{ color:'#475569', textDecoration:'none' }}
               onMouseEnter={e=>e.target.style.color='#00c07a'} onMouseLeave={e=>e.target.style.color='#475569'}>
               Riser Technologies
-            </a>. All rights reserved. · 🇦🇪 Made in the UAE
+            </a>. All rights reserved. · <UaeFlag /> Made in the UAE
           </p>
           <div style={{ display:'flex', alignItems:'center', gap:16 }}>
             <div style={{ position:'relative' }}>
               <button onClick={()=>setLangOpen(o=>!o)}
                 style={{ display:'flex', alignItems:'center', gap:5, background:'#1e293b', border:'1px solid #334155', borderRadius:7, padding:'5px 10px', fontSize:11, color:'#94a3b8', cursor:'pointer', fontFamily:'Inter,sans-serif' }}>
-                🌐 {lang} ▾
+                <Icon name="globe" size={12} /> {lang} ▾
               </button>
               {langOpen && (
                 <div style={{ position:'absolute', bottom:'100%', right:0, marginBottom:4, background:'#1e293b', border:'1px solid #334155', borderRadius:10, overflow:'hidden', zIndex:9999, minWidth:130, boxShadow:'0 8px 24px rgba(0,0,0,0.4)' }}>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useModal } from './ModalContext'
+import Icon from './Icon'
 
 export default function DemoModal() {
   const { open, closeModal } = useModal()
@@ -26,12 +27,12 @@ export default function DemoModal() {
       <div className="modal-box" style={{ maxWidth: 520 }}>
         <button className="modal-close" onClick={closeModal}>✕</button>
         <div style={{ display: 'flex', gap: 8, marginBottom: 24, background: '#f1f5f9', borderRadius: 10, padding: 4 }}>
-          <button onClick={() => setTab('live')} style={{ flex: 1, padding: '8px 12px', borderRadius: 8, border: 'none', cursor: 'pointer', fontFamily: 'Inter,sans-serif', fontSize: 13, fontWeight: 600, transition: 'all 0.15s', background: tab === 'live' ? '#fff' : 'transparent', color: tab === 'live' ? '#0f172a' : '#64748b', boxShadow: tab === 'live' ? '0 1px 4px rgba(0,0,0,0.08)' : 'none' }}>🚀 Try Live Demo</button>
-          <button onClick={() => setTab('request')} style={{ flex: 1, padding: '8px 12px', borderRadius: 8, border: 'none', cursor: 'pointer', fontFamily: 'Inter,sans-serif', fontSize: 13, fontWeight: 600, transition: 'all 0.15s', background: tab === 'request' ? '#fff' : 'transparent', color: tab === 'request' ? '#0f172a' : '#64748b', boxShadow: tab === 'request' ? '0 1px 4px rgba(0,0,0,0.08)' : 'none' }}>📅 Request Walkthrough</button>
+          <button onClick={() => setTab('live')} style={{ flex: 1, padding: '8px 12px', borderRadius: 8, border: 'none', cursor: 'pointer', fontFamily: 'Inter,sans-serif', fontSize: 13, fontWeight: 600, transition: 'all 0.15s', background: tab === 'live' ? '#fff' : 'transparent', color: tab === 'live' ? '#0f172a' : '#64748b', boxShadow: tab === 'live' ? '0 1px 4px rgba(0,0,0,0.08)' : 'none' }}>Try Live Demo</button>
+          <button onClick={() => setTab('request')} style={{ flex: 1, padding: '8px 12px', borderRadius: 8, border: 'none', cursor: 'pointer', fontFamily: 'Inter,sans-serif', fontSize: 13, fontWeight: 600, transition: 'all 0.15s', background: tab === 'request' ? '#fff' : 'transparent', color: tab === 'request' ? '#0f172a' : '#64748b', boxShadow: tab === 'request' ? '0 1px 4px rgba(0,0,0,0.08)' : 'none' }}>Request Walkthrough</button>
         </div>
         {tab === 'live' && (
           <div style={{ textAlign: 'center', padding: '8px 0 16px' }}>
-            <div style={{ fontSize: 56, marginBottom: 16 }}>🚀</div>
+            <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'center' }}><Icon name="rocket" size={48} color="#00c07a" /></div>
             <h2 style={{ fontSize: 22, fontWeight: 800, letterSpacing: -0.5, marginBottom: 10 }}>Explore SpacioHub Live</h2>
             <p style={{ fontSize: 14, color: '#64748b', marginBottom: 28, lineHeight: 1.7 }}>Jump straight into a fully populated demo workspace — Thundertail Media. No signup, no credit card.</p>
             <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12, padding: '16px 20px', marginBottom: 24, textAlign: 'left' }}>
@@ -51,7 +52,7 @@ export default function DemoModal() {
         )}
         {tab === 'request' && !sent && (
           <>
-            <div style={{ width: 48, height: 48, background: '#ecfdf5', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, marginBottom: 20 }}>📅</div>
+            <div style={{ width: 48, height: 48, background: '#ecfdf5', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 20 }}><Icon name="calendar" size={24} color="#00c07a" /></div>
             <h2 style={{ fontSize: 22, fontWeight: 800, letterSpacing: -0.5, marginBottom: 6 }}>Request a Walkthrough</h2>
             <p style={{ fontSize: 14, color: '#64748b', marginBottom: 28, lineHeight: 1.6 }}>We will reach out within 24 hours to schedule your personalised walkthrough.</p>
             <form onSubmit={handleSubmit}>
@@ -71,7 +72,7 @@ export default function DemoModal() {
         )}
         {tab === 'request' && sent && (
           <div style={{ textAlign: 'center', padding: '24px 0' }}>
-            <div style={{ fontSize: 56, marginBottom: 16 }}>✅</div>
+            <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'center' }}><Icon name="checkCircle" size={48} color="#00c07a" /></div>
             <h3 style={{ fontSize: 22, fontWeight: 800, marginBottom: 10 }}>We will be in touch!</h3>
             <p style={{ fontSize: 14, color: '#64748b', lineHeight: 1.7 }}>Thanks for reaching out. Our team will contact you within 24 hours.</p>
             <button onClick={closeModal} style={{ marginTop: 24, padding: '10px 24px', background: '#00c07a', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 600, cursor: 'pointer', fontFamily: 'Inter,sans-serif' }}>Close</button>
