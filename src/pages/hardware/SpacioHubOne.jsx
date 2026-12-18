@@ -14,6 +14,7 @@ const Arrow = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" 
 
 const R = A + 'renders/'
 const GALLERY = [
+  { src: A + 'photos/installed-voyager-free.webp', alt: 'Real photo: SpacioHub One installed at the Voyager meeting room, showing Free with the green light bar', fit: 'contain' },
   { src: R + 'angle-left-free.webp',         alt: 'SpacioHub One from the left, room free, green light bar', fit: 'contain' },
   { src: R + 'front-vip.webp',               alt: 'SpacioHub One front view, VIP meeting, cyan light bar', fit: 'contain' },
   { src: R + 'angle-right-starts-soon.webp', alt: 'SpacioHub One from the right, Starts soon, amber light bar', fit: 'contain' },
