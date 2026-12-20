@@ -36,7 +36,7 @@ Two-way calendar sync with Microsoft 365 / Exchange room mailboxes and Google Wo
 Corporate offices, coworking spaces, hotels and venues, and IT resellers in the UAE and GCC.
 
 ## Plans and trial
-Starter, Pro, Max and Enterprise plans. Free 14-day trial, no credit card required.
+Basic, Pro, Max and Enterprise plans. Free 14-day trial, no credit card required.
 
 ## Where we work
 Based in Dubai. Serving the United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Jordan and Egypt.

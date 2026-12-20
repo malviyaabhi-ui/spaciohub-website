@@ -11,7 +11,7 @@ export const PAGE_SEO = {
 
   pricing: {
     title: 'Pricing — Workspace Management Software Plans | UAE & GCC',
-    description: 'Simple, transparent pricing for UAE & GCC businesses. SpacioHub offers Starter, Pro, Max and Enterprise plans. Cloud or on-premise. Free 14-day trial, no credit card required.',
+    description: 'Simple, transparent pricing for UAE & GCC businesses. SpacioHub offers Basic, Pro, Max and Enterprise plans. Cloud or on-premise. Free 14-day trial, no credit card required.',
     path: '/pricing',
   },
 
