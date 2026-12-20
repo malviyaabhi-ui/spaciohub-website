@@ -36,7 +36,7 @@ const INTEGRATIONS = [
     items: [
       { name: 'Google Calendar', logo: 'gcal',    plan: 'Pro', planColor: '#0F799B', planBg: '#eff6ff',  desc: 'Every room gets a live calendar you can add to Google Calendar, so everyone sees what is booked. Two-way sync, where Google events also hold rooms, is coming soon.', features: ['Room calendars in Google', 'Updates automatically', 'Works with Google Workspace', 'Two-way sync coming soon'] },
       { name: 'Microsoft 365',   logo: 'outlook', plan: 'Pro', planColor: '#0F799B', planBg: '#eff6ff',  desc: 'Bookings with a Teams meeting are added to the organiser\'s Outlook calendar, and every room\'s calendar can be added to Outlook. Two-way sync with Exchange room mailboxes is coming soon.', features: ['Teams meetings in Outlook', 'Room calendars in Outlook', 'Microsoft sign-in', 'Two-way sync coming soon'] },
-      { name: 'iCal Feed',       logo: 'ical',    plan: 'Starter', planColor: '#00c07a', planBg: '#ecfdf5', desc: "Subscribe to any room's live iCal URL in Apple Calendar, Outlook, or any iCal-compatible app.", features: ['Per-room iCal URLs', 'Live feed updates', 'Apple Calendar support', 'Any iCal-compatible app'] },
+      { name: 'iCal Feed',       logo: 'ical',    plan: 'Basic', planColor: '#00c07a', planBg: '#ecfdf5', desc: "Subscribe to any room's live iCal URL in Apple Calendar, Outlook, or any iCal-compatible app.", features: ['Per-room iCal URLs', 'Live feed updates', 'Apple Calendar support', 'Any iCal-compatible app'] },
     ]
   },
   {
@@ -56,7 +56,7 @@ const INTEGRATIONS = [
   {
     category: 'Notifications', color: '#f97316', bg: '#fff7ed', border: '#fed7aa',
     items: [
-      { name: 'Email Alerts', logo: 'mail', plan: 'Starter', planColor: '#00c07a', planBg: '#ecfdf5', desc: 'Instant booking confirmations, visitor arrival alerts, and no-show notifications sent automatically.', features: ['Booking confirmations', 'Visitor arrival alerts', 'No-show notifications', 'Cancellation and approval emails'] },
+      { name: 'Email Alerts', logo: 'mail', plan: 'Basic', planColor: '#00c07a', planBg: '#ecfdf5', desc: 'Instant booking confirmations, visitor arrival alerts, and no-show notifications sent automatically.', features: ['Booking confirmations', 'Visitor arrival alerts', 'No-show notifications', 'Cancellation and approval emails'] },
       { name: 'Door Display', logo: 'door', plan: 'Pro',     planColor: '#0F799B', planBg: '#eff6ff', desc: 'Any iPad or Android tablet becomes a live room panel. Real-time status, no-login booking, guest access.', features: ['Real-time status', 'No-login booking', 'Guest check-in', 'Any tablet device'] },
     ]
   },
@@ -346,9 +346,9 @@ export default function Integrations() {
               { name: 'MS Teams',        sub: 'Meeting rooms',      logo: 'teams',   color: '#5558AF', bg: '#f0f0ff', border: '#c7d2fe', plan: 'Max',     planColor: '#7c3aed' },
               { name: 'Google SSO',      sub: 'OAuth 2.0',          logo: 'google',  color: '#34A853', bg: '#ecfdf5', border: '#a7f3d0', plan: 'Max',     planColor: '#7c3aed' },
               { name: 'Microsoft SSO',   sub: 'Azure AD / Entra',   logo: 'msso',    color: '#0078D4', bg: '#eff6ff', border: '#bfdbfe', plan: 'Max',     planColor: '#7c3aed' },
-              { name: 'iCal Feed',       sub: 'Apple & Outlook',    logo: 'ical',    color: '#FF3B30', bg: '#fff1f2', border: '#fecdd3', plan: 'Starter', planColor: '#00c07a' },
+              { name: 'iCal Feed',       sub: 'Apple & Outlook',    logo: 'ical',    color: '#FF3B30', bg: '#fff1f2', border: '#fecdd3', plan: 'Basic', planColor: '#00c07a' },
               { name: 'Door Display',    sub: 'Real-time panels',   logo: 'door',    color: '#00c07a', bg: '#ecfdf5', border: '#a7f3d0', plan: 'Pro',     planColor: '#0F799B' },
-              { name: 'Email Alerts',    sub: 'Bookings & visitors', logo: 'mail',   color: '#00c07a', bg: '#ecfdf5', border: '#a7f3d0', plan: 'Starter', planColor: '#00c07a' },
+              { name: 'Email Alerts',    sub: 'Bookings & visitors', logo: 'mail',   color: '#00c07a', bg: '#ecfdf5', border: '#a7f3d0', plan: 'Basic', planColor: '#00c07a' },
             ].map((item, i) => (
               <div key={item.name} className="reveal" style={{ animationDelay: `${i*0.05}s`, background: '#fff', border: '1px solid #e2e8f0', borderRadius: 16, padding: '18px 16px', display: 'flex', flexDirection: 'column', gap: 10, transition: 'all 0.2s', cursor: 'default' }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = item.color; e.currentTarget.style.background = item.bg; e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = `0 10px 28px ${item.color}20` }}
@@ -362,7 +362,7 @@ export default function Integrations() {
                     <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 1 }}>{item.sub}</div>
                   </div>
                 </div>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: item.plan === 'Starter' ? '#ecfdf5' : item.plan === 'Pro' ? '#eff6ff' : '#f5f3ff', borderRadius: 100, padding: '3px 9px', width: 'fit-content' }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: item.plan === 'Basic' ? '#ecfdf5' : item.plan === 'Pro' ? '#eff6ff' : '#f5f3ff', borderRadius: 100, padding: '3px 9px', width: 'fit-content' }}>
                   <div style={{ width: 5, height: 5, borderRadius: '50%', background: item.planColor }} />
                   <span style={{ fontSize: 10, fontWeight: 700, color: item.planColor }}>{item.plan}</span>
                 </div>
