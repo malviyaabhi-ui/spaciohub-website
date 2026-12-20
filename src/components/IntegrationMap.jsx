@@ -23,8 +23,8 @@ const L = {
 
 const GROUPS = [
   { side: 'left', label: 'Calendars', items: [
-    { id: 'gcal', name: 'Google Calendar', desc: 'Two-way sync with Google Calendar', color: '#4285F4' },
-    { id: 'm365', name: 'Microsoft 365', desc: 'Outlook and Exchange room calendars', color: '#0078D4' },
+    { id: 'gcal', name: 'Google Calendar', desc: 'Room calendars in Google Calendar', color: '#4285F4' },
+    { id: 'm365', name: 'Microsoft 365', desc: 'Room calendars and Teams meetings in Outlook', color: '#0078D4' },
     { id: 'ical', name: 'iCal feed', desc: 'Each room’s live calendar in any app', color: '#FF3B30' },
   ]},
   { side: 'left', label: 'Sign-in', items: [

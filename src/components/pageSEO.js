@@ -60,7 +60,7 @@ export const PAGE_SEO = {
 
   platformIntegrations: {
     title: 'Integrations — Google, Microsoft, Zoom & More | SpacioHub UAE',
-    description: 'SpacioHub connects with Google Calendar, Microsoft 365, Outlook, Zoom, Azure AD SSO and WhatsApp. All integrations included on Pro and above. Built for UAE & GCC businesses.',
+    description: 'SpacioHub works with Microsoft Teams, Zoom, Microsoft 365 and Google sign-in, and shows every room\'s calendar in Google Calendar and Outlook. Built for UAE & GCC businesses.',
     path: '/platform/integrations',
   },
 
