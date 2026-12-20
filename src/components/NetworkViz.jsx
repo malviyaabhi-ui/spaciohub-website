@@ -197,11 +197,10 @@ const NODES = [
   { id:'zoom',            label:'Zoom',                type:'comms',   r:20, desc:'Auto-generates a Zoom link every time a meeting room is booked.', tags:['Video Calls'] },
   { id:'teams',           label:'Microsoft Teams',     type:'comms',   r:20, desc:'Teams meeting links auto-created. Full Microsoft 365 calendar sync.', tags:['Microsoft 365'] },
   { id:'gcal',            label:'Google Calendar',     type:'comms',   r:20, desc:'2-way sync — bookings appear in Google Calendar and vice versa.', tags:['Google Workspace'] },
-  { id:'slack',           label:'Slack',               type:'comms',   r:18, desc:'Booking alerts and announcements routed to Slack channels automatically.', tags:['Optional'] },
+  { id:'slack',           label:'Slack',               type:'comms',   r:18, desc:'Install the SpacioHub Slack app, then book rooms, manage visitors and get notifications with the /spacio command.', tags:['Slack app'] },
   { id:'stripe',          label:'Stripe',              type:'billing', r:25, desc:'Payment processor for memberships, day passes and recurring billing.', tags:['Always Required'] },
   { id:'analytics',       label:'Occupancy Analytics', type:'data',    r:23, desc:'Live occupancy, desk utilisation, revenue trends and peak hours.', tags:['Real-time'] },
   { id:'integration-hub', label:'Integrations',        type:'infra',   r:22, desc:'Connect SpacioHub to 500+ apps via native APIs and Zapier.', tags:['500+ Apps'] },
-  { id:'cf',              label:'Cloudflare',          type:'infra',   r:17, desc:'CDN and edge routing for all SpacioHub web and API traffic.', tags:['Infrastructure'] },
 ]
 
 const EDGES = [
@@ -214,7 +213,7 @@ const EDGES = [
   {f:'qr-checkin',t:'visitor-mgmt',r:true},{f:'api',t:'email-notif',r:true},
   {f:'api',t:'gcal',r:true},{f:'api',t:'slack',r:false},{f:'api',t:'stripe',r:true},
   {f:'hub',t:'analytics',r:true},{f:'room-booking',t:'analytics',r:true},
-  {f:'api',t:'integration-hub',r:false},{f:'portal',t:'cf',r:true},
+  {f:'api',t:'integration-hub',r:false},
   {f:'integration-hub',t:'slack',r:false},{f:'mobile',t:'qr-checkin',r:true},
 ]
 
@@ -282,12 +281,10 @@ export default function NetworkViz() {
       const stripe = nodes.find(n => n.id === 'stripe')
       if (stripe) { stripe.bx -= m * .04; stripe.by -= m * .05; stripe.x = stripe.bx; stripe.y = stripe.by }
 
-      // Integrations + Cloudflare — bottom-right cluster, overlapping
+      // Integrations bubble — bottom-right
       const intHub = nodes.find(n => n.id === 'integration-hub')
-      const cf     = nodes.find(n => n.id === 'cf')
       const clusterR = isMobile ? m * .34 : m * .38
       if (intHub) { intHub.bx = cx + clusterR; intHub.by = cy + clusterR; intHub.x = intHub.bx; intHub.y = intHub.by }
-      if (cf)     { cf.bx = cx + clusterR + 58 * rs; cf.by = cy + clusterR - 44 * rs; cf.x = cf.bx; cf.y = cf.by }
     }
 
     // ── Particles ─────────────────────────────────────────────────
