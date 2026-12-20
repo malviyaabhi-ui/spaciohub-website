@@ -482,7 +482,7 @@ export default function PlatformBooking() {
               </h2>
               <p className="body reveal" style={{ marginBottom:24 }}>SpacioHub locks slots the moment someone starts booking — so two people can never accidentally grab the same room at the same time. Ever.</p>
               <div className="check-list reveal">
-                {['<strong>Live conflict detection</strong> — slots lock instantly, no race conditions','<strong>Day and week grid view</strong> — see all rooms side by side','<strong>15-minute buffer rules</strong> — automatic gaps between meetings','<strong>Two-way calendar sync</strong> — Microsoft 365 and Google Workspace stay in perfect sync','<strong>Multi-slot and multi-day</strong> — bulk book recurring meetings with one click'].map((item,i)=>(
+                {['<strong>Live conflict detection</strong> — slots lock instantly, no race conditions','<strong>Day and week grid view</strong> — see all rooms side by side','<strong>15-minute buffer rules</strong> — automatic gaps between meetings','<strong>Calendar feeds</strong> — every room\'s bookings show in Google Calendar and Outlook','<strong>Multi-slot and multi-day</strong> — bulk book recurring meetings with one click'].map((item,i)=>(
                   <div key={i} className="check-item">
                     <div className="check-ic"><svg viewBox="0 0 12 12" fill="none" stroke="white" strokeWidth="2.5"><polyline points="2,6 5,9 10,3"/></svg></div>
                     <div className="check-text" dangerouslySetInnerHTML={{ __html:item }}/>

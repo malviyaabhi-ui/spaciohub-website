@@ -34,29 +34,29 @@ const INTEGRATIONS = [
   {
     category: 'Calendars', color: '#4285F4', bg: '#eff6ff', border: '#bfdbfe',
     items: [
-      { name: 'Google Calendar', logo: 'gcal',    plan: 'Pro', planColor: '#0F799B', planBg: '#eff6ff',  desc: 'Two-way sync. Bookings appear in Google Calendar and calendar events block rooms automatically.', features: ['Two-way event sync', 'Room resource calendars', 'Auto-decline conflicts', 'Google Workspace ready'] },
-      { name: 'Microsoft 365',   logo: 'outlook', plan: 'Pro', planColor: '#0F799B', planBg: '#eff6ff',  desc: 'Full Outlook & Exchange integration. Room resource calendars, Teams meetings, and two-way Outlook sync.', features: ['Outlook calendar sync', 'Exchange resources', 'Teams room integration', 'Microsoft 365 ready'] },
+      { name: 'Google Calendar', logo: 'gcal',    plan: 'Pro', planColor: '#0F799B', planBg: '#eff6ff',  desc: 'Every room gets a live calendar you can add to Google Calendar, so everyone sees what is booked. Two-way sync, where Google events also hold rooms, is coming soon.', features: ['Room calendars in Google', 'Updates automatically', 'Works with Google Workspace', 'Two-way sync coming soon'] },
+      { name: 'Microsoft 365',   logo: 'outlook', plan: 'Pro', planColor: '#0F799B', planBg: '#eff6ff',  desc: 'Bookings with a Teams meeting are added to the organiser\'s Outlook calendar, and every room\'s calendar can be added to Outlook. Two-way sync with Exchange room mailboxes is coming soon.', features: ['Teams meetings in Outlook', 'Room calendars in Outlook', 'Microsoft sign-in', 'Two-way sync coming soon'] },
       { name: 'iCal Feed',       logo: 'ical',    plan: 'Starter', planColor: '#00c07a', planBg: '#ecfdf5', desc: "Subscribe to any room's live iCal URL in Apple Calendar, Outlook, or any iCal-compatible app.", features: ['Per-room iCal URLs', 'Live feed updates', 'Apple Calendar support', 'Any iCal-compatible app'] },
     ]
   },
   {
     category: 'Video Meetings', color: '#2D8CFF', bg: '#eff6ff', border: '#bfdbfe',
     items: [
-      { name: 'Zoom',     logo: 'zoom',  plan: 'Pro', planColor: '#0F799B', planBg: '#eff6ff',  desc: 'Every booking auto-generates a Zoom meeting link. Attendees get it instantly in their confirmation email.', features: ['Auto meeting links', 'Links in email confirmations', 'Host key management', 'Zoom Pro+ supported'] },
-      { name: 'MS Teams', logo: 'teams', plan: 'Max', planColor: '#7c3aed', planBg: '#f5f3ff',  desc: 'Auto-create Teams meeting links for every booking. Perfect for hybrid-first organisations on Microsoft 365.', features: ['Auto Teams links', 'Hybrid meeting support', 'Calendar integration', 'Works with M365'] },
+      { name: 'Zoom',     logo: 'zoom',  plan: 'Pro', planColor: '#0F799B', planBg: '#eff6ff',  desc: 'Every booking auto-generates a Zoom meeting link. Attendees get it instantly in their confirmation email.', features: ['Auto meeting links', 'Links in email confirmations', 'Your own Zoom account or ours', 'No set-up needed'] },
+      { name: 'MS Teams', logo: 'teams', plan: 'Max', planColor: '#7c3aed', planBg: '#f5f3ff',  desc: 'Book rooms and get booking and visitor alerts inside Microsoft Teams, and add a Teams meeting link to every booking.', features: ['Auto Teams links', 'Book rooms inside Teams', 'Visitor arrival messages', 'Works with Microsoft 365'] },
     ]
   },
   {
     category: 'Single Sign-On', color: '#00c07a', bg: '#ecfdf5', border: '#a7f3d0',
     items: [
-      { name: 'Google SSO',    logo: 'google', plan: 'Max', planColor: '#7c3aed', planBg: '#f5f3ff', desc: 'Let your team sign in with their existing Google accounts. No new passwords, no friction, no IT headache.', features: ['Google OAuth 2.0', 'Auto-provision users', 'Domain restriction', 'Google Workspace'] },
-      { name: 'Microsoft SSO', logo: 'msso',   plan: 'Max', planColor: '#7c3aed', planBg: '#f5f3ff', desc: 'Sign in with Microsoft / Azure AD credentials. SAML 2.0 compatible, MFA supported out of the box.', features: ['Azure AD / Entra ID', 'SAML 2.0 support', 'MFA compatible', 'Auto-provision users'] },
+      { name: 'Google SSO',    logo: 'google', plan: 'Max', planColor: '#7c3aed', planBg: '#f5f3ff', desc: 'Let your team sign in with their existing Google accounts. No new passwords, no friction, no IT headache.', features: ['Google sign-in', 'No new passwords', 'Works with Google Workspace', 'Web and phone app'] },
+      { name: 'Microsoft SSO', logo: 'msso',   plan: 'Max', planColor: '#7c3aed', planBg: '#f5f3ff', desc: 'Sign in with Microsoft / Azure AD (Entra ID) accounts. Choose which email domains must use it; multi-factor sign-in works as set in your Microsoft tenant.', features: ['Azure AD / Entra ID', 'Email domain rules', 'MFA compatible', 'Auto-provision users'] },
     ]
   },
   {
     category: 'Notifications', color: '#f97316', bg: '#fff7ed', border: '#fed7aa',
     items: [
-      { name: 'Email Alerts', logo: 'mail', plan: 'Starter', planColor: '#00c07a', planBg: '#ecfdf5', desc: 'Instant booking confirmations, visitor arrival alerts, and no-show notifications sent automatically.', features: ['Booking confirmations', 'Visitor arrival alerts', 'No-show notifications', 'Custom email templates'] },
+      { name: 'Email Alerts', logo: 'mail', plan: 'Starter', planColor: '#00c07a', planBg: '#ecfdf5', desc: 'Instant booking confirmations, visitor arrival alerts, and no-show notifications sent automatically.', features: ['Booking confirmations', 'Visitor arrival alerts', 'No-show notifications', 'Cancellation and approval emails'] },
       { name: 'Door Display', logo: 'door', plan: 'Pro',     planColor: '#0F799B', planBg: '#eff6ff', desc: 'Any iPad or Android tablet becomes a live room panel. Real-time status, no-login booking, guest access.', features: ['Real-time status', 'No-login booking', 'Guest check-in', 'Any tablet device'] },
     ]
   },
@@ -340,8 +340,8 @@ export default function Integrations() {
           </div>
           <div className="int-grid" style={{ display: 'grid', gap: 12 }}>
             {[
-              { name: 'Google Calendar', sub: 'Two-way sync',       logo: 'gcal',    color: '#4285F4', bg: '#eff6ff', border: '#bfdbfe', plan: 'Pro',     planColor: '#0F799B' },
-              { name: 'Microsoft 365',   sub: 'Outlook & Exchange', logo: 'outlook', color: '#0078D4', bg: '#eff6ff', border: '#bfdbfe', plan: 'Pro',     planColor: '#0F799B' },
+              { name: 'Google Calendar', sub: 'Room calendars',       logo: 'gcal',    color: '#4285F4', bg: '#eff6ff', border: '#bfdbfe', plan: 'Pro',     planColor: '#0F799B' },
+              { name: 'Microsoft 365',   sub: 'Outlook & Teams', logo: 'outlook', color: '#0078D4', bg: '#eff6ff', border: '#bfdbfe', plan: 'Pro',     planColor: '#0F799B' },
               { name: 'Zoom',            sub: 'Auto meeting links', logo: 'zoom',    color: '#2D8CFF', bg: '#eff6ff', border: '#bfdbfe', plan: 'Pro',     planColor: '#0F799B' },
               { name: 'MS Teams',        sub: 'Meeting rooms',      logo: 'teams',   color: '#5558AF', bg: '#f0f0ff', border: '#c7d2fe', plan: 'Max',     planColor: '#7c3aed' },
               { name: 'Google SSO',      sub: 'OAuth 2.0',          logo: 'google',  color: '#34A853', bg: '#ecfdf5', border: '#a7f3d0', plan: 'Max',     planColor: '#7c3aed' },
@@ -410,8 +410,8 @@ export default function Integrations() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: (typeof window !== 'undefined' && window.innerWidth <= 768) ? '1fr' : 'repeat(3,1fr)', gap: 24 }}>
             {[
-              { num: '01', accent: '#00c07a', title: 'Connect your apps',        desc: 'Go to Settings → Integrations and connect Google or Microsoft with one click. No developer needed.' },
-              { num: '02', accent: '#3b82f6', title: 'Rooms sync automatically', desc: 'SpacioHub pulls your existing rooms and calendars. Bookings flow both ways — nothing gets missed.' },
+              { num: '01', accent: '#00c07a', title: 'Connect your apps',        desc: 'Go to Settings → Integrations and connect Zoom, Microsoft Teams or Microsoft sign-in. No developer needed.' },
+              { num: '02', accent: '#3b82f6', title: 'Calendars stay up to date', desc: 'Each room gets a live calendar you can add to Google or Outlook, and Teams meetings land in the organiser\'s Outlook.' },
               { num: '03', accent: '#8b5cf6', title: 'Your team logs in',        desc: 'With SSO enabled, your team signs in with their existing Google or Microsoft account. Zero new passwords.' },
             ].map((s, i) => (
               <div key={s.num} className="card reveal" style={{ animationDelay: `${i*0.1}s`, textAlign: 'center' }}>
@@ -429,7 +429,7 @@ export default function Integrations() {
         <div style={{ position: 'absolute', top: -80, left: '50%', transform: 'translateX(-50%)', width: 600, height: 400, background: 'radial-gradient(ellipse,rgba(0,192,122,0.12),transparent 65%)', pointerEvents: 'none' }} />
         <div className="container" style={{ position: 'relative' }}>
           <h2 className="h2 reveal" style={{ color: '#fff', marginBottom: 14 }}>Ready to <span style={{ background: 'linear-gradient(135deg,#00c07a,#0F799B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 900 }}>plug everything in?</span></h2>
-          <p className="lead reveal" style={{ color: '#94a3b8', marginBottom: 36 }}>All integrations included on every plan. No extra cost, no plugins.</p>
+          <p className="lead reveal" style={{ color: '#94a3b8', marginBottom: 36 }}>See which plan includes each integration above. No add-on fees, no plugins.</p>
           <div className="reveal" style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
             <button className="btn btn-primary btn-lg" onClick={openModal} style={{ boxShadow: '0 8px 28px rgba(0,192,122,0.35)' }}>Request a Demo →</button>
             <a href="https://go.spaciohub.com" target="_blank" rel="noreferrer" style={{ background: 'rgba(255,255,255,0.05)', color: '#fff', padding: '14px 28px', borderRadius: 8, fontSize: 15, fontWeight: 600, border: '1.5px solid rgba(255,255,255,0.12)', textDecoration: 'none' }}>Start free trial</a>

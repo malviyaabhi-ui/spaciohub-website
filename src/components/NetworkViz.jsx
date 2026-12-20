@@ -195,12 +195,12 @@ const NODES = [
   { id:'ai-agent',        label:'AI Agent',            type:'space',   r:21, desc:'AI assistant that answers queries, suggests spaces and automates bookings 24/7.', tags:['AI','24/7'] },
   { id:'email-notif',     label:'Email Notifications', type:'comms',   r:22, desc:'Booking confirmations, visitor alerts and renewal reminders sent automatically.', tags:['Automated'] },
   { id:'zoom',            label:'Zoom',                type:'comms',   r:20, desc:'Auto-generates a Zoom link every time a meeting room is booked.', tags:['Video Calls'] },
-  { id:'teams',           label:'Microsoft Teams',     type:'comms',   r:20, desc:'Teams meeting links auto-created. Full Microsoft 365 calendar sync.', tags:['Microsoft 365'] },
-  { id:'gcal',            label:'Google Calendar',     type:'comms',   r:20, desc:'2-way sync — bookings appear in Google Calendar and vice versa.', tags:['Google Workspace'] },
+  { id:'teams',           label:'Microsoft Teams',     type:'comms',   r:20, desc:'Book rooms inside Teams, and every booking can get a Teams meeting link in the organiser\'s Outlook calendar.', tags:['Microsoft 365'] },
+  { id:'gcal',            label:'Google Calendar',     type:'comms',   r:20, desc:'Each room\'s bookings show in Google Calendar through a live calendar feed. Two-way sync is coming soon.', tags:['Google Workspace'] },
   { id:'slack',           label:'Slack',               type:'comms',   r:18, desc:'Install the SpacioHub Slack app, then book rooms, manage visitors and get notifications with the /spacio command.', tags:['Slack app'] },
-  { id:'stripe',          label:'Stripe',              type:'billing', r:25, desc:'Payment processor for memberships, day passes and recurring billing.', tags:['Always Required'] },
+  { id:'stripe',          label:'Stripe',              type:'billing', r:25, desc:'Secure card payments for your SpacioHub plan. Coming soon.', tags:['Coming soon'] },
   { id:'analytics',       label:'Occupancy Analytics', type:'data',    r:23, desc:'Live occupancy, desk utilisation, revenue trends and peak hours.', tags:['Real-time'] },
-  { id:'integration-hub', label:'Integrations',        type:'infra',   r:22, desc:'Connect SpacioHub to 500+ apps via native APIs and Zapier.', tags:['500+ Apps'] },
+  { id:'integration-hub', label:'Integrations',        type:'infra',   r:22, desc:'Send booking and visitor events to your own systems with webhooks, then Zapier and Power Automate. Coming soon.', tags:['Coming soon'] },
 ]
 
 const EDGES = [

@@ -109,7 +109,7 @@ const MENUS = {
       {
         label: 'Calendars', color: '#4285F4', bg: '#eff6ff',
         items: [
-          { label: 'Google Calendar', desc: 'Two-way sync',            href: '/platform/integrations', icon: I.gcal },
+          { label: 'Google Calendar', desc: 'Room calendars',            href: '/platform/integrations', icon: I.gcal },
           { label: 'Microsoft 365',   desc: 'Outlook & Teams',         href: '/platform/integrations', icon: I.outlook },
           { label: 'iCal Feed',       desc: 'Apple Calendar & more',   href: '/platform/integrations', icon: I.ical },
         ]
