@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import SEO from '../components/SEO'
 import { useModal } from '../components/ModalContext'
 import Icon from '../components/Icon'
+import { WhatsAppIcon, PHONE, MESSAGE } from '../components/WhatsApp'
 
 // ── ZOHO CRM WEB-TO-LEAD ENDPOINT ──────────────────────────────
 // TODO: Replace with your actual Zoho CRM Web-to-Lead URL
@@ -63,6 +64,18 @@ export default function Contact() {
             <span className="tag">Contact Us</span>
             <h1 className="h1" style={{ marginBottom: 16 }}>Let's talk <span style={{ background: 'linear-gradient(135deg,#00c07a,#0F799B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 900 }}>workspaces</span></h1>
             <p className="lead" style={{ maxWidth: 460, margin: '0 auto' }}>Whether you're evaluating SpacioHub, need help with setup, or want a personalised demo — we're here.</p>
+            <a
+              href={`https://wa.me/${PHONE}?text=${MESSAGE}`}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-lg"
+              style={{ marginTop: 28, background: '#25D366', color: '#fff', boxShadow: '0 8px 24px rgba(37,211,102,.25)' }}
+              onMouseEnter={e => { e.currentTarget.style.background = '#1ebe5a' }}
+              onMouseLeave={e => { e.currentTarget.style.background = '#25D366' }}
+            >
+              <WhatsAppIcon size={20} /> Chat with us on WhatsApp
+            </a>
+            <p style={{ fontSize: 12, color: '#94a3b8', marginTop: 10 }}>+971 58 588 9306 · Mon–Fri, 9 AM–6 PM (Dubai time)</p>
           </div>
         </section>
 
