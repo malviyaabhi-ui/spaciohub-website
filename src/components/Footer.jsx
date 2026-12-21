@@ -52,8 +52,9 @@ export default function Footer() {
                   onMouseEnter={e=>e.currentTarget.style.color='#00c07a'} onMouseLeave={e=>e.currentTarget.style.color='#475569'}>
                   <Icon name="phone" size={14} /> +971 58 588 9306
                 </a>
-                <span style={{ fontSize:12, color:'#475569', display:'flex', alignItems:'center', gap:7 }}>
-                  <Icon name="mapPin" size={14} /> Dubai, UAE
+                <span style={{ fontSize:12, color:'#475569', display:'flex', alignItems:'flex-start', gap:7, lineHeight:1.6 }}>
+                  <span style={{ flexShrink:0, marginTop:2, display:'inline-flex' }}><Icon name="mapPin" size={14} /></span>
+                  <span>Riser Technologies LLC<br />Office# 312-88, Arkan Business Center Branch<br />Port Saeed, Dubai, UAE</span>
                 </span>
               </div>
             </div>
