@@ -1,3 +1,4 @@
+import { sendZohoLead } from '../lib/zohoLead'
 import SEO from '../components/SEO'
 import { PAGE_SEO } from '../components/pageSEO'
 import React, { useState, useEffect } from 'react'
@@ -235,6 +236,7 @@ export default function Pricing() {
   const [meCompany, setMeCompany] = useState('')
   const [meSubmitted, setMeSubmitted] = useState(false)
   const [meSubmitting, setMeSubmitting] = useState(false)
+  const [meError, setMeError] = useState('')
 
   useEffect(() => { setGeoAllowed(false); }, []);
 
@@ -278,15 +280,23 @@ export default function Pricing() {
   async function meSubmit() {
     if (!meName || !meEmail) return
     setMeSubmitting(true)
+    setMeError('')
+    const answers = ME_STEPS.map(st => {
+      const v = meAns[st.id]
+      return `${st.q} ${Array.isArray(v) ? v.join(', ') : (v || '-')}`
+    }).join('\n')
     try {
-      await fetch('https://formello.app/api/submit/REPLACE_WITH_FORM_ID', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: meName, email: meEmail, company: meCompany, ...meAns, source: 'Middle East Pricing Page' })
+      await sendZohoLead({
+        name: meName,
+        email: meEmail,
+        company: meCompany,
+        description: `Pricing page questionnaire (spaciohub.com/pricing)\n${answers}`,
       })
-    } catch(e) {}
+      setMeSubmitted(true)
+    } catch (e) {
+      setMeError('Sorry, that did not send. Please email contact@spaciohub.com or WhatsApp +971 58 588 9306.')
+    }
     setMeSubmitting(false)
-    setMeSubmitted(true)
   }
 
   if (geoAllowed === false) {
@@ -418,6 +428,7 @@ export default function Pricing() {
                       style={{width:'100%',padding:12,borderRadius:10,border:'none',background:meName&&meEmail?'#0d9488':'#e2e8f0',color:meName&&meEmail?'#fff':'#94a3b8',cursor:meName&&meEmail?'pointer':'not-allowed',fontSize:14,fontWeight:700,marginBottom:10}}>
                       {meSubmitting?'Sending...':'Book a call →'}
                     </button>
+                    {meError && <p role="alert" style={{fontSize:12,color:'#b91c1c',lineHeight:1.5,margin:'0 0 10px'}}>{meError}</p>}
                     <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
                       <button onClick={()=>setMeStep(s=>s-1)} style={{background:'none',border:'none',cursor:'pointer',fontSize:12,color:'#94a3b8',padding:0}}>← Back</button>
                       <a href="mailto:contact@spaciohub.com" style={{fontSize:12,color:'#0d9488',textDecoration:'none'}}>contact@spaciohub.com</a>
