@@ -1,4 +1,4 @@
-import { sendZohoLead } from '../lib/zohoLead'
+import { sendLead, LEAD_FALLBACK } from '../lib/sendLead'
 import SEO from '../components/SEO'
 import { PAGE_SEO } from '../components/pageSEO'
 import React, { useState, useEffect } from 'react'
@@ -281,20 +281,13 @@ export default function Pricing() {
     if (!meName || !meEmail) return
     setMeSubmitting(true)
     setMeError('')
-    const answers = ME_STEPS.map(st => {
-      const v = meAns[st.id]
-      return `${st.q} ${Array.isArray(v) ? v.join(', ') : (v || '-')}`
-    }).join('\n')
+    const answers = {}
+    ME_STEPS.forEach(st => { answers[st.q] = meAns[st.id] })
     try {
-      await sendZohoLead({
-        name: meName,
-        email: meEmail,
-        company: meCompany,
-        description: `Pricing page questionnaire (spaciohub.com/pricing)\n${answers}`,
-      })
+      await sendLead('Pricing page questionnaire', { name: meName, email: meEmail, company: meCompany, ...answers })
       setMeSubmitted(true)
     } catch (e) {
-      setMeError('Sorry, that did not send. Please email contact@spaciohub.com or WhatsApp +971 58 588 9306.')
+      setMeError(LEAD_FALLBACK)
     }
     setMeSubmitting(false)
   }

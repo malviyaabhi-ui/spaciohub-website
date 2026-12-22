@@ -3,7 +3,7 @@ import SEO from '../components/SEO'
 import { useModal } from '../components/ModalContext'
 import Icon from '../components/Icon'
 import { WhatsAppIcon, PHONE, MESSAGE } from '../components/WhatsApp'
-import { sendZohoLead } from '../lib/zohoLead'
+import { sendLead, LEAD_FALLBACK } from '../lib/sendLead'
 
 const PLANS    = ['Not sure yet', 'Basic', 'Pro', 'Max', 'Enterprise']
 const SOURCES  = ['Google Search', 'LinkedIn', 'Referral', 'Social Media', 'Product Hunt', 'Other']
@@ -23,11 +23,10 @@ export default function Contact() {
     setError('')
 
     try {
-      // Submit to Zoho CRM
-      await sendZohoLead({ name: form.name, email: form.email, phone: form.phone, company: form.company, description: form.message, leadSource: form.source, plan: form.plan })
+      await sendLead('Contact page', { name: form.name, email: form.email, phone: form.phone, company: form.company, message: form.message, plan_interest: form.plan, heard_about_us: form.source })
       setSent(true)
     } catch {
-      setError('Something went wrong. Please email us directly at contact@spaciohub.com')
+      setError(LEAD_FALLBACK)
     } finally {
       setLoading(false)
     }
