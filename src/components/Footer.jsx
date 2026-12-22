@@ -54,7 +54,7 @@ export default function Footer() {
                 </a>
                 <span style={{ fontSize:12, color:'#475569', display:'flex', alignItems:'flex-start', gap:7, lineHeight:1.6 }}>
                   <span style={{ flexShrink:0, marginTop:2, display:'inline-flex' }}><Icon name="mapPin" size={14} /></span>
-                  <span>Riser Technologies LLC<br />Office# 312-88, Arkan Business Center Branch<br />Port Saeed, Dubai, UAE</span>
+                  <span>Riser Technologies LLC<br />Office 312-88, Arkan Business Center<br />Al Khaimah Building, Port Saeed, Dubai, UAE</span>
                 </span>
               </div>
 

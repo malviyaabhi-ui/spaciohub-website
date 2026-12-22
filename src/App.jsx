@@ -10,6 +10,8 @@ import Home from './pages/Home'
 import Pricing from './pages/Pricing'
 import Roles from './pages/Roles'
 import Blog from './pages/Blog'
+import BlogPost from './pages/BlogPost'
+import NotFound from './pages/NotFound'
 import HelpCentre from './pages/HelpCentre'
 import Contact from './pages/Contact'
 import Changelog from './pages/Changelog'
@@ -100,6 +102,7 @@ export function AppContent() {
           {/* Resources */}
           <Route path="/help" element={<HelpCentre />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/changelog" element={<Changelog />} />
 
           <Route path="/security" element={<Security />} />
@@ -109,6 +112,9 @@ export function AppContent() {
           <Route path="/delete-account" element={<DeleteAccount />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/cookies" element={<Cookies />} />
+
+          {/* Anything else */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />
         <DemoModal />

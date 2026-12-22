@@ -355,12 +355,60 @@ function AnalyticsVisual() {
   )
 }
 
+// Questions buyers ask. Every answer repeats something the site already says
+// (integrations, on-premise, door display and pricing pages); don't add a
+// feature here that isn't live. The same text feeds the FAQPage structured data.
+const FAQS = [
+  {
+    q: 'Does SpacioHub work with Outlook and Microsoft 365?',
+    a: "Yes. Every room has a live calendar you can add to Outlook, and bookings with a Microsoft Teams meeting are added to the organiser's Outlook calendar. Staff can also sign in with their Microsoft account. Two-way sync with Exchange room mailboxes, where Outlook events also hold rooms, is coming soon.",
+    link: { href: '/platform/integrations', label: 'See all integrations' },
+  },
+  {
+    q: 'Does it work with Google Calendar?',
+    a: "Yes. Every room has a live calendar you can add to Google Calendar, and it updates automatically as bookings are made, moved or cancelled. For now it is view-only: bookings are made in SpacioHub. Two-way sync, where Google events also hold rooms, is coming soon.",
+  },
+  {
+    q: 'Can SpacioHub run on our own servers?',
+    a: 'Yes. Besides the cloud version, SpacioHub can be installed on your own server (on-premise) as part of the Enterprise plan. Riser installs it remotely and handles updates, backups and security patches, and your bookings and visitor records stay on your network.',
+    link: { href: '/on-premises', label: 'About the on-premise edition' },
+  },
+  {
+    q: 'Which tablets work as meeting room door displays?',
+    a: 'Any iPad or Android tablet, or the SpacioHub One door panel, which adds an LED status bar. The display shows whether the room is free or busy, and people can book the room right at the door.',
+    link: { href: '/platform/door-display', label: 'See door displays' },
+  },
+  {
+    q: 'What happens if nobody turns up for a booking?',
+    a: 'People check in by scanning the QR code outside the room or tapping the link in their booking confirmation. If nobody checks in within the grace period you choose (5, 10 or 15 minutes), the room is released automatically so someone else can book it.',
+  },
+  {
+    q: 'Can staff book rooms from Microsoft Teams?',
+    a: 'Yes. Rooms can be booked inside Microsoft Teams, which also shows booking and visitor alerts, and bookings can carry a Teams meeting link. Teams is part of the Max and Enterprise plans.',
+  },
+  {
+    q: 'Is there a free trial?',
+    a: 'Yes. You can try SpacioHub free for 14 days, and no credit card is required.',
+    link: { href: 'https://go.spaciohub.com', label: 'Start your free trial' },
+  },
+]
+
+const FAQ_DATA = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+}
+
 export default function PlatformBooking() {
   const { openModal } = useModal()
 
   return (
     <>
-      <SEO {...PAGE_SEO.platformBooking} />
+      <SEO {...PAGE_SEO.platformBooking} jsonLd={FAQ_DATA} />
       <main style={{ paddingTop:64, fontFamily:'Inter,sans-serif' }}>
 
       {/* HERO */}
@@ -628,6 +676,30 @@ export default function PlatformBooking() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ QUESTIONS AND ANSWERS ══════════════════════════ */}
+      <section id="faq" style={{ padding:'80px 0', borderBottom:'1px solid #e2e8f0', background:'#fff' }}>
+        <div className="container" style={{ maxWidth:880, margin:'0 auto' }}>
+          <div style={{ textAlign:'center', marginBottom:40 }}>
+            <span className="tag">Questions</span>
+            <h2 className="h2">Meeting room booking: questions and answers</h2>
+          </div>
+          <div style={{ display:'grid', gap:14 }}>
+            {FAQS.map(({ q, a, link }) => (
+              <div key={q} style={{ border:'1px solid #e2e8f0', borderRadius:14, padding:'22px 24px', background:'#f8fafc' }}>
+                <h3 style={{ fontSize:17, fontWeight:700, color:'#0f172a', marginBottom:8 }}>{q}</h3>
+                <p style={{ fontSize:15, color:'#475569', lineHeight:1.75, margin:0 }}>{a}</p>
+                {link && (
+                  <a href={link.href} {...(link.href.startsWith('http') ? { target:'_blank', rel:'noreferrer' } : {})}
+                    style={{ display:'inline-block', marginTop:10, fontSize:14, fontWeight:600, color:'#0F799B', textDecoration:'none' }}>
+                    {link.label} →
+                  </a>
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </section>
