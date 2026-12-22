@@ -383,8 +383,8 @@ const FAQS = [
     a: 'People check in by scanning the QR code outside the room or tapping the link in their booking confirmation. If nobody checks in within the grace period you choose (5, 10 or 15 minutes), the room is released automatically so someone else can book it.',
   },
   {
-    q: 'Can staff book rooms from Microsoft Teams or Slack?',
-    a: 'Yes. Rooms can be booked inside Microsoft Teams, which also shows booking and visitor alerts, and bookings can carry a Teams meeting link (Max and Enterprise plans). In Slack, the SpacioHub app books rooms and manages visitors with the /spacio command.',
+    q: 'Can staff book rooms from Microsoft Teams?',
+    a: 'Yes. Rooms can be booked inside Microsoft Teams, which also shows booking and visitor alerts, and bookings can carry a Teams meeting link. Teams is part of the Max and Enterprise plans.',
   },
   {
     q: 'Is there a free trial?',
