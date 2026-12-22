@@ -108,7 +108,6 @@ export default function Corporate() {
         }
       }
     ]}
-    testimonial={{ quote: "SpacioHub cut our room booking conflicts by 80% in the first month. The door displays alone were worth it — people actually check in now.", name: "Operations Manager", role: "250-person tech company" }}
     related={[
       { title: 'Coworking Spaces',    desc: 'Member self-booking and utilisation tracking.',      href: '/use-cases/coworking' },
       { title: 'Hotels & Hospitality',desc: 'Conference booking with catering tags.',             href: '/use-cases/hotels' },

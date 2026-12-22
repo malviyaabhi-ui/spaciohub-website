@@ -71,10 +71,11 @@ const USE_CASES = [
   { icon: UC_ICONS.corporate, title: 'Government & Enterprise', desc: 'On-premises deployment for organisations that need data to stay inside their own walls.', href: '/on-premises', accent: '#00c07a' },
 ]
 
-const TESTIMONIALS = [
-  { quote: "SpacioHub completely eliminated the 'is this room free?' confusion in our office. Setup took less than a day -- everyone loves it.", name: 'Aarav Mehta', role: 'Head of Operations, Nexum Technologies', avatar: 'AM', color: '#00c07a' },
-  { quote: "The door display panels are a game-changer. Our clients see a professional check-in experience from the moment they walk in.", name: 'Fatima Al Rashidi', role: 'Facilities Manager, Dubai Coworking Hub', avatar: 'FA', color: '#3b82f6' },
-  { quote: "Analytics revealed we were overbooked on two floors and underusing three others. We reconfigured within a week. Incredible ROI.", name: 'James Okonkwo', role: 'CTO, Meridian Group', avatar: 'JO', color: '#8b5cf6' },
+const FACTS = [
+  { icon: 'landmark', title: 'Made in the UAE', desc: 'Built and supported in Dubai by Riser Technologies.' },
+  { icon: 'lock', title: 'Cloud or on-premise', desc: 'Run it in our cloud or on your own servers.' },
+  { icon: 'calendarCheck', title: 'Works with your calendars', desc: 'Google Calendar, Microsoft 365, Outlook and Zoom.' },
+  { icon: 'monitor', title: 'Any tablet on the door', desc: 'Any iPad or Android tablet, or the SpacioHub One door panel.' },
 ]
 
 const STEPS = [
@@ -558,27 +559,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TESTIMONIALS -- new */}
+      {/* AT A GLANCE -- plain facts; add real customer quotes here once customers agree */}
       <section style={{ padding: '80px 0', background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <span className="tag reveal">Customer Stories</span>
-            <h2 className="h2 reveal">Loved by <span style={{ background:'linear-gradient(135deg,#00c07a,#0F799B)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text', fontWeight:900 }}>workplace teams</span></h2>
+            <span className="tag reveal">At a glance</span>
+            <h2 className="h2 reveal">Built for <span style={{ background:'linear-gradient(135deg,#00c07a,#0F799B)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text', fontWeight:900 }}>UAE workplaces</span></h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3" style={{gap: 20}}>
-            {TESTIMONIALS.map((t, i) => (
-              <div key={t.name} className="card reveal" style={{ animationDelay: `${i*0.12}s`, display: 'flex', flexDirection: 'column' }}>
-                <div style={{ display: 'flex', gap: 2, marginBottom: 16 }}>
-                  {[...Array(5)].map((_,si) => <span key={si} style={{ color: '#fbbf24', fontSize: 14 }}>★</span>)}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" style={{gap: 20}}>
+            {FACTS.map((f, i) => (
+              <div key={f.title} className="card reveal" style={{ animationDelay: `${i*0.1}s`, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div style={{ width: 44, height: 44, borderRadius: 12, background: '#ecfdf5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Icon name={f.icon} size={22} color="#00a86b" />
                 </div>
-                <p style={{ fontSize: 14, color: '#374151', lineHeight: 1.75, fontStyle: 'italic', flex: 1, marginBottom: 20 }}>"{t.quote}"</p>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, paddingTop: 16, borderTop: '1px solid #f1f5f9' }}>
-                  <div style={{ width: 38, height: 38, borderRadius: '50%', background: t.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: '#fff', flexShrink: 0 }}>{t.avatar}</div>
-                  <div>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: '#0f172a' }}>{t.name}</div>
-                    <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 1 }}>{t.role}</div>
-                  </div>
-                </div>
+                <div style={{ fontSize: 15, fontWeight: 700, color: '#0f172a' }}>{f.title}</div>
+                <p style={{ fontSize: 14, color: '#475569', lineHeight: 1.6, margin: 0 }}>{f.desc}</p>
               </div>
             ))}
           </div>

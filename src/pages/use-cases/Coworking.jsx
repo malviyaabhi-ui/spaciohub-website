@@ -84,7 +84,6 @@ export default function Coworking() {
         }
       },
     ]}
-    testimonial={{ quote: "Our members love the door displays. It's the first thing visitors notice when they walk in — it makes the whole space feel professional and high-tech.", name: "Community Manager", role: "Coworking space, 45 desks" }}
     related={[
       { title: 'Corporate Offices',    desc: 'Multi-floor room management with SSO.',              href: '/use-cases/corporate' },
       { title: 'Hotels & Hospitality', desc: 'Conference booking with five-star guest experience.', href: '/use-cases/hotels' },
