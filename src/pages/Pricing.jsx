@@ -65,9 +65,9 @@ const FAQS = [
 ]
 
 const PLAN_CONFIGS = [
-  { name: 'Basic', monthlyPrice: null,  annualPrice: '$30',   period: 'per year',          desc: 'For small teams getting started',        cta: 'Get started free',  href: 'https://go.spaciohub.com', pop: false, color: '#f8fafc',     border: '#e2e8f0',  accent: '#64748b' },
-  { name: 'Pro', monthlyPrice: '$8',   annualPrice: '$4.99', period: 'per month',         desc: 'For growing teams with more needs',       cta: 'Start free trial',  href: 'https://go.spaciohub.com', pop: false, color: '#eff6ff',     border: '#bfdbfe',  accent: '#3b82f6' },
-  { name: 'Max', monthlyPrice: '$15',  annualPrice: '$8.99', period: 'per month',         desc: 'Unlimited everything for large teams',    cta: 'Request Demo',      href: null,                       pop: true,  color: '#0f172a',     border: '#00c07a',  accent: '#00c07a' },
+  { name: 'Basic', monthlyPrice: null,  annualPrice: null,   period: 'per year',          desc: 'For small teams getting started',        cta: 'Get started free',  href: 'https://go.spaciohub.com', pop: false, color: '#f8fafc',     border: '#e2e8f0',  accent: '#64748b' },
+  { name: 'Pro', monthlyPrice: null,   annualPrice: null, period: 'per month',         desc: 'For growing teams with more needs',       cta: 'Start free trial',  href: 'https://go.spaciohub.com', pop: false, color: '#eff6ff',     border: '#bfdbfe',  accent: '#3b82f6' },
+  { name: 'Max', monthlyPrice: null,  annualPrice: null, period: 'per month',         desc: 'Unlimited everything for large teams',    cta: 'Request Demo',      href: null,                       pop: true,  color: '#0f172a',     border: '#00c07a',  accent: '#00c07a' },
   { name: 'Enterprise', monthlyPrice: null,   annualPrice: null,    period: '',                  desc: 'Custom for complex organisations',        cta: 'Contact Sales',     href: null,                       pop: false, color: '#fefce8',     border: '#fde68a',  accent: '#d97706' },
 ]
 
@@ -463,8 +463,8 @@ export default function Pricing() {
         <div className="container">
           <div className="grid grid-cols-2 md:grid-cols-4" style={{gap: 16, alignItems: 'start'}}>
             {PLAN_CONFIGS.map((p, idx) => {
-              const price = p.name === 'Enterprise' ? 'Custom' : annual ? p.annualPrice : p.monthlyPrice || p.annualPrice
-              const subline = p.name === 'Enterprise' ? 'Talk to our team' : p.name === 'Basic' ? (annual ? 'billed annually' : 'per year') : annual ? 'per month, billed annually' : 'per month'
+              const price = 'On request' // owner decision 22 Dec 2026: no prices on the website
+              const subline = 'Contact us for a quote'
               return (
                 <div key={p.name} className="reveal" style={{ animationDelay: `${idx*0.08}s`, background: p.pop ? 'linear-gradient(160deg,#0f172a,#1a2744)' : p.color, border: `1.5px solid ${p.border}`, borderRadius: 20, padding: '28px 24px', position: 'relative', boxShadow: p.pop ? '0 20px 60px rgba(0,192,122,0.2)' : '0 2px 8px rgba(0,0,0,0.04)', transform: p.pop ? 'translateY(-8px)' : 'none' }}>
                   {p.pop && <div style={{ position: 'absolute', top: -13, left: '50%', transform: 'translateX(-50%)', background: 'linear-gradient(135deg,#00c07a,#009960)', color: '#fff', fontSize: 10, fontWeight: 700, padding: '4px 16px', borderRadius: 100, whiteSpace: 'nowrap', letterSpacing: '0.5px', boxShadow: '0 4px 14px rgba(0,192,122,0.4)' }}>MOST POPULAR</div>}
