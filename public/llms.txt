@@ -45,7 +45,7 @@ Based in Dubai. Serving the United Arab Emirates, Saudi Arabia, Qatar, Kuwait, B
 - Email: contact@spaciohub.com
 - Phone and WhatsApp: +971 58 588 9306
 - Company: Riser Technologies LLC
-- Office: Office# 312-88, Arkan Business Center Branch, Port Saeed, Dubai, United Arab Emirates
+- Office: Office 312-88, Arkan Business Center, Al Khaimah Building, Port Saeed, Dubai, United Arab Emirates
 
 ## Key pages
 - Meeting room booking system: https://www.spaciohub.com/platform/booking
@@ -59,3 +59,15 @@ Based in Dubai. Serving the United Arab Emirates, Saudi Arabia, Qatar, Kuwait, B
 - Pricing: https://www.spaciohub.com/pricing
 - Security: https://www.spaciohub.com/security
 - Contact: https://www.spaciohub.com/contact
+- Blog: https://www.spaciohub.com/blog
+
+## Guides and articles
+- How to Reduce No-Shows in Meeting Room Bookings: https://www.spaciohub.com/blog/reduce-no-shows-meeting-room-bookings
+- 5 Signs Your Office Needs a Room Booking System: https://www.spaciohub.com/blog/5-signs-office-needs-room-booking-system
+- How to Set Up a Door Display Panel in 5 Minutes: https://www.spaciohub.com/blog/set-up-door-display-panel-5-minutes
+- Hot Desking vs Assigned Seating — Which is Right for Your Team?: https://www.spaciohub.com/blog/hot-desking-vs-assigned-seating
+- How SpacioHub Integrates with Google Calendar and Outlook: https://www.spaciohub.com/blog/spaciohub-google-calendar-outlook-integration
+- The Real Cost of Wasted Meeting Rooms (With Data): https://www.spaciohub.com/blog/real-cost-of-wasted-meeting-rooms
+- The Best Meeting Room Booking System for Dubai Offices in 2026: https://www.spaciohub.com/blog/meeting-room-booking-system-dubai
+- AI Meeting Room Booking in UAE Offices — How Mira by SpacioHub Works: https://www.spaciohub.com/blog/ai-meeting-room-booking-uae
+- On-Premise Workspace Management Software for UAE & GCC Organisations: https://www.spaciohub.com/blog/on-premise-workspace-management-uae

@@ -89,7 +89,7 @@ export default function Contact() {
                 {[
                   { icon: 'mail', title: 'Email us', body: 'contact@spaciohub.com', sub: 'We reply within 24 hours', href: 'mailto:contact@spaciohub.com' },
                   { icon: 'message', title: 'WhatsApp', body: '+971 58 588 9306', sub: 'Quick questions? Chat now', href: 'https://wa.me/971585889306' },
-                  { icon: 'mapPin', title: 'Our office', body: 'Riser Technologies LLC', sub: 'Office# 312-88, Arkan Business Center Branch, Port Saeed, Dubai, UAE', href: 'https://maps.google.com/?cid=15604378442525710975' },
+                  { icon: 'mapPin', title: 'Our office', body: 'Riser Technologies LLC', sub: 'Office 312-88, Arkan Business Center, Al Khaimah Building, Port Saeed, Dubai, UAE', href: 'https://maps.google.com/?cid=15604378442525710975' },
                   { icon: 'calendar', title: 'Book a demo', body: 'See it live in 20 mins', sub: 'We\'ll walk you through everything', href: null, onClick: openModal },
                 ].map(c => (
                   <div key={c.title} style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 14, padding: '20px 22px', display: 'flex', gap: 14, alignItems: 'flex-start', cursor: c.href || c.onClick ? 'pointer' : 'default', transition: 'all 0.2s' }}
