@@ -1,11 +1,13 @@
 import React, { useState } from 'react'
 import { useModal } from './ModalContext'
 import Icon from './Icon'
+import { sendLead, LEAD_FALLBACK } from '../lib/sendLead'
 
 export default function DemoModal() {
   const { open, closeModal } = useModal()
   const [sent, setSent] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
   const [tab, setTab] = useState('live')
 
   if (!open) return null
@@ -13,13 +15,18 @@ export default function DemoModal() {
   async function handleSubmit(e) {
     e.preventDefault()
     setLoading(true)
+    setError('')
     const fd = new FormData(e.target)
-    await new Promise(r => setTimeout(r, 1000))
+    try {
+      await sendLead('Request a Demo', {
+        name: fd.get('name'), company: fd.get('company'), email: fd.get('email'),
+        phone: fd.get('phone'), rooms: fd.get('rooms'), message: fd.get('message'),
+      })
+      setSent(true)
+    } catch {
+      setError(LEAD_FALLBACK)
+    }
     setLoading(false)
-    setSent(true)
-    const body = encodeURIComponent(`Demo Request\n\nName: ${fd.get('name')}\nCompany: ${fd.get('company')}\nEmail: ${fd.get('email')}\nPhone: ${fd.get('phone')}\nRooms: ${fd.get('rooms')}\nMessage: ${fd.get('message')}`)
-    const sub = encodeURIComponent('SpacioHub Demo Request')
-    setTimeout(() => { window.location.href = `mailto:contact@spaciohub.com?subject=${sub}&body=${body}` }, 600)
   }
 
   return (
@@ -67,6 +74,7 @@ export default function DemoModal() {
               <div className="form-group"><label>NUMBER OF ROOMS</label><select name="rooms"><option value="" disabled defaultValue="">Select range</option><option>1-5 rooms</option><option>6-15 rooms</option><option>16-30 rooms</option><option>30+ rooms</option></select></div>
               <div className="form-group"><label>WHAT DO YOU NEED?</label><textarea name="message" placeholder="Tell us about your workspace and goals..." /></div>
               <button type="submit" disabled={loading} style={{ width: '100%', padding: 13, background: loading ? '#94a3b8' : '#00c07a', color: '#fff', border: 'none', borderRadius: 8, fontSize: 15, fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer', fontFamily: 'Inter,sans-serif', transition: 'all 0.2s', marginTop: 6 }}>{loading ? 'Sending...' : 'Request Walkthrough →'}</button>
+              {error && <p role="alert" style={{ fontSize: 13, color: '#b91c1c', lineHeight: 1.5, marginTop: 12 }}>{error}</p>}
             </form>
           </>
         )}
