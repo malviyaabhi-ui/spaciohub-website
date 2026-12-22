@@ -12,8 +12,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
 
+const { POSTS } = await import(pathToFileURL(path.join(root, 'src', 'pages', 'blogPosts.js')).href)
+
 // Keep in step with the <Route>s in src/App.jsx and public/sitemap.xml.
-// /help is left out: it only forwards visitors to the app's help pages.
+// /help is left out: it only forwards visitors to the app's help pages
+// (vercel.json sends /help to the app shell instead).
 export const ROUTES = [
   '/',
   '/pricing',
@@ -34,6 +37,7 @@ export const ROUTES = [
   '/use-cases/hotels',
   '/use-cases/resellers',
   '/blog',
+  ...POSTS.map(p => `/blog/${p.slug}`),
   '/changelog',
   '/security',
   '/privacy',
@@ -47,8 +51,11 @@ const { render } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry
 
 function page(url) {
   const { html, helmet } = render(url)
-  const head = [helmet.title, helmet.meta, helmet.link].map(h => h.toString()).join('\n    ')
-  return template
+  const head = [helmet.title, helmet.meta, helmet.link, helmet.script].map(h => h.toString()).join('\n    ')
+  let out = template
+  // A page that sets its own robots rule (the "not found" page) replaces the default one.
+  if (/<meta[^>]*name="robots"/.test(head)) out = out.replace(/<meta name="robots"[^>]*>\s*/, '')
+  return out
     // Drop the home-page defaults that Helmet manages; this page's own tags replace them.
     .replace(/<title>[\s\S]*?<\/title>\s*/, '')
     .replace(/<(meta|link)\b[^>]*data-rh="true"[^>]*>\s*/g, '')
@@ -67,6 +74,16 @@ for (const url of ROUTES) {
     failed++
     console.error(`prerender failed for ${url}: ${err.message}`)
   }
+}
+
+// The "not found" page. Vercel sends dist/404.html, with a 404 status, for any
+// address that has no file of its own. Any path the site doesn't have will do here.
+try {
+  fs.writeFileSync(path.join(dist, '404.html'), page('/404'))
+  console.log('prerendered 404.html')
+} catch (err) {
+  failed++
+  console.error(`prerender failed for 404.html: ${err.message}`)
 }
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true })
 if (failed) {

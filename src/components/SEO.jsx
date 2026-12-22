@@ -13,6 +13,7 @@ export default function SEO({
   path,
   type = 'website',
   noIndex = false,
+  jsonLd,
 }) {
   // Pages that don't pass a path still get their own address, not the home page's.
   const { pathname } = useLocation()
@@ -27,7 +28,8 @@ export default function SEO({
       {/* Basic */}
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
-      <link rel="canonical" href={url} />
+      {/* A "not found" page has no address of its own, so no canonical. */}
+      {!noIndex && <link rel="canonical" href={url} />}
       {noIndex && <meta name="robots" content="noindex,nofollow" />}
 
       {/* Open Graph */}
@@ -47,6 +49,14 @@ export default function SEO({
 
       {/* Extra */}
       <meta name="theme-color" content="#0cb8b6" />
+
+      {/* Page-specific structured data (Article, FAQPage, ...). "<" is escaped so
+          the text can never close the script tag early. */}
+      {jsonLd && (
+        <script type="application/ld+json">
+          {JSON.stringify(jsonLd).replace(/</g, '\\u003c')}
+        </script>
+      )}
     </Helmet>
   )
 }

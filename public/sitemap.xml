@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Keep in step with ROUTES in scripts/prerender.mjs. -->
+<!-- Keep in step with ROUTES in scripts/prerender.mjs. Each blog post in
+     src/pages/blogPosts.js has its own /blog/<slug> entry. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <!-- Main pages -->
@@ -28,7 +29,16 @@
   <url><loc>https://www.spaciohub.com/use-cases/resellers</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
   <!-- Resources -->
-  <url><loc>https://www.spaciohub.com/blog</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.spaciohub.com/blog</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.spaciohub.com/blog/reduce-no-shows-meeting-room-bookings</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.spaciohub.com/blog/5-signs-office-needs-room-booking-system</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.spaciohub.com/blog/set-up-door-display-panel-5-minutes</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.spaciohub.com/blog/hot-desking-vs-assigned-seating</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.spaciohub.com/blog/spaciohub-google-calendar-outlook-integration</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.spaciohub.com/blog/real-cost-of-wasted-meeting-rooms</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.spaciohub.com/blog/meeting-room-booking-system-dubai</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.spaciohub.com/blog/ai-meeting-room-booking-uae</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.spaciohub.com/blog/on-premise-workspace-management-uae</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.spaciohub.com/changelog</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 
   <!-- Legal -->
