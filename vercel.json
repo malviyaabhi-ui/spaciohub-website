@@ -4,5 +4,5 @@
     { "source": "/spaciohub-pad/(.*)", "destination": "/hardware/spaciohub-one", "permanent": true },
     { "source": "/whatsapp", "destination": "https://wa.me/971585889306?text=Hi%2C%20I%27m%20interested%20in%20SpacioHub", "permanent": false }
   ],
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/help", "destination": "/index.html" }]
 }
