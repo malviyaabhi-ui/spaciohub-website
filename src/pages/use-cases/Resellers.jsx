@@ -84,7 +84,6 @@ export default function Resellers() {
         }
       }
     ]}
-    testimonial={{ quote: "We resell SpacioHub to our facility management clients at a 3x markup. The super admin dashboard makes it effortless to manage 12 clients simultaneously.", name: "Director", role: "Facility management software company" }}
     related={[
       { title: 'Corporate Offices',   desc: 'Multi-floor room management with SSO.',        href: '/use-cases/corporate' },
       { title: 'Coworking Spaces',    desc: 'Member self-booking and revenue analytics.',    href: '/use-cases/coworking' },

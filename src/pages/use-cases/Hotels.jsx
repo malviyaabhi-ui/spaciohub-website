@@ -84,7 +84,6 @@ export default function Hotels() {
         }
       }
     ]}
-    testimonial={{ quote: "The combination of door displays and visitor badges completely transformed how our conference centre looks and feels to corporate clients.", name: "Events Manager", role: "4-star hotel, Dubai" }}
     related={[
       { title: 'Corporate Offices',  desc: 'Multi-floor room management with SSO.',        href: '/use-cases/corporate' },
       { title: 'Coworking Spaces',   desc: 'Member self-booking and utilisation tracking.', href: '/use-cases/coworking' },
