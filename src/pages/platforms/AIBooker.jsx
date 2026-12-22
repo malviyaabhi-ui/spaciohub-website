@@ -183,7 +183,7 @@ export default function AIBooker() {
         <div style={{ position:'absolute',top:-80,left:'50%',transform:'translateX(-50%)',width:600,height:300,background:'radial-gradient(ellipse,rgba(245,158,11,0.08),transparent 65%)',pointerEvents:'none' }}/>
         <div className="container" style={{ position:'relative' }}>
           <div style={{ marginBottom:16, display:'flex', justifyContent:'center' }}><Icon name="sparkles" size={48} color="#d97706" /></div>
-          <h2 className="h2 reveal" style={{ marginBottom:14 }}>Book any room by just <span style={{ background:'linear-gradient(135deg,#f59e0b,#ea580c)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text', fontWeight:900 }}>describing it</span></h2>
+          <h2 className="h2 reveal" style={{ marginBottom:14, color:'#fff' }}>Book any room by just <span style={{ background:'linear-gradient(135deg,#f59e0b,#ea580c)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text', fontWeight:900 }}>describing it</span></h2>
           <p className="lead reveal" style={{ marginBottom:36, color:'#64748b' }}>14-day free trial. No credit card required.</p>
           <div className="reveal" style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap' }}>
             <button className="btn btn-primary btn-lg" onClick={openModal} style={{ boxShadow:'0 8px 28px rgba(0,192,122,0.3)' }}>Request a Demo</button>

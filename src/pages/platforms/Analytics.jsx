@@ -147,7 +147,7 @@ export default function Analytics() {
           <div style={{ marginBottom:16, display:'flex', justifyContent:'center' }}>
             <svg viewBox="0 0 80 80" width="72" height="72" fill="none"><rect width="80" height="80" rx="20" fill="#f5f3ff"/><rect x="12" y="48" width="12" height="22" rx="2" fill="#8b5cf6" opacity="0.4"/><rect x="28" y="36" width="12" height="34" rx="2" fill="#8b5cf6" opacity="0.65"/><rect x="44" y="24" width="12" height="46" rx="2" fill="#8b5cf6"/><path d="M16 46l14-12 16-10 14-8" stroke="#8b5cf6" strokeWidth="2.5" strokeLinecap="round" fill="none"/></svg>
           </div>
-          <h2 className="h2 reveal" style={{ marginBottom:14 }}>Turn space data into <span style={{ background:'linear-gradient(135deg,#8b5cf6,#0F799B)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text', fontWeight:900 }}>real savings</span></h2>
+          <h2 className="h2 reveal" style={{ marginBottom:14, color:'#fff' }}>Turn space data into <span style={{ background:'linear-gradient(135deg,#8b5cf6,#0F799B)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text', fontWeight:900 }}>real savings</span></h2>
           <p className="lead reveal" style={{ marginBottom:36, color:'#64748b' }}>14-day free trial. No credit card required.</p>
           <div className="reveal" style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap' }}>
             <button className="btn btn-primary btn-lg" onClick={openModal} style={{ boxShadow:'0 8px 28px rgba(0,192,122,0.3)' }}>Request a Demo →</button>
