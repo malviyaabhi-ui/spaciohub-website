@@ -122,7 +122,7 @@ const HARDWARE = [
     img: '/hardware/spaciohub-one/on-glass.webp', alt: 'SpacioHub One mounted on a glass meeting-room wall, green light bar showing the room is free',
     text: '10.95" door panel with a light bar people can read from down the hall, NFC check-in and power over one network cable.' },
   { name: 'SpacioHub Tap', place: 'On the table', to: '/contact', cta: 'Ask about SpacioHub Tap',
-    img: '/hardware/spaciohub-tap/on-table.webp', alt: 'SpacioHub Tap on a meeting-room table, showing the meeting in progress and a Request Service button',
+    img: '/hardware/spaciohub-tap/front-and-top.webp', alt: 'SpacioHub Tap table tablet seen from the front and from above, with the SpacioHub name on the screen and on the case',
     text: '10.95" table tablet that shows the time left. Add 15 or 30 minutes, end the meeting, or ask for coffee or IT help without leaving your seat.' },
 ]
 
