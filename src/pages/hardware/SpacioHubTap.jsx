@@ -56,14 +56,13 @@ function ScreenShowcase() {
           </div>
           <div className="md:col-span-2" style={{ position: 'relative', minWidth: 0 }}>
             <div aria-hidden="true" style={{ position: 'absolute', inset: '8% 6%', background: st.color, filter: 'blur(80px)', opacity: 0.3, borderRadius: '50%', transition: 'background .5s' }} />
-            <div style={{ position: 'relative', padding: 'clamp(8px,1.6vw,18px)', background: '#1b1d20', borderRadius: 'clamp(14px,2vw,26px)', border: '1px solid #34373c', boxShadow: '0 30px 60px -20px rgba(0,0,0,.7)' }}>
-              <div style={{ position: 'relative', aspectRatio: '16/10', overflow: 'hidden', borderRadius: 'clamp(6px,1vw,12px)' }}>
-                {STATES.map((s, n) => (
-                  <img key={s.key} src={A + 'screens/' + s.key + '.webp'} alt={`SpacioHub Tap screen: ${s.label}`} aria-hidden={n !== i} loading="lazy" width="1440" height="900"
-                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: n === i ? 1 : 0, transition: 'opacity .6s' }} />
-                ))}
-              </div>
+            <div style={{ position: 'relative', aspectRatio: '1440/916' }}>
+              {STATES.map((s, n) => (
+                <img key={s.key} src={A + 'screens/' + s.key + '.webp'} alt={`SpacioHub Tap from the front, screen: ${s.label}`} aria-hidden={n !== i} loading="lazy" width="1440" height="916"
+                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', opacity: n === i ? 1 : 0, transition: 'opacity .6s' }} />
+              ))}
             </div>
+            <p style={{ position: 'relative', textAlign: 'center', fontSize: 13, color: 'rgba(255,255,255,0.65)', marginTop: 14 }}>Shown with the optional camera.</p>
           </div>
         </div>
       </div>
@@ -78,9 +77,14 @@ const STEPS = [
   { img: 'done',     title: 'Follow its status', text: 'A ticket number and live updates, from received to done.' },
 ]
 
+const BODY = [
+  { img: 'side', alt: 'SpacioHub Tap from the side, showing the slim screen leaning back on its built-in stand', title: 'Stands on its own', text: 'The stand is part of the body, so there is no bracket to fit. The screen leans back so it is easy to read and tap from a chair.' },
+  { img: 'underside', alt: 'Underside of SpacioHub Tap with its two non-slip pads shown in green', title: 'Stays where you put it', text: 'Non-slip pads grip the table, or fix it down with a mounting plate. The pads are shown in green here.' },
+]
+
 const FEATURES = [
-  { title: 'Stands on its own', text: 'The stand is part of the body, with non-slip pads underneath. It can also be fixed down with a mounting plate.',
-    icon: <><path d="M5 17 9 4h11l-4 13z"/><path d="M16 17h5v3H4"/></> },
+  { title: 'Touch for everyone', text: 'The glass follows ten fingers at once, so several people can tap and scroll. No pen needed.',
+    icon: <><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5a1.5 1.5 0 0 1 3 0V12a1.5 1.5 0 0 1 3 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4 15a1.5 1.5 0 0 1 2.5-1.7L9 16"/></> },
   { title: 'Camera-free as standard', text: 'The standard unit has no camera, which suits sensitive meeting rooms. A 5 MP camera is an option.',
     icon: <><path d="m3 3 18 18"/><path d="M9.5 5h5L16 7h4v10M17 19H4V7h2"/></> },
   { title: 'No clashes', text: 'Extending checks the next booking first, so one meeting never runs over another.',
@@ -195,6 +199,17 @@ export default function SpacioHubTap() {
             <div style={{ textAlign: 'center', marginBottom: 40 }}>
               <span className="tag reveal">Built for the table</span>
               <h2 className="h2 reveal">Made to sit <span style={{ ...GRAD, fontWeight: 900 }}>where the meeting is</span></h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 20, marginBottom: 20 }}>
+              {BODY.map(b => (
+                <div key={b.img} className="card reveal" style={{ padding: 0, overflow: 'hidden' }}>
+                  <img src={A + b.img + '.webp'} alt={b.alt} loading="lazy" width="1200" height="800" style={{ width: '100%', height: 'auto', display: 'block' }} />
+                  <div style={{ padding: '22px 26px 26px' }}>
+                    <h3 style={{ fontSize: 20, fontWeight: 800, color: '#0f172a', marginBottom: 8 }}>{b.title}</h3>
+                    <p style={{ fontSize: 15, lineHeight: 1.65, color: '#475569' }}>{b.text}</p>
+                  </div>
+                </div>
+              ))}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" style={{ gap: 20 }}>
               {FEATURES.map(f => (
