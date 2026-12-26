@@ -119,6 +119,13 @@ const OPTIONS = [
   ['USB 3.0', 'A faster USB host port.'],
 ]
 
+// Drawings from the datasheet's tap-in-the-box.svg, one per item so the labels stay readable on phones.
+const IN_THE_BOX = [
+  { label: '1 × SpacioHub Tap', box: '82 4 150 124', art: <><path d="M104 92 L112 30 Q113 26 117 26 L190 22 Q194 22 194 26 L186 84 Q185 88 181 88 L108 96 Q104 96 104 92Z"/><path d="M113 86 L120 34 L185 30 L178 82Z"/><path d="M176 88 L203 82 Q212 80 211 89 L210 94 Q209 99 203 100 L172 103"/></> },
+  { label: '1 × Power adapter', box: '388 4 150 124', art: <><rect x="428" y="22" width="36" height="46" rx="7"/><path d="M428 34 L416 34 M428 50 L416 50"/><path d="M446 68 C446 100 396 82 396 104 C396 126 488 116 508 100"/><rect x="506" y="88" width="24" height="12" rx="3" transform="rotate(-20 506 94)"/></> },
+  { label: '1 × User manual', box: '675 4 150 124', art: <><rect x="716" y="14" width="68" height="94" rx="2"/><path d="M730 28 L770 28 M736 34 L764 34"/><path d="M728 60 L732 48 L766 46 L770 58 Z"/><path d="M744 96 L756 96"/></> },
+]
+
 export default function SpacioHubTap() {
   const [active, setActive] = useState(0)
   const g = GALLERY[active]
@@ -272,8 +279,20 @@ export default function SpacioHubTap() {
                     </div>
                   ))}
                 </div>
-                <p style={{ fontSize: 13, lineHeight: 1.6, color: '#64748b', marginTop: 14 }}>In the box: Tap, its power adapter and a user manual. Product images are illustrative. Specifications as of 12 December 2026 and may change.</p>
+                <p style={{ fontSize: 13, lineHeight: 1.6, color: '#64748b', marginTop: 14 }}>Product images are illustrative. Specifications as of 12 December 2026 and may change.</p>
               </div>
+            </div>
+
+            <div className="reveal" style={{ marginTop: 40, border: '1px solid #e2e8f0', borderRadius: 16, background: '#f8fafc', padding: '26px 20px 28px' }}>
+              <h3 style={{ fontSize: 17, fontWeight: 800, color: '#0f172a', textAlign: 'center', marginBottom: 18 }}>In the box</h3>
+              <ul className="grid grid-cols-3" style={{ gap: 12, maxWidth: 720, margin: '0 auto', padding: 0, listStyle: 'none' }}>
+                {IN_THE_BOX.map(b => (
+                  <li key={b.label} style={{ textAlign: 'center', minWidth: 0 }}>
+                    <svg viewBox={b.box} fill="none" stroke="#1c2a47" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true" style={{ width: '100%', maxWidth: 150, height: 'auto', display: 'block', margin: '0 auto 10px' }}>{b.art}</svg>
+                    <span style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.35, color: '#14213d' }}>{b.label}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
