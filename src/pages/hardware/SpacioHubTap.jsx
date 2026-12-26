@@ -98,23 +98,25 @@ const GALLERY = [
 
 const SPEC_GROUPS = [
   { title: 'Display', icon: <><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></>, rows: [
-    ['Screen', '10.95" LCD, fully laminated'], ['Resolution', '1920 × 1200 (16:10)'], ['Touch', '10-point multi-touch'], ['Brightness', '280 nits, adjustable'],
+    ['Screen', '10.95" LCD, fully laminated'], ['Resolution', '1920 × 1200 (16:10)'], ['Touch', '10-point multi-touch'], ['Brightness', '280 nits, adjustable'], ['Contrast', '1500:1'], ['Refresh rate', '60 Hz'],
   ] },
   { title: 'Performance', icon: <><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></>, rows: [
-    ['Processor', 'Rockchip RK3576S, 8-core'], ['Memory / storage', '4 GB RAM / 64 GB'], ['Operating system', 'Android 14'], ['Sound', 'Two 2 W speakers, four microphones'],
+    ['Processor', 'Rockchip RK3576S, 8-core'], ['Memory / storage', '4 GB RAM / 64 GB'], ['Operating system', 'Android 14'], ['Card slot', 'TF card, up to 128 GB'], ['Speakers', 'Two, 2 W each'], ['Microphones', 'Four, with echo cancellation'],
   ] },
   { title: 'Connectivity', icon: <path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/>, rows: [
-    ['Wi-Fi', 'Wi-Fi 6'], ['Bluetooth', '5.4'], ['Ethernet', 'Gigabit RJ45'], ['Power', '12 V adapter included'],
+    ['Wi-Fi', 'Wi-Fi 6'], ['Bluetooth', '5.4'], ['Ethernet', 'Gigabit RJ45'], ['Power over Ethernet', 'IEEE 802.3at (option)'], ['NFC and RFID', 'Badge reader (option)'], ['Power', '12 V / 1.5 A adapter'],
   ] },
   { title: 'Build', icon: <><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></>, rows: [
-    ['Size', '259 × 163 × 112 mm'], ['Weight', '0.62 kg'], ['Colour', 'Black'], ['Operating temperature', '0 to 40 °C'],
+    ['Size', '259 × 163 × 112 mm'], ['Weight', '0.62 kg'], ['Material', 'ABS and PC, black'], ['Mounting', 'Built-in stand or fixed plate'], ['Camera', '5 MP (option)'], ['Operating temperature', '0 to 40 °C'],
   ] },
 ]
-const PORTS = [['DC', '12 V in'], ['Serial', 'Port'], ['USB', 'USB-A'], ['Audio', '3.5 mm'], ['Type-C', 'USB-C'], ['Card', 'TF slot'], ['LAN', 'RJ45'], ['Lock', 'Security slot']]
+// Left to right, as printed on the back edge.
+const PORTS = [['DC', '12 V power in'], ['Serial', 'Serial USB'], ['USB', 'USB-A'], ['Audio', '3.5 mm headphones'], ['Type-C', 'USB-C, OTG only'], ['Card', 'TF, up to 128 GB'], ['LAN', 'Gigabit RJ45'], ['Lock', 'Security lock slot']]
 const OPTIONS = [
   ['Power over Ethernet', 'One network cable for power and data (IEEE 802.3at).'],
-  ['NFC and RFID reader', 'NFC and 125 kHz RFID for staff badges.'],
+  ['NFC and RFID reader', 'For staff badges: NFC (ISO 14443, ISO 15693, MIFARE, FeliCa) and 125 kHz RFID.'],
   ['5 MP camera', 'Leave it out to keep the room camera-free.'],
+  ['USB 3.0', 'A faster USB host port.'],
 ]
 
 export default function SpacioHubTap() {
@@ -205,6 +207,28 @@ export default function SpacioHubTap() {
           </div>
         </section>
 
+        {/* ── Back view and ports ────────────────────────────── */}
+        <section style={{ padding: '80px 0', background: '#f0f1f5', borderBottom: '1px solid #e2e8f0' }}>
+          <div className="container">
+            <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 48, alignItems: 'center' }}>
+              <img src={A + 'rear.webp'} alt="Back of SpacioHub Tap, with the SpacioHub name on the case, ports along the back edge and a speaker at each end" loading="lazy" width="1200" height="800" style={{ width: '100%', height: 'auto', display: 'block' }} />
+              <div style={{ minWidth: 0 }}>
+                <span className="tag reveal">Round the back</span>
+                <h2 className="h2 reveal" style={{ marginBottom: 12 }}>Cables stay <span style={{ ...GRAD, fontWeight: 900 }}>out of the way</span></h2>
+                <p className="reveal" style={{ fontSize: 17, lineHeight: 1.7, color: '#475569', marginBottom: 24 }}>Every port sits on the back edge, behind the screen. There is a speaker at each end and a slot for a security lock.</p>
+                <dl className="grid grid-cols-2 reveal" style={{ gap: 10, margin: 0 }}>
+                  {PORTS.map(([p, d]) => (
+                    <div key={p} style={{ padding: '10px 14px', background: '#fff', border: '1px solid #e2e8f0', borderRadius: 10 }}>
+                      <dt style={{ fontSize: 15, fontWeight: 700, color: '#0f172a' }}>{p}</dt>
+                      <dd style={{ fontSize: 13, color: '#64748b', margin: 0 }}>{d}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* ── Gallery | Specifications ───────────────────────── */}
         <section id="specs" style={{ padding: '80px 0', background: '#fff', borderBottom: '1px solid #e2e8f0', scrollMarginTop: 64 }}>
           <div className="container">
@@ -245,14 +269,6 @@ export default function SpacioHubTap() {
                           </div>
                         ))}
                       </dl>
-                    </div>
-                  ))}
-                </div>
-                <div className="grid grid-cols-4" style={{ marginTop: 12, border: '1px solid #e2e8f0', borderRadius: 12, overflow: 'hidden', gap: 1, background: '#e2e8f0' }}>
-                  {PORTS.map(([p, d]) => (
-                    <div key={p} style={{ padding: '10px 4px', textAlign: 'center', background: '#fff' }}>
-                      <div style={{ fontSize: 13, fontWeight: 700, color: '#0f172a' }}>{p}</div>
-                      <div style={{ fontSize: 12, color: '#64748b' }}>{d}</div>
                     </div>
                   ))}
                 </div>
