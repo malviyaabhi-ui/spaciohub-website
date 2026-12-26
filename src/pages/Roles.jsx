@@ -25,25 +25,6 @@ const I = {
 
 const ROLES = [
   {
-    id: 'super_admin',
-    icon: I.shield,
-    title: 'Super Admin',
-    subtitle: 'Platform-level control',
-    color: '#7c3aed',
-    bg: '#f5f3ff',
-    border: '#ddd6fe',
-    desc: 'The Super Admin is the platform owner — Riser Technologies or a white-label reseller. Has full visibility across all organisations and can impersonate any tenant for support.',
-    capabilities: [
-      { icon: I.building, title: 'All Organisations', desc: 'View, edit, suspend or activate any organisation on the platform.' },
-      { icon: I.trending, title: 'MRR & Revenue Dashboard', desc: 'See total MRR, ARR, plan breakdown, and per-tenant revenue.' },
-      { icon: I.eye, title: 'Impersonate Any Tenant', desc: 'View the app exactly as any organisation admin sees it — for troubleshooting and support.' },
-      { icon: I.settings, title: 'Plan Management', desc: 'Change any tenant\'s plan, limits (max rooms, max users), and billing cycle.' },
-      { icon: I.monitor, title: 'Feature Flags', desc: 'Enable or disable specific features per organisation — door display, kiosk, signage, room service.' },
-      { icon: I.ban, title: 'Suspend / Activate', desc: 'Immediately suspend or reactivate any organisation with one click.' },
-    ],
-    access: ['All pages', 'Super Admin Dashboard', 'All tenant data', 'Plan controls', 'Feature flags']
-  },
-  {
     id: 'admin',
     icon: I.users,
     title: 'Admin',
@@ -118,7 +99,7 @@ export default function Roles() {
             The right access<br />for <span style={{ background: 'linear-gradient(135deg,#00c07a,#0F799B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 900 }}>every person</span>
           </h1>
           <p className="lead animate-fade-up delay-2" style={{ maxWidth: 520, margin: '0 auto' }}>
-            SpacioHub has four distinct roles. Each person gets exactly the access they need — no more, no less.
+            SpacioHub has three distinct roles. Each person gets exactly the access they need — no more, no less.
           </p>
         </div>
       </section>
@@ -173,29 +154,25 @@ export default function Roles() {
         <div className="container">
           <h2 className="h2 reveal" style={{ marginBottom: 32 }}>Role comparison <span style={{ background: 'linear-gradient(135deg,#00c07a,#0F799B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontWeight: 900 }}>at a glance</span></h2>
           <div style={{ border: '1px solid #e2e8f0', borderRadius: 14, overflow: 'hidden', background: '#fff' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1.5fr repeat(4,1fr)', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', padding: '12px 20px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1.5fr repeat(3,1fr)', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', padding: '12px 20px' }}>
               <div style={{ fontSize: 12, fontWeight: 700, color: '#94a3b8' }}>CAPABILITY</div>
               {ROLES.map(r => <div key={r.id} style={{ textAlign: 'center', fontSize: 13, fontWeight: 700, color: r.color }}>{r.title}</div>)}
             </div>
             {[
-              ['Book rooms', true, true, true, true],
-              ['View own bookings', true, true, true, false],
-              ['View all bookings', true, true, false, false],
-              ['Manage rooms', true, true, false, false],
-              ['Invite members', true, true, false, false],
-              ['Admin Panel', true, true, false, false],
-              ['Full analytics', true, true, false, false],
-              ['Booking rules config', true, true, false, false],
-              ['Visitor management', true, true, false, false],
-              ['Door display config', true, true, false, false],
-              ['Manage all orgs', true, false, false, false],
-              ['MRR dashboard', true, false, false, false],
-              ['Feature flag control', true, false, false, false],
-              ['Impersonate tenants', true, false, false, false],
-              ['Guest booking (no login)', false, false, false, true],
-              ['Visitor kiosk check-in', false, false, false, true],
+              ['Book rooms', true, true, true],
+              ['View own bookings', true, true, false],
+              ['View all bookings', true, false, false],
+              ['Manage rooms', true, false, false],
+              ['Invite members', true, false, false],
+              ['Admin Panel', true, false, false],
+              ['Full analytics', true, false, false],
+              ['Booking rules config', true, false, false],
+              ['Visitor management', true, false, false],
+              ['Door display config', true, false, false],
+              ['Guest booking (no login)', false, false, true],
+              ['Visitor kiosk check-in', false, false, true],
             ].map(([label, ...vals], ri) => (
-              <div key={label} style={{ display: 'grid', gridTemplateColumns: '1.5fr repeat(4,1fr)', padding: '11px 20px', borderBottom: '1px solid #f8fafc', background: ri % 2 === 0 ? '#fff' : '#fafafa' }}>
+              <div key={label} style={{ display: 'grid', gridTemplateColumns: '1.5fr repeat(3,1fr)', padding: '11px 20px', borderBottom: '1px solid #f8fafc', background: ri % 2 === 0 ? '#fff' : '#fafafa' }}>
                 <div style={{ fontSize: 13, color: '#374151', fontWeight: 500 }}>{label}</div>
                 {vals.map((v, i) => (
                   <div key={i} style={{ textAlign: 'center', fontSize: 15 }}>

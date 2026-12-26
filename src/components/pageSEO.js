@@ -85,14 +85,14 @@ export const PAGE_SEO = {
 
   useCaseResellers: {
     title: 'White-Label Workspace Management for Resellers & Partners | SpacioHub',
-    description: 'Resell SpacioHub under your own brand across UAE & GCC. White-label, multi-tenant, custom domains and a super admin dashboard to manage all your clients from one place.',
+    description: 'Resell SpacioHub under your own brand across UAE & GCC. White-label, multi-tenant, custom domains and one dashboard to manage all your clients from one place.',
     path: '/use-cases/resellers',
   },
 
   // Additional pages
   security: {
     title: 'Security & Data Privacy | SpacioHub UAE',
-    description: 'SpacioHub is built with enterprise-grade security. AES-256 encryption, TLS 1.3, row-level data isolation, HMAC-SHA256 licence keys and UAE-governing law. GDPR-ready.',
+    description: 'SpacioHub is built with enterprise-grade security. AES-256 encryption, TLS 1.3, separate data for each organisation, signed licence keys and UAE-governing law. GDPR-ready.',
     path: '/security',
   },
 

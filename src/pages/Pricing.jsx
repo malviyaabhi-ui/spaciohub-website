@@ -58,11 +58,11 @@ const FAQS = [
   { q: 'Can I switch plans later?', a: 'Yes. You can upgrade or downgrade at any time. When upgrading, you get access to new features immediately. Downgrades take effect at the next billing cycle.' },
   { q: 'Does the free trial require a credit card?', a: 'No. You can start your 14-day free trial with just your email. No credit card is required until you choose a paid plan.' },
   { q: 'What counts as a "room"?', a: 'Any bookable space -- meeting rooms, conference rooms, hot desks, event spaces, studios, or any resource you want people to book. Each unique bookable space counts as one room.' },
-  { q: 'Can I have multiple organisations?', a: 'Yes. With the Max and Enterprise plans, each organisation is completely separate with its own rooms, users, settings, and analytics. Our Super Admin dashboard lets you manage all tenants from one place.' },
+  { q: 'Can I have multiple organisations?', a: 'Yes. With the Max and Enterprise plans, each organisation is completely separate with its own rooms, users, settings, and analytics. You manage them all from one dashboard.' },
   { q: 'Do you offer discounts for non-profits or education?', a: "Yes. Contact us at contact@spaciohub.com with details about your organisation and we'll work out a suitable arrangement." },
   { q: 'How does the Door Display work?', a: "You install SpacioHub on any iPad or Android tablet mounted outside your meeting room. It shows live availability, today's schedule, and allows anyone to book or check in -- no login required. It installs as a PWA so no app store is needed." },
   { q: 'What happens when the trial ends?', a: 'Your account moves to a limited free mode. Your data is preserved. You can upgrade at any time to restore full access.' },
-  { q: 'Is my data secure?', a: 'Yes. SpacioHub is built on Supabase (PostgreSQL with row-level security), hosted on secure cloud infrastructure, with all data encrypted in transit and at rest.' },
+  { q: 'Is my data secure?', a: 'Yes. Each organisation can only see its own data. SpacioHub runs on secure cloud infrastructure, with all data encrypted in transit and at rest.' },
 ]
 
 const PLAN_CONFIGS = [
@@ -510,7 +510,7 @@ export default function Pricing() {
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: 14, fontWeight: 700, color: '#0f172a', marginBottom: 3 }}>Running a coworking space or managing multiple clients?</div>
               <div style={{ fontSize: 13, color: '#64748b', lineHeight: 1.6 }}>
-                Our <strong style={{ color: '#8b5cf6' }}>Max plan</strong> and <strong style={{ color: '#d97706' }}>Enterprise plan</strong> include white-label branding, unlimited rooms, and a super admin dashboard to manage all your organisations from one place. On Pro, additional rooms can be purchased at any time.
+                Our <strong style={{ color: '#8b5cf6' }}>Max plan</strong> and <strong style={{ color: '#d97706' }}>Enterprise plan</strong> include white-label branding, unlimited rooms, and one dashboard to manage all your organisations from one place. On Pro, additional rooms can be purchased at any time.
               </div>
             </div>
             <button onClick={openModal} style={{ background: 'linear-gradient(135deg,#ec4899,#8b5cf6)', color: '#fff', border: 'none', borderRadius: 10, padding: '10px 20px', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'Inter,sans-serif', whiteSpace: 'nowrap', flexShrink: 0 }}>

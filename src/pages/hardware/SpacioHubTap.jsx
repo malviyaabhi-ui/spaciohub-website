@@ -102,17 +102,17 @@ const SPEC_GROUPS = [
     ['Screen', '10.95" LCD, fully laminated'], ['Resolution', '1920 × 1200 (16:10)'], ['Touch', '10-point multi-touch'], ['Brightness', '280 nits, adjustable'], ['Contrast', '1500:1'], ['Refresh rate', '60 Hz'],
   ] },
   { title: 'Performance', icon: <><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></>, rows: [
-    ['Processor', 'Rockchip RK3576S, 8-core'], ['Memory / storage', '4 GB RAM / 64 GB'], ['Operating system', 'Android 14'], ['Card slot', 'TF card, up to 128 GB'], ['Speakers', 'Two, 2 W each'], ['Microphones', 'Four, with echo cancellation'],
+    ['Processor', '8-core'], ['Memory / storage', '4 GB RAM / 64 GB'], ['Operating system', 'Android 14'], ['Speakers', 'Two, 2 W each'], ['Microphones', 'Four, with echo cancellation'],
   ] },
   { title: 'Connectivity', icon: <path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/>, rows: [
     ['Wi-Fi', 'Wi-Fi 6'], ['Bluetooth', '5.4'], ['Ethernet', 'Gigabit RJ45'], ['Power over Ethernet', 'IEEE 802.3at (option)'], ['NFC and RFID', 'Badge reader (option)'], ['Power', '12 V / 1.5 A adapter'],
   ] },
   { title: 'Build', icon: <><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></>, rows: [
-    ['Size', '259 × 163 × 112 mm'], ['Weight', '0.62 kg'], ['Material', 'ABS and PC, black'], ['Mounting', 'Built-in stand or fixed plate'], ['Camera', '5 MP (option)'], ['Operating temperature', '0 to 40 °C'],
+    ['Size', '259 × 163 × 112 mm'], ['Material', 'ABS and PC, black'], ['Mounting', 'Built-in stand or fixed plate'], ['Camera', '5 MP (option)'], ['Operating temperature', '0 to 40 °C'],
   ] },
 ]
-// Left to right, as printed on the back edge.
-const PORTS = [['DC', '12 V power in'], ['Serial', 'Serial USB'], ['USB', 'USB-A'], ['Audio', '3.5 mm headphones'], ['Type-C', 'USB-C, OTG only'], ['Card', 'TF, up to 128 GB'], ['LAN', 'Gigabit RJ45'], ['Lock', 'Security lock slot']]
+// Left to right on the back edge. Only what buyers need: the processor model, serial port, card slot and weight are left out on purpose, as they help identify the factory.
+const PORTS = [['DC', '12 V power in'], ['USB', 'USB-A'], ['Audio', '3.5 mm headphones'], ['Type-C', 'USB-C, OTG only'], ['LAN', 'Gigabit RJ45'], ['Lock', 'Security lock slot']]
 const OPTIONS = [
   ['Power over Ethernet', 'One network cable for power and data (IEEE 802.3at).'],
   ['NFC and RFID reader', 'For staff badges: NFC (ISO 14443, ISO 15693, MIFARE, FeliCa) and 125 kHz RFID.'],

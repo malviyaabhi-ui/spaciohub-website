@@ -22,7 +22,7 @@ const FEATURES = [
     icon: <svg viewBox="0 0 48 48" width="40" height="40" fill="none"><rect width="48" height="48" rx="12" fill="#fef3c7"/><rect x="10" y="20" width="28" height="18" rx="3" fill="#d97706" opacity="0.15" stroke="#d97706" strokeWidth="1.5"/><rect x="14" y="24" width="8" height="3" rx="1" fill="#d97706" opacity="0.6"/><rect x="14" y="29" width="5" height="3" rx="1" fill="#d97706" opacity="0.4"/><path d="M24 12l4 8H20l4-8z" fill="#d97706" opacity="0.7"/></svg>,
     color: '#d97706', bg: '#fef3c7', tag: 'ZERO COST INFRASTRUCTURE',
     title: 'Open-source stack, zero licence fees',
-    desc: 'Ubuntu, PostgreSQL, Redis, Nginx, Docker -- all free. The only thing you pay Riser for is SpacioHub itself. No Windows Server licences. No Oracle fees.'
+    desc: 'SpacioHub runs on free, open-source server software. The only thing you pay Riser for is SpacioHub itself. No Windows Server licences. No Oracle fees.'
   },
   {
     icon: <svg viewBox="0 0 48 48" width="40" height="40" fill="none"><rect width="48" height="48" rx="12" fill="#f5f3ff"/><rect x="10" y="14" width="28" height="20" rx="3" fill="#8b5cf6" opacity="0.12" stroke="#8b5cf6" strokeWidth="1.5"/><rect x="14" y="18" width="6" height="4" rx="1" fill="#8b5cf6" opacity="0.5"/><rect x="22" y="18" width="6" height="4" rx="1" fill="#8b5cf6" opacity="0.5"/><rect x="30" y="18" width="4" height="4" rx="1" fill="#8b5cf6" opacity="0.3"/><path d="M14 26h20" stroke="#8b5cf6" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="3 2"/></svg>,

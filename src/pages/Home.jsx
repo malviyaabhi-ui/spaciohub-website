@@ -67,7 +67,7 @@ const USE_CASES = [
   { icon: UC_ICONS.corporate, title: 'Corporate Offices', desc: 'Multi-floor room management with SSO, floor plans, and enterprise controls.', href: '/use-cases/corporate', accent: '#3b82f6' },
   { icon: UC_ICONS.coworking, title: 'Coworking Spaces', desc: 'Member self-booking, guest kiosk, and utilisation tracking to maximise revenue.', href: '/use-cases/coworking', accent: '#00c07a' },
   { icon: UC_ICONS.hotels, title: 'Hotels & Hospitality', desc: 'Conference booking, catering tags, and five-star guest check-in experience.', href: '/use-cases/hotels', accent: '#f59e0b' },
-  { icon: UC_ICONS.resellers, title: 'SaaS Resellers', desc: 'White-label for your clients with custom domains and super admin control.', href: '/use-cases/resellers', accent: '#ec4899' },
+  { icon: UC_ICONS.resellers, title: 'SaaS Resellers', desc: 'White-label for your clients with custom domains and one dashboard to manage them all.', href: '/use-cases/resellers', accent: '#ec4899' },
   { icon: UC_ICONS.corporate, title: 'Government & Enterprise', desc: 'On-premises deployment for organisations that need data to stay inside their own walls.', href: '/on-premises', accent: '#00c07a' },
 ]
 
@@ -670,7 +670,7 @@ export default function Home() {
                 {[
                   { label: 'Encryption', value: 'AES-256' },
                   { label: 'Protocol', value: 'TLS 1.3' },
-                  { label: 'Signing', value: 'HMAC-SHA256' },
+                  { label: 'Licences', value: 'Signed keys' },
                   { label: 'Uptime', value: '99.9% SLA' },
                 ].map((s, i) => (
                   <div key={i} style={{ background: 'rgba(255,255,255,0.04)', borderRadius: 8, padding: '8px 12px' }}>

@@ -8,13 +8,13 @@ const PILLARS = [
     icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
     color: '#00c07a', bg: '#ecfdf5', border: '#a7f3d0',
     title: 'Data encryption',
-    desc: 'All data is encrypted in transit using TLS 1.3 and at rest using AES-256. Your workspace data never leaves our secured infrastructure without your permission.',
+    desc: 'All data is encrypted in transit using TLS 1.3 and at rest using AES-256.',
   },
   {
     icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>,
     color: '#8b5cf6', bg: '#f5f3ff', border: '#ddd6fe',
     title: 'Role-based access',
-    desc: 'Four distinct permission levels — Super Admin, Admin, Member, and Guest. Every user sees exactly what they need to see, nothing more.',
+    desc: 'Three distinct permission levels: Admin, Member, and Guest. Every user sees exactly what they need to see, nothing more.',
   },
   {
     icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>,
@@ -26,13 +26,13 @@ const PILLARS = [
     icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>,
     color: '#f59e0b', bg: '#fefce8', border: '#fde68a',
     title: '99.9% uptime SLA',
-    desc: 'Backed by Supabase infrastructure on AWS. Automatic failover, daily backups, and real-time monitoring across all services.',
+    desc: 'Backed by secure cloud infrastructure. Automatic failover, daily backups, and real-time monitoring across all services.',
   },
   {
     icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>,
     color: '#00c07a', bg: '#ecfdf5', border: '#a7f3d0',
     title: 'Privacy by design',
-    desc: 'You own your data. We never sell it, share it with third parties, or use it for any purpose other than delivering the service you paid for.',
+    desc: 'You own your data. We never sell it or use it for any purpose other than delivering the service you paid for.',
   },
   {
     icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
@@ -58,11 +58,11 @@ const LICENSE_CARDS = [
 ]
 
 const FAQS = [
-  { q: 'Where is my data stored?', a: 'Your data is stored in Supabase-managed infrastructure on AWS eu-west-2 (EU West, London). All data is encrypted at rest and in transit.' },
-  { q: 'Can SpacioHub access my data?', a: 'Riser Technologies staff can access your data only for support purposes and only with your explicit permission. We never access data for any other reason.' },
+  { q: 'Where is my data stored?', a: 'In secure cloud data centres, encrypted at rest and in transit. Our Privacy Policy gives the exact location. With the on-premises edition, your data stays on your own server.' },
+  { q: 'Can SpacioHub access my data?', a: 'Authorised Riser Technologies staff can access your workspace when it is needed to support you or keep the service running. We do not access data for any other reason.' },
   { q: 'What happens to my data if I cancel?', a: 'Your data remains accessible for 30 days after cancellation. You can export everything during this period. After 30 days, all data is permanently deleted.' },
   { q: 'How does on-premise licensing work?', a: 'On-premise clients receive a cryptographically signed license key tied to their organisation. The key is validated server-side on every login — it cannot be shared, copied, or tampered with.' },
-  { q: 'Do you share data with third parties?', a: 'Never. We do not sell, rent, or share your data with any third party. We use a small number of sub-processors (Supabase, TurboSMTP) solely to deliver the service.' },
+  { q: 'Do you share data with third parties?', a: 'We never sell or rent your data. We use a small number of trusted companies to run the service, such as cloud hosting, email delivery and the AI behind Mira. Our Privacy Policy lists them.' },
   { q: 'How do you handle a data breach?', a: 'We will notify affected customers within 72 hours, provide a full incident report, and work with you to mitigate any impact.' },
 ]
 
