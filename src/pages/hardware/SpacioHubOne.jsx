@@ -408,7 +408,7 @@ export default function SpacioHubOne() {
                   <button type="button" onClick={openModal} className="btn btn-primary btn-lg" style={{ boxShadow: '0 8px 28px rgba(0,192,122,0.35)' }}>Request a quote <Arrow /></button>
                   <Link to="/contact" className="btn btn-lg" style={{ color: '#fff', border: '1.5px solid rgba(255,255,255,0.35)', background: 'rgba(255,255,255,0.06)', textDecoration: 'none' }}>Talk to sales</Link>
                 </div>
-                <p className="reveal" style={{ marginTop: 22, fontSize: 14, color: 'rgba(255,255,255,0.6)' }}>Already have tablets? The same display runs on any iPad or Android tablet. <Link to="/platform/door-display" style={{ color: '#3ee0a2', fontWeight: 600, textDecoration: 'none' }}>See Door Display →</Link></p>
+                <p className="reveal" style={{ marginTop: 22, fontSize: 14, color: 'rgba(255,255,255,0.6)' }}>Already have tablets? The same display runs on any iPad or Android tablet. <Link to="/platform/door-display" style={{ color: '#3ee0a2', fontWeight: 600, textDecoration: 'none' }}>See Door Display →</Link> Want a screen on the table too? <Link to="/hardware/spaciohub-tap" style={{ color: '#3ee0a2', fontWeight: 600, textDecoration: 'none' }}>See SpacioHub Tap →</Link></p>
               </div>
               <div className="reveal" style={{ position: 'relative' }}>
                 <div aria-hidden="true" style={{ position: 'absolute', inset: '15% 10%', background: '#00c07a', filter: 'blur(70px)', opacity: 0.35, borderRadius: '50%' }} />
