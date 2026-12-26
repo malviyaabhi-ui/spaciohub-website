@@ -27,6 +27,7 @@ export const ROUTES = [
   '/platform/visitors',
   '/platform/door-display',
   '/hardware/spaciohub-one',
+  '/hardware/spaciohub-tap',
   '/platform/signage',
   '/platform/analytics',
   '/platform/energy',

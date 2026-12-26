@@ -53,6 +53,7 @@ Based in Dubai. Serving the United Arab Emirates, Saudi Arabia, Qatar, Kuwait, B
 - Visitor management: https://www.spaciohub.com/platform/visitors
 - Door displays: https://www.spaciohub.com/platform/door-display
 - SpacioHub One door panel: https://www.spaciohub.com/hardware/spaciohub-one
+- SpacioHub Tap table tablet: https://www.spaciohub.com/hardware/spaciohub-tap
 - Digital signage: https://www.spaciohub.com/platform/signage
 - AI booking assistant (Mira): https://www.spaciohub.com/platform/ai-booker
 - Integrations: https://www.spaciohub.com/platform/integrations

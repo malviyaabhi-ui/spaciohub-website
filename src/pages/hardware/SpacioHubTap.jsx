@@ -1,0 +1,288 @@
+import React, { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import SEO from '../../components/SEO'
+
+// Hardware product page — SpacioHub Tap (SPH-TAP-11), the meeting-table tablet.
+// Specs: the SPH-TAP-11 specification of 12 Dec 2026. Keep "Option" on anything that costs extra.
+// No certificates are listed until the Tap's own paperwork is in hand (SPA-462).
+// The screens are the real /Tap screen of the SpacioHub app with made-up names and meetings.
+
+const A = '/hardware/spaciohub-tap/'
+const GRAD = { background: 'linear-gradient(135deg,#00c07a,#0F799B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }
+const Arrow = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+const Tick = () => <span className="check-ic"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6l2.5 2.5 4.5-5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
+const Ic = ({ children, size = 22 }) => <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
+
+// ── The screen in each state ─────────────────────────────────
+const STATES = [
+  { key: 'busy',    label: 'Meeting in progress', color: '#818cf8', desc: 'The time left, who booked it and what comes next. Add 15 or 30 minutes, or end early.' },
+  { key: 'service', label: 'Ask for something',   color: '#00c07a', desc: 'Order coffee, report a fault or ask for supplies without leaving the room.' },
+  { key: 'soon',    label: 'Starts soon',         color: '#f59e0b', desc: 'The card turns amber and counts down to the next meeting.' },
+  { key: 'free',    label: 'Free',                color: '#06b6d4', desc: 'Sit down and book the room for 30 minutes or an hour with your email.' },
+  { key: 'vip',     label: 'VIP meeting',         color: '#ef4444', desc: 'VIP and do-not-disturb meetings can’t be ended from the table.' },
+  { key: 'arabic',  label: 'Arabic',              color: '#3b82f6', desc: 'One tap switches the screen between English and Arabic, right to left.' },
+]
+
+function ScreenShowcase() {
+  const [i, setI] = useState(0)
+  const [auto, setAuto] = useState(true)
+  useEffect(() => {
+    if (!auto || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => setI(n => (n + 1) % STATES.length), 4000)
+    return () => clearInterval(t)
+  }, [auto])
+  const st = STATES[i]
+  return (
+    <section id="screen" style={{ background: '#0b1220', padding: '72px 0', overflow: 'hidden', scrollMarginTop: 64 }}>
+      <div className="container">
+        <div style={{ textAlign: 'center', marginBottom: 36 }}>
+          <span className="tag reveal" style={{ color: '#3ee0a2' }}>On the screen</span>
+          <h2 className="h2 reveal" style={{ color: '#fff' }}>The meeting, <span style={{ ...GRAD, fontWeight: 900 }}>at arm’s reach</span></h2>
+          <p className="reveal" style={{ fontSize: 17, lineHeight: 1.7, color: 'rgba(255,255,255,0.7)', maxWidth: 580, margin: '12px auto 0' }}>Tap shows the room’s live SpacioHub schedule and gives the people at the table the few buttons they need.</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3" style={{ gap: 32, alignItems: 'center' }}>
+          <div role="group" aria-label="Choose a screen" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {STATES.map((s, n) => (
+              <button key={s.key} type="button" aria-pressed={n === i} onClick={() => { setI(n); setAuto(false) }}
+                style={{ display: 'flex', gap: 14, alignItems: 'flex-start', textAlign: 'left', padding: '14px 16px', borderRadius: 12, cursor: 'pointer', fontFamily: 'inherit',
+                  background: n === i ? 'rgba(255,255,255,0.06)' : 'transparent', border: `1px solid ${n === i ? s.color + '66' : 'transparent'}`, transition: 'all .3s' }}>
+                <span style={{ width: 12, height: 12, borderRadius: '50%', background: s.color, boxShadow: n === i ? `0 0 14px ${s.color}` : 'none', marginTop: 5, flex: 'none' }} />
+                <span>
+                  <span style={{ display: 'block', fontSize: 15, fontWeight: 700, color: n === i ? '#fff' : 'rgba(255,255,255,0.7)' }}>{s.label}</span>
+                  {n === i && <span style={{ display: 'block', fontSize: 14, lineHeight: 1.55, color: 'rgba(255,255,255,0.7)', marginTop: 2 }}>{s.desc}</span>}
+                </span>
+              </button>
+            ))}
+          </div>
+          <div className="md:col-span-2" style={{ position: 'relative', aspectRatio: '1400/1100', maxWidth: '100%', minWidth: 0 }}>
+            <div aria-hidden="true" style={{ position: 'absolute', inset: '14% 12%', background: st.color, filter: 'blur(80px)', opacity: 0.3, borderRadius: '50%', transition: 'background .5s' }} />
+            {STATES.map((s, n) => (
+              <img key={s.key} src={A + 'screens/' + s.key + '.webp'} alt={`SpacioHub Tap screen: ${s.label}`} aria-hidden={n !== i} loading="lazy" width="1400" height="1100"
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', opacity: n === i ? 1 : 0, transition: 'opacity .6s' }} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const STEPS = [
+  { img: 'who',      title: 'Say who is asking', text: 'Pick your name from the people in the meeting.' },
+  { img: 'type',     title: 'Choose the type', text: 'Catering, a fault, or admin and supplies.' },
+  { img: 'catering', title: 'Pick what you need', text: 'Your own menu, set up in SpacioHub.' },
+  { img: 'done',     title: 'Follow its status', text: 'A ticket number and live updates, from received to done.' },
+]
+
+const FEATURES = [
+  { title: 'Stands on its own', text: 'The stand is part of the body, with non-slip pads underneath. It can also be fixed down with a mounting plate.',
+    icon: <><path d="M5 17 9 4h11l-4 13z"/><path d="M16 17h5v3H4"/></> },
+  { title: 'Camera-free as standard', text: 'The standard unit has no camera, which suits sensitive meeting rooms. A 5 MP camera is an option.',
+    icon: <><path d="m3 3 18 18"/><path d="M9.5 5h5L16 7h4v10M17 19H4V7h2"/></> },
+  { title: 'No clashes', text: 'Extending checks the next booking first, so one meeting never runs over another.',
+    icon: <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></> },
+  { title: 'Your room, your look', text: 'Use a photo of the room or your own pictures as the background.',
+    icon: <><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-4 3 2 4-5 4 5"/></> },
+  { title: 'Quiet after hours', text: 'Outside working hours the screen can show a quiet card or go dark.',
+    icon: <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/> },
+  { title: 'Works with the door', text: 'Extend a meeting at the table and a SpacioHub door display shows the new end time too.',
+    icon: <><rect x="4" y="3" width="11" height="18" rx="1.5"/><path d="M12 12h.01M19 8v8"/></> },
+]
+
+const GALLERY = [
+  { src: A + 'logo-on-table.webp', alt: 'SpacioHub Tap standing on a meeting-room table', fit: 'cover' },
+  { src: A + 'front.webp',         alt: 'SpacioHub Tap from the front, with its built-in stand', fit: 'contain' },
+  { src: A + 'rear.webp',          alt: 'Rear of SpacioHub Tap: ports along the back edge with a speaker at each end', fit: 'contain' },
+  { src: A + 'top.webp',           alt: 'SpacioHub Tap from above, showing the power button on the stand', fit: 'contain' },
+]
+
+const SPEC_GROUPS = [
+  { title: 'Display', icon: <><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></>, rows: [
+    ['Screen', '10.95" LCD, fully laminated'], ['Resolution', '1920 × 1200 (16:10)'], ['Touch', '10-point multi-touch'], ['Brightness', '280 nits, adjustable'],
+  ] },
+  { title: 'Performance', icon: <><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></>, rows: [
+    ['Processor', 'Rockchip RK3576S, 8-core'], ['Memory / storage', '4 GB RAM / 64 GB'], ['Operating system', 'Android 14'], ['Sound', 'Two 2 W speakers, four microphones'],
+  ] },
+  { title: 'Connectivity', icon: <path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/>, rows: [
+    ['Wi-Fi', 'Wi-Fi 6'], ['Bluetooth', '5.4'], ['Ethernet', 'Gigabit RJ45'], ['Power', '12 V adapter included'],
+  ] },
+  { title: 'Build', icon: <><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></>, rows: [
+    ['Size', '259 × 163 × 112 mm'], ['Weight', '0.62 kg'], ['Colour', 'Black'], ['Operating temperature', '0 to 40 °C'],
+  ] },
+]
+const PORTS = [['DC', '12 V in'], ['Serial', 'Port'], ['USB', 'USB-A'], ['Audio', '3.5 mm'], ['Type-C', 'USB-C'], ['Card', 'TF slot'], ['LAN', 'RJ45'], ['Lock', 'Security slot']]
+const OPTIONS = [
+  ['Power over Ethernet', 'One network cable for power and data (IEEE 802.3at).'],
+  ['NFC and RFID reader', 'NFC and 125 kHz RFID for staff badges.'],
+  ['5 MP camera', 'Leave it out to keep the room camera-free.'],
+]
+
+export default function SpacioHubTap() {
+  const [active, setActive] = useState(0)
+  const g = GALLERY[active]
+
+  return (
+    <>
+      <SEO
+        title="SpacioHub Tap — 10.95in Meeting Room Table Tablet"
+        description="SpacioHub Tap (SPH-TAP-11): a 10.95-inch tablet for the meeting table. See the time left, extend or end the meeting, and order coffee or IT help. English and Arabic. Request a quote for UAE, GCC and Africa."
+        path="/hardware/spaciohub-tap"
+        image="https://www.spaciohub.com/hardware/spaciohub-tap/logo-on-table.webp"
+      />
+      <main style={{ paddingTop: 64, fontFamily: 'Inter,sans-serif' }}>
+
+        {/* ── Hero ───────────────────────────────────────────── */}
+        <section style={{ position: 'relative', overflow: 'hidden', background: 'linear-gradient(170deg,#f0fdf8 0%,#fff 55%,#f8fafc 100%)', padding: '72px 0 64px', borderBottom: '1px solid #e2e8f0' }}>
+          <div className="container" style={{ position: 'relative' }}>
+            <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 48, alignItems: 'center' }}>
+              <div style={{ minWidth: 0 }}>
+                <span className="tag animate-fade-up">Hardware · SPH-TAP-11</span>
+                <h1 className="h1 animate-fade-up delay-1" style={{ marginBottom: 16 }}>SpacioHub <span style={{ ...GRAD, fontWeight: 900 }}>Tap</span></h1>
+                <p className="lead animate-fade-up delay-2" style={{ marginBottom: 28, maxWidth: 500 }}>
+                  The 10.95" tablet for the meeting table. See the time left, add 15 minutes, end early, or ask for coffee or IT help without leaving your seat.
+                </p>
+                <div className="animate-fade-up delay-3" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                  <a href="#quote" className="btn btn-primary btn-lg" style={{ boxShadow: '0 8px 28px rgba(0,192,122,0.3)' }}>Request a quote <Arrow /></a>
+                  <a href="#screen" className="btn btn-outline btn-lg">See the screens</a>
+                </div>
+                <div className="grid grid-cols-2 md:grid-cols-4 animate-fade-up delay-4" style={{ gap: 12, marginTop: 32 }}>
+                  {[['10.95"', '1920 × 1200', '#047857'], ['Wi-Fi 6', 'and Gigabit LAN', '#2563eb'], ['No camera', 'as standard', '#7c3aed'], ['EN + AR', 'on the screen', '#b45309']].map(([v, l, c]) => (
+                    <div key={l} style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, padding: '12px 14px' }}>
+                      <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: -0.4, whiteSpace: 'nowrap', color: c }}>{v}</div>
+                      <div style={{ fontSize: 13, color: '#64748b', marginTop: 2 }}>{l}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="animate-fade-up delay-2" style={{ position: 'relative', minWidth: 0 }}>
+                <div aria-hidden="true" style={{ position: 'absolute', inset: '14% 12%', background: '#00c07a', filter: 'blur(90px)', opacity: 0.22, borderRadius: '50%' }} />
+                <img src={A + 'front.webp'} alt="SpacioHub Tap meeting-table tablet with the SpacioHub logo on its screen" width="1400" height="1100" style={{ position: 'relative', width: '100%', height: 'auto', display: 'block', filter: 'drop-shadow(0 30px 40px rgba(15,23,42,.25))' }} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <ScreenShowcase />
+
+        {/* ── Service requests ───────────────────────────────── */}
+        <section style={{ background: '#fff', padding: '80px 0', borderBottom: '1px solid #e2e8f0' }}>
+          <div className="container">
+            <div style={{ textAlign: 'center', marginBottom: 40 }}>
+              <span className="tag reveal">Request Service</span>
+              <h2 className="h2 reveal">Coffee for eight, <span style={{ ...GRAD, fontWeight: 900 }}>without a phone call</span></h2>
+              <p className="lead reveal" style={{ maxWidth: 560, margin: '12px auto 0' }}>Requests go straight to your service team in SpacioHub, and the table sees when someone is on it.</p>
+            </div>
+            <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" style={{ gap: 20, listStyle: 'none', margin: 0, padding: 0 }}>
+              {STEPS.map((s, n) => (
+                <li key={s.img} className="reveal" style={{ border: '1px solid #e2e8f0', borderRadius: 18, overflow: 'hidden', background: '#f8fafc' }}>
+                  <img src={A + 'service/' + s.img + '.webp'} alt={`Tap screen: ${s.title}`} loading="lazy" width="720" height="1200" style={{ width: '100%', aspectRatio: '720/830', objectFit: 'cover', objectPosition: 'top', display: 'block' }} />
+                  <div style={{ padding: '20px 20px 22px' }}>
+                    <h3 style={{ fontSize: 17, fontWeight: 800, color: '#0f172a', marginBottom: 6 }}>{n + 1}. {s.title}</h3>
+                    <p style={{ fontSize: 15, lineHeight: 1.6, color: '#475569' }}>{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ── Features ───────────────────────────────────────── */}
+        <section style={{ padding: '80px 0', background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
+          <div className="container">
+            <div style={{ textAlign: 'center', marginBottom: 40 }}>
+              <span className="tag reveal">Built for the table</span>
+              <h2 className="h2 reveal">Made to sit <span style={{ ...GRAD, fontWeight: 900 }}>where the meeting is</span></h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" style={{ gap: 20 }}>
+              {FEATURES.map(f => (
+                <div key={f.title} className="card reveal" style={{ padding: 26 }}>
+                  <div style={{ width: 44, height: 44, borderRadius: 12, display: 'grid', placeItems: 'center', background: '#ecfdf5', color: '#0F799B', marginBottom: 16 }}><Ic>{f.icon}</Ic></div>
+                  <h3 style={{ fontSize: 18, fontWeight: 800, color: '#0f172a', marginBottom: 8 }}>{f.title}</h3>
+                  <p style={{ fontSize: 15, lineHeight: 1.65, color: '#475569' }}>{f.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Gallery | Specifications ───────────────────────── */}
+        <section id="specs" style={{ padding: '80px 0', background: '#fff', borderBottom: '1px solid #e2e8f0', scrollMarginTop: 64 }}>
+          <div className="container">
+            <div style={{ marginBottom: 32 }}>
+              <span className="tag reveal">Specifications</span>
+              <h2 className="h2 reveal">Every angle, <span style={{ ...GRAD, fontWeight: 900 }}>every spec</span></h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 40, alignItems: 'start' }}>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ background: '#eff1f5', border: '1px solid #e2e8f0', borderRadius: 16, aspectRatio: '4/3', maxWidth: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                  <img key={g.src} src={g.src} alt={g.alt} className="animate-fade-in" style={g.fit === 'cover' ? { width: '100%', height: '100%', objectFit: 'cover' } : { maxWidth: '92%', maxHeight: '92%', objectFit: 'contain' }} />
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 8, marginTop: 10 }}>
+                  {GALLERY.map((img, i) => (
+                    <button key={img.src} type="button" onClick={() => setActive(i)} aria-label={img.alt} aria-pressed={i === active}
+                      style={{ aspectRatio: '4/3', padding: 4, borderRadius: 10, cursor: 'pointer', background: '#eff1f5', border: i === active ? '2px solid #00c07a' : '1px solid #e2e8f0' }}>
+                      <img src={img.src} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: img.fit, borderRadius: 6 }} />
+                    </button>
+                  ))}
+                </div>
+                <h3 style={{ fontSize: 17, fontWeight: 800, color: '#0f172a', margin: '28px 0 10px' }}>Options you can add</h3>
+                <div className="check-list">
+                  {OPTIONS.map(([t, d]) => (
+                    <div key={t} className="check-item"><Tick /><span className="check-text"><strong style={{ color: '#0f172a' }}>{t}.</strong> {d}</span></div>
+                  ))}
+                </div>
+              </div>
+              <div style={{ minWidth: 0 }}>
+                <div className="grid grid-cols-1 sm:grid-cols-2" style={{ gap: 12 }}>
+                  {SPEC_GROUPS.map(gp => (
+                    <div key={gp.title} className="reveal" style={{ border: '1px solid #e2e8f0', borderRadius: 14, overflow: 'hidden', background: '#fff' }}>
+                      <h3 style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: 'linear-gradient(135deg,#ecfdf5,#eff6ff)', color: '#0F799B', fontSize: 14, fontWeight: 800, margin: 0 }}><Ic size={18}>{gp.icon}</Ic>{gp.title}</h3>
+                      <dl style={{ margin: 0 }}>
+                        {gp.rows.map(([k, v]) => (
+                          <div key={k} style={{ padding: '9px 14px', borderTop: '1px solid #f1f5f9' }}>
+                            <dt style={{ fontSize: 12, fontWeight: 600, color: '#64748b' }}>{k}</dt>
+                            <dd style={{ fontSize: 14, fontWeight: 600, color: '#0f172a', margin: 0 }}>{v}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  ))}
+                </div>
+                <div className="grid grid-cols-4" style={{ marginTop: 12, border: '1px solid #e2e8f0', borderRadius: 12, overflow: 'hidden', gap: 1, background: '#e2e8f0' }}>
+                  {PORTS.map(([p, d]) => (
+                    <div key={p} style={{ padding: '10px 4px', textAlign: 'center', background: '#fff' }}>
+                      <div style={{ fontSize: 13, fontWeight: 700, color: '#0f172a' }}>{p}</div>
+                      <div style={{ fontSize: 12, color: '#64748b' }}>{d}</div>
+                    </div>
+                  ))}
+                </div>
+                <p style={{ fontSize: 13, lineHeight: 1.6, color: '#64748b', marginTop: 14 }}>In the box: Tap, its power adapter and a user manual. Product images are illustrative. Specifications as of 12 December 2026 and may change.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Quote CTA ──────────────────────────────────────── */}
+        <section id="quote" style={{ position: 'relative', overflow: 'hidden', padding: '80px 0', background: 'linear-gradient(150deg,#06121f 0%,#0b2a3a 55%,#063a33 100%)', scrollMarginTop: 64 }}>
+          <div aria-hidden="true" style={{ position: 'absolute', width: 520, height: 520, left: -120, bottom: -220, background: '#00c07a', filter: 'blur(140px)', opacity: 0.25, borderRadius: '50%' }} />
+          <div className="container" style={{ position: 'relative' }}>
+            <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 48, alignItems: 'center' }}>
+              <div style={{ minWidth: 0 }}>
+                <span className="tag reveal" style={{ color: '#3ee0a2' }}>Request a quote</span>
+                <h2 className="h2 reveal" style={{ color: '#fff', marginBottom: 14 }}>Put Tap on <span style={{ ...GRAD, fontWeight: 900 }}>your tables</span></h2>
+                <p className="reveal" style={{ fontSize: 17, lineHeight: 1.7, color: 'rgba(255,255,255,0.75)', marginBottom: 26 }}>Tell us how many rooms you have and which options you need. We’ll reply with pricing and delivery details for the UAE, GCC and Africa.</p>
+                <div className="reveal" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                  <Link to="/contact" className="btn btn-primary btn-lg" style={{ boxShadow: '0 8px 28px rgba(0,192,122,0.35)', textDecoration: 'none' }}>Request a quote <Arrow /></Link>
+                  <a href="/whatsapp" target="_blank" rel="noopener noreferrer" className="btn btn-lg" style={{ color: '#fff', border: '1.5px solid rgba(255,255,255,0.35)', background: 'rgba(255,255,255,0.06)', textDecoration: 'none' }}>Ask on WhatsApp</a>
+                </div>
+                <p className="reveal" style={{ marginTop: 22, fontSize: 15, lineHeight: 1.6, color: 'rgba(255,255,255,0.7)' }}>Need a screen for the door too? <Link to="/hardware/spaciohub-one" style={{ color: '#3ee0a2', fontWeight: 600, textDecoration: 'none' }}>See SpacioHub One →</Link></p>
+              </div>
+              <img className="reveal" src={A + 'logo-on-table.webp'} alt="SpacioHub Tap on a meeting-room table" loading="lazy" width="1600" height="900" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 18, border: '1px solid rgba(255,255,255,0.12)', boxShadow: '0 30px 60px -20px rgba(0,0,0,.6)' }} />
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </>
+  )
+}
