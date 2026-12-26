@@ -596,7 +596,7 @@ export default function Home() {
       {/* SECURITY SECTION */}
       <section style={{ padding: '96px 0', background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 64, alignItems: 'center' }}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16" style={{ alignItems: 'center' }}>
             <div>
               <span className="tag reveal">Security & trust</span>
               <h2 className="h2 reveal" style={{ marginTop: 12, marginBottom: 16 }}>

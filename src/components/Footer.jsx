@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useModal } from './ModalContext'
 import Icon, { UaeFlag } from './Icon'
+import NewsletterForm from './NewsletterForm'
 
 const LOGO = 'https://svksiwnalmrjjnskycqb.supabase.co/storage/v1/object/public/assets/logo-no-background.png'
 const LANGUAGES = ['English', 'Arabic', 'French', 'German', 'Spanish']
@@ -19,8 +20,6 @@ const ColHead = ({ children }) => (
 
 export default function Footer() {
   const { openModal } = useModal()
-  const [email, setEmail] = useState('')
-  const [subscribed, setSubscribed] = useState(false)
   const [lang, setLang] = useState('English')
   const [langOpen, setLangOpen] = useState(false)
 
@@ -131,20 +130,7 @@ export default function Footer() {
             <div style={{ maxWidth:480 }}>
               <h4 style={{ fontSize:13, fontWeight:700, color:'#fff', marginBottom:6 }}>Stay in the loop</h4>
               <p style={{ fontSize:12, color:'#64748b', marginBottom:14 }}>Product updates, workspace tips, new features. No spam ever.</p>
-              {subscribed ? (
-                <div style={{ color:'#00c07a', fontSize:13, fontWeight:600, display:'flex', alignItems:'center', gap:6 }}>
-                  <span>✓</span> You are subscribed. Thanks!
-                </div>
-              ) : (
-                <form onSubmit={e=>{e.preventDefault();if(email){setSubscribed(true);setEmail('')}}} style={{ display:'flex', gap:8, flexWrap:'wrap' }}>
-                  <input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="your@email.com" required
-                    style={{ flex:1, minWidth:200, background:'#1e293b', border:'1px solid #334155', borderRadius:8, padding:'9px 14px', fontSize:13, color:'#fff', fontFamily:'Inter,sans-serif', outline:'none' }}
-                    onFocus={e=>e.target.style.borderColor='#00c07a'} onBlur={e=>e.target.style.borderColor='#334155'} />
-                  <button type="submit" style={{ background:'#00c07a', color:'#fff', border:'none', borderRadius:8, padding:'9px 20px', fontSize:13, fontWeight:600, cursor:'pointer', fontFamily:'Inter,sans-serif' }}>
-                    Subscribe
-                  </button>
-                </form>
-              )}
+              <NewsletterForm source="Newsletter (footer)" />
             </div>
           </div>
         </div>

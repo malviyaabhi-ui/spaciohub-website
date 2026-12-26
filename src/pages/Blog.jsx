@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import SEO from '../components/SEO'
+import NewsletterForm from '../components/NewsletterForm'
 import { POSTS } from './blogPosts'
 
 // Used by the blog list here and by each post's own page (BlogPost.jsx).
@@ -132,14 +133,10 @@ export default function Blog() {
             {/* Newsletter */}
             <div style={{ background: 'linear-gradient(135deg,#0f172a,#1e293b)', borderRadius: 20, padding: '48px 40px', textAlign: 'center' }}>
               <h3 style={{ fontSize: 22, fontWeight: 800, color: '#fff', marginBottom: 8 }}>Get new posts in your inbox</h3>
-              <p style={{ fontSize: 14, color: '#64748b', marginBottom: 24 }}>New articles every week. No spam, ever.</p>
-              <form onSubmit={e => e.preventDefault()} style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap', maxWidth: 420, margin: '0 auto' }}>
-                <input type="email" placeholder="your@email.com" required
-                  style={{ flex: 1, minWidth: 180, background: '#1e293b', border: '1px solid #334155', borderRadius: 8, padding: '10px 16px', fontSize: 14, color: '#fff', fontFamily: 'Inter,sans-serif', outline: 'none' }}
-                  onFocus={e => e.target.style.borderColor = '#00c07a'}
-                  onBlur={e => e.target.style.borderColor = '#334155'} />
-                <button type="submit" className="btn btn-primary">Subscribe</button>
-              </form>
+              <p style={{ fontSize: 14, color: '#64748b', marginBottom: 24 }}>New articles and product news. No spam, ever.</p>
+              <div style={{ maxWidth: 420, margin: '0 auto' }}>
+                <NewsletterForm source="Newsletter (blog)" center />
+              </div>
             </div>
           </div>
         </section>
