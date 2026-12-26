@@ -62,7 +62,7 @@ function ScreenShowcase() {
                   style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', opacity: n === i ? 1 : 0, transition: 'opacity .6s' }} />
               ))}
             </div>
-            <p style={{ position: 'relative', textAlign: 'center', fontSize: 13, color: 'rgba(255,255,255,0.65)', marginTop: 14 }}>Shown with the optional camera.</p>
+            <p style={{ position: 'relative', textAlign: 'center', fontSize: 13, color: 'rgba(255,255,255,0.65)', marginTop: 14 }}>Note: the camera above the screen is optional.</p>
           </div>
         </div>
       </div>
@@ -85,8 +85,8 @@ const BODY = [
 const FEATURES = [
   { title: 'Touch for everyone', text: 'The glass follows ten fingers at once, so several people can tap and scroll. No pen needed.',
     icon: <><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5a1.5 1.5 0 0 1 3 0V12a1.5 1.5 0 0 1 3 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4 15a1.5 1.5 0 0 1 2.5-1.7L9 16"/></> },
-  { title: 'Camera-free as standard', text: 'The standard unit has no camera, which suits sensitive meeting rooms. A 5 MP camera is an option.',
-    icon: <><path d="m3 3 18 18"/><path d="M9.5 5h5L16 7h4v10M17 19H4V7h2"/></> },
+  { title: 'Camera is optional', text: 'Order Tap with or without the 5 MP camera. Sensitive meeting rooms can go without one.',
+    icon: <><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></> },
   { title: 'No clashes', text: 'Extending checks the next booking first, so one meeting never runs over another.',
     icon: <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></> },
   { title: 'Your room, your look', text: 'Use a photo of the room or your own pictures as the background.',
@@ -116,7 +116,7 @@ const PORTS = [['DC', '12 V power in'], ['Serial', 'Serial USB'], ['USB', 'USB-A
 const OPTIONS = [
   ['Power over Ethernet', 'One network cable for power and data (IEEE 802.3at).'],
   ['NFC and RFID reader', 'For staff badges: NFC (ISO 14443, ISO 15693, MIFARE, FeliCa) and 125 kHz RFID.'],
-  ['5 MP camera', 'Leave it out to keep the room camera-free.'],
+  ['5 MP camera', 'Leave it out for rooms where cameras aren’t welcome.'],
   ['USB 3.0', 'A faster USB host port.'],
 ]
 
@@ -153,7 +153,7 @@ export default function SpacioHubTap() {
                   <a href="#screen" className="btn btn-outline btn-lg">See the screens</a>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 animate-fade-up delay-4" style={{ gap: 12, marginTop: 32 }}>
-                  {[['10.95"', '1920 × 1200', '#047857'], ['Wi-Fi 6', 'and Gigabit LAN', '#2563eb'], ['No camera', 'as standard', '#7c3aed'], ['EN + AR', 'on the screen', '#b45309']].map(([v, l, c]) => (
+                  {[['10.95"', '1920 × 1200', '#047857'], ['Wi-Fi 6', 'and Gigabit LAN', '#2563eb'], ['5 MP', 'camera, optional', '#7c3aed'], ['EN + AR', 'on the screen', '#b45309']].map(([v, l, c]) => (
                     <div key={l} style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, padding: '12px 14px' }}>
                       <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: -0.4, whiteSpace: 'nowrap', color: c }}>{v}</div>
                       <div style={{ fontSize: 13, color: '#64748b', marginTop: 2 }}>{l}</div>
@@ -283,7 +283,7 @@ export default function SpacioHubTap() {
                     </div>
                   ))}
                 </div>
-                <p style={{ fontSize: 13, lineHeight: 1.6, color: '#64748b', marginTop: 14 }}>Product images are illustrative. Specifications as of 12 December 2026 and may change.</p>
+                <p style={{ fontSize: 13, lineHeight: 1.6, color: '#64748b', marginTop: 14 }}>Product images are illustrative; the camera is an option. Specifications as of 12 December 2026 and may change.</p>
               </div>
             </div>
 
