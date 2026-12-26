@@ -10,6 +10,7 @@
 - Meeting room booking: drag-to-book time grid, recurring bookings, booking approval, conflict prevention, no-show (ghost booking) release
 - Visitor management: self check-in kiosk, passport MRZ scanning, pre-registration invite links, SMS / WhatsApp host alerts, NDA signing, evacuation lists
 - Meeting room door displays: live room status on any iPad or Android tablet, or on the SpacioHub One door panel
+- SpacioHub Tap: a 10.95-inch table tablet for the meeting room. Shows the current meeting and time left, extends or ends it, and sends service requests
 - Digital signage: slides, playlists and scheduled content on smart TVs, Fire Stick or tablets
 - Mira, an AI assistant that books rooms from plain-English requests
 - Analytics: room utilisation, peak hours, occupancy trends, no-show tracking, AED cost reports, CSV export

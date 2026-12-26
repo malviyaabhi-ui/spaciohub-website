@@ -117,6 +117,15 @@ function StatPill({ n, label, col, bg, border, started }) {
   )
 }
 
+const HARDWARE = [
+  { name: 'SpacioHub One', place: 'On the door', to: '/hardware/spaciohub-one', cta: 'See SpacioHub One',
+    img: '/hardware/spaciohub-one/on-glass.webp', alt: 'SpacioHub One mounted on a glass meeting-room wall, green light bar showing the room is free',
+    text: '10.95" door panel with a light bar people can read from down the hall, NFC check-in and power over one network cable.' },
+  { name: 'SpacioHub Tap', place: 'On the table', to: '/contact', cta: 'Ask about SpacioHub Tap',
+    img: '/hardware/spaciohub-tap/on-table.webp', alt: 'SpacioHub Tap on a meeting-room table, showing the meeting in progress and a Request Service button',
+    text: '10.95" table tablet that shows the time left. Add 15 or 30 minutes, end the meeting, or ask for coffee or IT help without leaving your seat.' },
+]
+
 export default function Home() {
   const { openModal } = useModal()
   const heroRef = useRef(null)
@@ -474,26 +483,30 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── SpacioHub One hardware ─────────────────────────── */}
+      {/* ── SpacioHub hardware: One on the door, Tap on the table ── */}
       <section style={{ background: 'linear-gradient(160deg,#060d0b,#0b1220)', padding: '88px 0', overflow: 'hidden' }}>
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 56, alignItems: 'center' }}>
-            <div>
-              <span className="tag reveal" style={{ color: '#00c07a' }}>Hardware · SpacioHub One</span>
-              <h2 className="h2 reveal" style={{ color: '#fff', marginBottom: 16 }}>A door panel built <span style={{ color: '#00c07a' }}>for SpacioHub</span></h2>
-              <p className="reveal" style={{ fontSize: 17, lineHeight: 1.7, color: 'rgba(255,255,255,0.7)', marginBottom: 28, maxWidth: 480 }}>
-                10.95" touchscreen with a light bar people can read from down the hall, NFC check-in and power over one network cable. It mounts flat on glass and boots straight into your room schedule.
-              </p>
-              <div className="reveal" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                <Link to="/hardware/spaciohub-one" className="btn btn-primary btn-lg" style={{ boxShadow: '0 8px 28px rgba(0,192,122,0.35)' }}>See SpacioHub One</Link>
-              </div>
-            </div>
-            <Link to="/hardware/spaciohub-one" className="reveal" aria-label="See SpacioHub One" style={{ display: 'block', position: 'relative' }}>
-              <div style={{ position: 'absolute', inset: '15% 12%', background: '#22e07a', filter: 'blur(80px)', opacity: 0.22, borderRadius: '50%' }} />
-              <img src="/hardware/spaciohub-one/on-glass.webp" alt="SpacioHub One mounted on a glass meeting-room wall" loading="lazy" width="1920" height="1080"
-                style={{ position: 'relative', width: '100%', height: 'auto', display: 'block', borderRadius: 20, boxShadow: '0 30px 70px -25px rgba(0,0,0,0.7)' }} />
-            </Link>
+          <div style={{ textAlign: 'center', marginBottom: 48 }}>
+            <span className="tag reveal" style={{ color: '#00c07a' }}>Hardware · SpacioHub One and Tap</span>
+            <h2 className="h2 reveal" style={{ color: '#fff', marginBottom: 14 }}>One on the door. <span style={{ color: '#00c07a' }}>Tap on the table.</span></h2>
+            <p className="reveal" style={{ fontSize: 17, lineHeight: 1.7, color: 'rgba(255,255,255,0.7)', maxWidth: 600, margin: '0 auto' }}>
+              Two screens for the same meeting room, both running SpacioHub and both showing the same live schedule.
+            </p>
           </div>
+          <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 28 }}>
+            {HARDWARE.map(h => (
+              <Link key={h.name} to={h.to} className="reveal" style={{ display: 'flex', flexDirection: 'column', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 24, overflow: 'hidden', textDecoration: 'none' }}>
+                <img src={h.img} alt={h.alt} loading="lazy" width="1600" height="900" style={{ width: '100%', height: 'auto', aspectRatio: '16/9', objectFit: 'cover', display: 'block' }} />
+                <div style={{ padding: '26px 28px 28px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: '#00c07a', marginBottom: 6 }}>{h.place}</div>
+                  <h3 style={{ fontSize: 24, fontWeight: 800, color: '#fff', marginBottom: 10 }}>{h.name}</h3>
+                  <p style={{ fontSize: 16, lineHeight: 1.65, color: 'rgba(255,255,255,0.7)', marginBottom: 20 }}>{h.text}</p>
+                  <span style={{ marginTop: 'auto', fontSize: 15, fontWeight: 700, color: '#00c07a' }}>{h.cta}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <p style={{ textAlign: 'center', fontSize: 13, color: 'rgba(255,255,255,0.6)', marginTop: 24 }}>Product images are illustrative.</p>
         </div>
       </section>
 
