@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/SEO'
-import { useModal } from '../../components/ModalContext'
 import PanelViewer3D from '../../components/PanelViewer3D'
 
 // Hardware product page — SpacioHub One (SPH-ONE-10)
@@ -95,7 +94,6 @@ const SPECS = [
   ['Colour',           'Black'],
   ['Dimensions',       '260 × 171 × 22 mm'],
   ['Compliance',       'CE (RED 2014/53/EU) · RoHS · WEEE'],
-  ['Manufacturer',     'Shenzhen Electron Technology Co., Ltd.'],
 ]
 
 const PORTS = [['DC', '12 V in'], ['Serial', ''], ['USB', 'USB-A'], ['⏻', 'Power / reset'], ['Type-C', 'USB-C'], ['Card', 'Card slot'], ['LAN', 'RJ45 · PoE']]
@@ -196,7 +194,7 @@ const SPEC_GROUPS = [
   { title: 'Display', icon: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>, keys: ['Display', 'Touch', 'Brightness'] },
   { title: 'Performance', icon: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>, keys: ['Processor', 'Memory / Storage', 'OS', 'Camera'] },
   { title: 'Connectivity', icon: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>, keys: ['NFC / RFID', 'Wireless', 'Ethernet', 'Power'] },
-  { title: 'Build', icon: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>, keys: ['Mounting', 'Colour', 'Dimensions', 'Compliance', 'Manufacturer'] },
+  { title: 'Build', icon: <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>, keys: ['Mounting', 'Colour', 'Dimensions', 'Compliance'] },
 ]
 
 function ExplodedView() {
@@ -249,7 +247,6 @@ function ExplodedView() {
 }
 
 export default function SpacioHubOne() {
-  const { openModal } = useModal()
   const [active, setActive] = useState(0)
   const [galAuto, setGalAuto] = useState(true)
   const [galHover, setGalHover] = useState(false)
@@ -405,8 +402,8 @@ export default function SpacioHubOne() {
                   ))}
                 </div>
                 <div className="reveal" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                  <button type="button" onClick={openModal} className="btn btn-primary btn-lg" style={{ boxShadow: '0 8px 28px rgba(0,192,122,0.35)' }}>Request a quote <Arrow /></button>
-                  <Link to="/contact" className="btn btn-lg" style={{ color: '#fff', border: '1.5px solid rgba(255,255,255,0.35)', background: 'rgba(255,255,255,0.06)', textDecoration: 'none' }}>Talk to sales</Link>
+                  <Link to="/contact" className="btn btn-primary btn-lg" style={{ boxShadow: '0 8px 28px rgba(0,192,122,0.35)', textDecoration: 'none' }}>Request a quote <Arrow /></Link>
+                  <a href="/whatsapp" target="_blank" rel="noopener noreferrer" className="btn btn-lg" style={{ color: '#fff', border: '1.5px solid rgba(255,255,255,0.35)', background: 'rgba(255,255,255,0.06)', textDecoration: 'none' }}>Ask on WhatsApp</a>
                 </div>
                 <p className="reveal" style={{ marginTop: 22, fontSize: 14, color: 'rgba(255,255,255,0.6)' }}>Already have tablets? The same display runs on any iPad or Android tablet. <Link to="/platform/door-display" style={{ color: '#3ee0a2', fontWeight: 600, textDecoration: 'none' }}>See Door Display →</Link> Want a screen on the table too? <Link to="/hardware/spaciohub-tap" style={{ color: '#3ee0a2', fontWeight: 600, textDecoration: 'none' }}>See SpacioHub Tap →</Link></p>
               </div>
