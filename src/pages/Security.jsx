@@ -175,7 +175,7 @@ export default function Security() {
             </div>
 
             {/* Interactive benefit cards + dark scene */}
-            <div className="reveal" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, alignItems: 'start', marginBottom: 48 }}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 reveal" style={{ alignItems: 'start', marginBottom: 48 }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {LICENSE_CARDS.map((c, i) => (
                   <div key={i} onClick={() => setActiveScene(i)} className="card" style={{

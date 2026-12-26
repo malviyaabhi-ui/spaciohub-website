@@ -1,6 +1,6 @@
 // Sends a website enquiry to Formello (Riser's own form service).
-// All three website forms use this: the Contact page, the pricing
-// questionnaire and the Request a Demo window. Each submission is saved in
+// All website forms use this: the Contact page, the pricing questionnaire,
+// the Request a Demo window and the newsletter sign-ups. Each submission is saved in
 // the Formello dashboard under "SpacioHub website enquiries" and emailed to
 // contact@spaciohub.com. The form ID is public by design (it is in every
 // embed code), so it is fine to keep it in the website's code.
