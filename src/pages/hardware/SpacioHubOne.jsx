@@ -4,7 +4,7 @@ import SEO from '../../components/SEO'
 import PanelViewer3D from '../../components/PanelViewer3D'
 
 // Hardware product page — SpacioHub One (SPH-ONE-10)
-// Specs below are the published SPH-ONE-10 specs; keep them verbatim.
+// Specs below are the published SPH-ONE-10 specs. The processor model, serial port and card slot are left out on purpose, as they help identify the factory.
 
 
 const A = '/hardware/spaciohub-one/'
@@ -21,7 +21,7 @@ const GALLERY = [
   { src: R + 'side-left.webp',               alt: 'Left side: speaker grille and LED edge', fit: 'contain' },
   { src: R + 'top.webp',                     alt: 'Top edge with microphone array and LED bar', fit: 'contain' },
   { src: R + 'back.webp',                    alt: 'Rear housing with speaker, bracket slots and port bay', fit: 'contain' },
-  { src: R + 'ports-edge.webp',              alt: 'Bottom port bay: DC, USB, USB 3.0, audio, Type-C, card slot, RJ45 PoE', fit: 'contain' },
+  { src: R + 'ports-edge.webp',              alt: 'Bottom port bay: DC, USB, USB 3.0, audio, Type-C, RJ45 PoE', fit: 'contain' },
   { src: R + 'rj45.webp',                    alt: 'One RJ45 cable for PoE power and data', fit: 'cover' },
 ]
 
@@ -82,7 +82,7 @@ const SPECS = [
   ['Display',          '10.95" touchscreen · 1920 × 1200'],
   ['Touch',            '10-point multi-touch'],
   ['Brightness',       '350 nits'],
-  ['Processor',        'Rockchip RK3576S'],
+  ['Processor',        '8-core'],
   ['Memory / Storage', '4 GB RAM / 64 GB'],
   ['OS',               'Android 14'],
   ['Camera',           'Built-in camera'],
@@ -96,7 +96,7 @@ const SPECS = [
   ['Compliance',       'CE (RED 2014/53/EU) · RoHS · WEEE'],
 ]
 
-const PORTS = [['DC', '12 V in'], ['Serial', ''], ['USB', 'USB-A'], ['⏻', 'Power / reset'], ['Type-C', 'USB-C'], ['Card', 'Card slot'], ['LAN', 'RJ45 · PoE']]
+const PORTS = [['DC', '12 V in'], ['USB', 'USB-A'], ['⏻', 'Power / reset'], ['Type-C', 'USB-C'], ['LAN', 'RJ45 · PoE']]
 
 const FEATURES = [
   { tag: 'LED status bar', title: 'Seen from down the hall',
@@ -286,7 +286,7 @@ export default function SpacioHubOne() {
                   <a href="#3d" className="btn btn-outline btn-lg">Explore it in 3D</a>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 animate-fade-up delay-4" style={{ gap: 12, marginTop: 32 }}>
-                  {[['10.95"', '1920 × 1200', '#00c07a'], ['RK3576S', 'Android 14', '#3b82f6'], ['4+64 GB', 'RAM + storage', '#8b5cf6'], ['PoE', '48 V · one cable', '#f59e0b']].map(([v, l, c]) => (
+                  {[['10.95"', '1920 × 1200', '#00c07a'], ['8-core', 'Android 14', '#3b82f6'], ['4+64 GB', 'RAM + storage', '#8b5cf6'], ['PoE', '48 V · one cable', '#f59e0b']].map(([v, l, c]) => (
                     <div key={l} style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, padding: '12px 14px' }}>
                       <div style={{ fontSize: 20, fontWeight: 800, letterSpacing: -0.6, color: c }}>{v}</div>
                       <div style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>{l}</div>
@@ -373,7 +373,7 @@ export default function SpacioHubOne() {
                     </div>
                   ))}
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', marginTop: 12, border: '1px solid #e2e8f0', borderRadius: 12, overflow: 'hidden' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5,1fr)', marginTop: 12, border: '1px solid #e2e8f0', borderRadius: 12, overflow: 'hidden' }}>
                   {PORTS.map(([p, d]) => (
                     <div key={p} style={{ padding: '10px 4px', textAlign: 'center', borderLeft: '1px solid #f1f5f9' }}>
                       <div style={{ fontSize: 12, fontWeight: 700, color: '#0f172a' }}>{p}</div>

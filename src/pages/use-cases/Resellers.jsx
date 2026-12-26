@@ -22,8 +22,8 @@ const IcoCorp = <svg viewBox="0 0 36 36" width="20" height="20" fill="none"><rec
 const IcoHandshake = <svg viewBox="0 0 36 36" width="20" height="20" fill="none"><rect width="36" height="36" rx="9" fill={AL}/><path d="M7 20l4-4 4 2 4-2 4 4-4 4-4-2-4 2-4-4z" fill={AC} opacity="0.2"/><path d="M7 20l4-4 4 2 4-2 4 4-4 4-4-2-4 2-4-4z" stroke={AC} strokeWidth="1.5" strokeLinejoin="round"/><path d="M11 16l-4-4M25 16l4-4" stroke={AC} strokeWidth="1.5" strokeLinecap="round"/></svg>
 const IcoHotel = <svg viewBox="0 0 36 36" width="20" height="20" fill="none"><rect width="36" height="36" rx="9" fill={AL}/><path d="M18 8l2.2 6.8h7.1L22 20l2.2 6.8L18 23l-6.2 3.8L14 20l-5.3-4.2h7.1z" fill={AC} opacity="0.25"/><path d="M18 8l2.2 6.8h7.1L22 20l2.2 6.8L18 23l-6.2 3.8L14 20l-5.3-4.2h7.1z" stroke={AC} strokeWidth="1.3" strokeLinejoin="round"/></svg>
 
-// Section 2 visual icons (super admin)
-const IcoMRR = <svg viewBox="0 0 36 36" width="20" height="20" fill="none"><rect width="36" height="36" rx="9" fill={AL}/><circle cx="18" cy="18" r="8" fill={AC} opacity="0.1"/><circle cx="18" cy="18" r="8" stroke={AC} strokeWidth="1.5"/><path d="M18 12v12M15 14.5h4a1.5 1.5 0 010 3h-2a1.5 1.5 0 010 3h5" stroke={AC} strokeWidth="1.5" strokeLinecap="round"/></svg>
+// Section 2 visual icons (reseller dashboard)
+const IcoOverview = <svg viewBox="0 0 36 36" width="20" height="20" fill="none"><rect width="36" height="36" rx="9" fill={AL}/><circle cx="18" cy="18" r="8" fill={AC} opacity="0.1"/><circle cx="18" cy="18" r="8" stroke={AC} strokeWidth="1.5"/><path d="M18 12v12M15 14.5h4a1.5 1.5 0 010 3h-2a1.5 1.5 0 010 3h5" stroke={AC} strokeWidth="1.5" strokeLinecap="round"/></svg>
 const IcoPlan = <svg viewBox="0 0 36 36" width="20" height="20" fill="none"><rect width="36" height="36" rx="9" fill={AL}/><rect x="8" y="23" width="5" height="7" rx="1" fill={AC} opacity="0.35"/><rect x="15" y="17" width="5" height="13" rx="1" fill={AC} opacity="0.6"/><rect x="22" y="12" width="5" height="18" rx="1" fill={AC}/></svg>
 const IcoLicense = <svg viewBox="0 0 36 36" width="20" height="20" fill="none"><rect width="36" height="36" rx="9" fill={AL}/><rect x="8" y="11" width="20" height="14" rx="2" fill={AC} opacity="0.1"/><rect x="8" y="11" width="20" height="14" rx="2" stroke={AC} strokeWidth="1.5"/><rect x="11" y="14" width="8" height="2" rx="1" fill={AC} opacity="0.5"/><rect x="11" y="18" width="12" height="2" rx="1" fill={AC} opacity="0.35"/><rect x="11" y="22" width="6" height="1.5" rx="0.75" fill={AC} opacity="0.25"/></svg>
 
@@ -35,10 +35,10 @@ export default function Resellers() {
     accentColor={AC}
     accentLight={AL}
     accentBorder={AB}
-    desc="White-label SpacioHub for your clients. Each organisation gets their own workspace, branding, and subdomain. You manage everything from one super admin dashboard — and keep the margin."
+    desc="White-label SpacioHub for your clients. Each organisation gets their own workspace, branding, and subdomain. You manage everything from one dashboard — and keep the margin."
     hero_features={[
       { icon: IcoTag,   title: 'White-label Branding',    desc: 'Your logo, your colours, your domain. Clients never see SpacioHub.' },
-      { icon: IcoKey,   title: 'Super Admin Dashboard',   desc: 'Manage all client organisations, plans, and licenses from one place.' },
+      { icon: IcoKey,   title: 'Reseller Dashboard',      desc: 'Manage all client organisations, plans, and licenses from one place.' },
       { icon: IcoMoney, title: 'Your Pricing',            desc: 'Set your own pricing for each client. SpacioHub charges you wholesale.' },
       { icon: IcoGlobe, title: 'Custom Domains',          desc: 'Each client gets their own subdomain or custom domain.' },
     ]}
@@ -64,22 +64,22 @@ export default function Resellers() {
         }
       },
       {
-        tag: 'Super Admin',
+        tag: 'Reseller dashboard',
         title: T('Full control from ', 'one dashboard'),
-        desc: "Your super admin dashboard gives you a bird's-eye view of all clients — MRR, plan status, room counts, user counts, and the ability to change plans, suspend, or generate license keys in one click.",
+        desc: "Your reseller dashboard gives you a bird's-eye view of all clients: plan status, room counts and user counts. Change plans or generate license keys in one click.",
         checks: [
-          '<strong>MRR and ARR overview</strong> across all clients',
-          '<strong>Plan management</strong> — upgrade, downgrade, suspend any client',
+          '<strong>Revenue overview</strong> across all clients',
+          '<strong>Plan management</strong> — upgrade, downgrade or pause a client',
           '<strong>License key generation</strong> for enterprise clients',
-          '<strong>Impersonate any client</strong> to see their view and troubleshoot',
+          '<strong>Support view</strong> to help a client troubleshoot',
           '<strong>Usage analytics</strong> across your entire client base',
         ],
         visual: {
           bg: '#fdf2f8',
           items: [
-            { icon: IcoMRR,     title: 'MRR: $2,840',        sub: 'ARR: $34,080 · 8 active clients' },
+            { icon: IcoOverview,     title: 'Client overview',     sub: '8 active clients' },
             { icon: IcoPlan,    title: 'Plan breakdown',      sub: '3× Max · 4× Pro · 1× Enterprise' },
-            { icon: IcoLicense, title: 'License key generated', sub: 'SPH-ACME-CORP-X7K9 · Expires 2027' },
+            { icon: IcoLicense, title: 'License key generated', sub: 'Acme Corp · Expires 2027' },
           ]
         }
       }
