@@ -8,7 +8,7 @@
 
 ## What SpacioHub does
 - Meeting room booking: drag-to-book time grid, recurring bookings, booking approval, conflict prevention, no-show (ghost booking) release
-- Visitor management: self check-in kiosk, passport MRZ scanning, pre-registration invite links, SMS / WhatsApp host alerts, NDA signing, evacuation lists
+- Visitor management: self check-in kiosk, Emirates ID and passport MRZ scanning with an ID reader, pre-registration invite links, app alerts to hosts (plus SMS / WhatsApp from the kiosk), visitor badges printed at reception
 - Meeting room door displays: live room status on any iPad or Android tablet, or on the SpacioHub One door panel
 - SpacioHub Tap: a 10.95-inch table tablet for the meeting room. Shows the current meeting and time left, extends or ends it, and sends service requests
 - Digital signage: slides, playlists and scheduled content on smart TVs, Fire Stick or tablets
@@ -18,12 +18,12 @@
 - White-label, multi-tenant edition for resellers and partners
 
 ## Integrations (available today)
-- Microsoft Teams: book rooms and get booking and visitor alerts inside Teams; Teams meeting links on bookings, added to the organiser's Outlook calendar
+- Microsoft Teams: book rooms and get booking alerts inside Teams; Teams meeting links on bookings, added to the organiser's Outlook calendar
 - Zoom: a Zoom meeting link on every booking (SpacioHub's Zoom or the customer's own)
 - Microsoft 365 / Azure AD (Entra ID) single sign-on, with email-domain rules and automatic user set-up
 - Google sign-in
 - iCal feeds: each room's live calendar in Google Calendar, Outlook or Apple Calendar (view-only)
-- Email alerts, and SMS / WhatsApp alerts to hosts when visitors arrive
+- Email alerts for bookings; app alerts to hosts when visitors arrive, plus SMS / WhatsApp from the visitor kiosk
 - Slack: the /spacio command for booking rooms and managing visitors
 
 ## In development

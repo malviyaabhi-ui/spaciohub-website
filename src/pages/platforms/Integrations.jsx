@@ -43,7 +43,7 @@ const INTEGRATIONS = [
     category: 'Video Meetings', color: '#2D8CFF', bg: '#eff6ff', border: '#bfdbfe',
     items: [
       { name: 'Zoom',     logo: 'zoom',  plan: 'Pro', planColor: '#0F799B', planBg: '#eff6ff',  desc: 'Every booking auto-generates a Zoom meeting link. Attendees get it instantly in their confirmation email.', features: ['Auto meeting links', 'Links in email confirmations', 'Your own Zoom account or ours', 'No set-up needed'] },
-      { name: 'MS Teams', logo: 'teams', plan: 'Max', planColor: '#7c3aed', planBg: '#f5f3ff',  desc: 'Book rooms and get booking and visitor alerts inside Microsoft Teams, and add a Teams meeting link to every booking.', features: ['Auto Teams links', 'Book rooms inside Teams', 'Visitor arrival messages', 'Works with Microsoft 365'] },
+      { name: 'MS Teams', logo: 'teams', plan: 'Max', planColor: '#7c3aed', planBg: '#f5f3ff',  desc: 'Book rooms and get booking alerts inside Microsoft Teams, and add a Teams meeting link to every booking.', features: ['Auto Teams links', 'Book rooms inside Teams', 'Works with Microsoft 365'] },
     ]
   },
   {
@@ -56,7 +56,7 @@ const INTEGRATIONS = [
   {
     category: 'Notifications', color: '#f97316', bg: '#fff7ed', border: '#fed7aa',
     items: [
-      { name: 'Email Alerts', logo: 'mail', plan: 'Basic', planColor: '#00c07a', planBg: '#ecfdf5', desc: 'Instant booking confirmations, visitor arrival alerts, and no-show notifications sent automatically.', features: ['Booking confirmations', 'Visitor arrival alerts', 'No-show notifications', 'Cancellation and approval emails'] },
+      { name: 'Email Alerts', logo: 'mail', plan: 'Basic', planColor: '#00c07a', planBg: '#ecfdf5', desc: 'Instant booking confirmations and no-show notifications sent automatically.', features: ['Booking confirmations', 'No-show notifications', 'Cancellation and approval emails'] },
       { name: 'Door Display', logo: 'door', plan: 'Pro',     planColor: '#0F799B', planBg: '#eff6ff', desc: 'Any iPad or Android tablet becomes a live room panel. Real-time status, no-login booking, guest access.', features: ['Real-time status', 'No-login booking', 'Guest check-in', 'Any tablet device'] },
     ]
   },
@@ -348,7 +348,7 @@ export default function Integrations() {
               { name: 'Microsoft SSO',   sub: 'Azure AD / Entra',   logo: 'msso',    color: '#0078D4', bg: '#eff6ff', border: '#bfdbfe', plan: 'Max',     planColor: '#7c3aed' },
               { name: 'iCal Feed',       sub: 'Apple & Outlook',    logo: 'ical',    color: '#FF3B30', bg: '#fff1f2', border: '#fecdd3', plan: 'Basic', planColor: '#00c07a' },
               { name: 'Door Display',    sub: 'Real-time panels',   logo: 'door',    color: '#00c07a', bg: '#ecfdf5', border: '#a7f3d0', plan: 'Pro',     planColor: '#0F799B' },
-              { name: 'Email Alerts',    sub: 'Bookings & visitors', logo: 'mail',   color: '#00c07a', bg: '#ecfdf5', border: '#a7f3d0', plan: 'Basic', planColor: '#00c07a' },
+              { name: 'Email Alerts',    sub: 'Booking updates',     logo: 'mail',   color: '#00c07a', bg: '#ecfdf5', border: '#a7f3d0', plan: 'Basic', planColor: '#00c07a' },
             ].map((item, i) => (
               <div key={item.name} className="reveal" style={{ animationDelay: `${i*0.05}s`, background: '#fff', border: '1px solid #e2e8f0', borderRadius: 16, padding: '18px 16px', display: 'flex', flexDirection: 'column', gap: 10, transition: 'all 0.2s', cursor: 'default' }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = item.color; e.currentTarget.style.background = item.bg; e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = `0 10px 28px ${item.color}20` }}

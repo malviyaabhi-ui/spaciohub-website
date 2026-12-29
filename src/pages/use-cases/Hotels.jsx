@@ -39,7 +39,7 @@ export default function Hotels() {
     hero_features={[
       { icon: IcoTag,     title: 'Catering & Setup Tags',  desc: 'Tag bookings with catering needs, room setup style, and AV requirements.' },
       { icon: IcoDisplay, title: 'Premium Door Displays',  desc: 'Full-screen displays outside every function room show live status and schedule.' },
-      { icon: IcoGuest,   title: 'Guest Check-in Flow',    desc: 'Self-service kiosk with custom branded badges for a professional arrival experience.' },
+      { icon: IcoGuest,   title: 'Guest Check-in Flow',    desc: 'Self-service kiosk and printed visitor badges for a professional arrival experience.' },
       { icon: IcoBars,    title: 'Revenue Reporting',      desc: 'Track function room utilisation, peak periods, and booking patterns.' },
     ]}
     sections={[
@@ -66,18 +66,18 @@ export default function Hotels() {
       {
         tag: 'Guest Experience',
         title: T('A professional ', 'arrival every time'),
-        desc: 'Pre-register event attendees before they arrive. A self-service check-in kiosk handles arrival, prints branded badges, and instantly notifies the event host.',
+        desc: 'Pre-register event attendees before they arrive. A self-service check-in kiosk handles arrival and instantly notifies the event host, and your front desk prints the badges.',
         checks: [
-          '<strong>Pre-registered guest list</strong> — upload or add individually',
+          '<strong>Pre-registered guests</strong> — added before they arrive',
           '<strong>Self-service kiosk</strong> — guests check in independently',
-          '<strong>Custom branded badges</strong> with hotel or event logo',
-          '<strong>Instant host notification</strong> when VIP guests arrive',
+          '<strong>Printed badges</strong> with name, company, and host',
+          '<strong>Instant host notification</strong> in the app when guests check in',
           '<strong>Visitor log</strong> for security and compliance',
         ],
         visual: {
           bg: '#fff7ed',
           items: [
-            { icon: IcoBadge, title: 'Badge printed',               sub: 'James Wilson · Microsoft · Rm: Ballroom A' },
+            { icon: IcoBadge, title: 'Badge printed',               sub: 'James Wilson · Microsoft · Location: Ballroom A' },
             { icon: IcoEmail, title: 'Event coordinator notified',   sub: 'Your first guest has arrived — Ballroom A' },
             { icon: IcoLog,   title: 'Visitor log updated',          sub: '12 of 50 guests checked in · 9:32 AM' },
           ]
