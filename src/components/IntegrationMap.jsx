@@ -37,7 +37,7 @@ const GROUPS = [
   ]},
   { side: 'right', label: 'Built into SpacioHub', items: [
     { id: 'door', name: 'Door displays', desc: 'Live room panels on any tablet', color: '#00c07a' },
-    { id: 'mail', name: 'Email alerts', desc: 'Confirmations and visitor arrivals', color: '#00c07a' },
+    { id: 'mail', name: 'Email alerts', desc: 'Booking confirmations and changes', color: '#00c07a' },
   ]},
 ]
 const ORDER = GROUPS.flatMap(g => g.items.map(i => i.id))

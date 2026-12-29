@@ -4,7 +4,7 @@ import SEO from '../components/SEO'
 const SECTIONS = [
   { icon: '🚀', title: 'Getting Started', desc: 'Set up your account, add rooms, and invite your team in under 5 minutes.', links: ['Quick start guide', 'Adding your first room', 'Inviting team members', 'Setting up the door display'] },
   { icon: '📅', title: 'Room Booking', desc: 'Everything about the booking system, rules, approvals, and integrations.', links: ['How to book a room', 'Booking approval workflows', 'Recurring bookings', 'Buffer time settings'] },
-  { icon: '👤', title: 'Visitor Management', desc: 'Pre-registration, check-in kiosks, badges, and host notifications.', links: ['Pre-registering visitors', 'Setting up the kiosk', 'Custom badge design', 'Host notification setup'] },
+  { icon: '👤', title: 'Visitor Management', desc: 'Pre-registration, check-in kiosks, badges, and host notifications.', links: ['Pre-registering visitors', 'Setting up the kiosk', 'Printing visitor badges', 'Host notification setup'] },
   { icon: '🔗', title: 'Integrations', desc: 'Connect Google Calendar, Microsoft 365, Zoom, SSO, and more.', links: ['Google Calendar sync', 'Microsoft 365 setup', 'Zoom auto-links', 'SSO configuration'] },
   { icon: '📊', title: 'Analytics', desc: 'Understanding your utilisation reports, exports, and custom filters.', links: ['Reading your dashboard', 'Exporting data as CSV', 'Setting up weekly reports', 'Understanding utilisation rates'] },
   { icon: '⚙️', title: 'Admin & Settings', desc: 'Manage roles, permissions, billing, and account settings.', links: ['User roles & permissions', 'Billing & plans', 'White-label setup', 'API access'] },

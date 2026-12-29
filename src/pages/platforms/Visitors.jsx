@@ -4,10 +4,10 @@ import React, { useState } from 'react'
 import { useModal } from '../../components/ModalContext'
 
 const STEPS = [
-  { num: '01', title: 'Pre-register the visitor',    desc: "Host adds the visitor's name, email, and company before arrival. Visitor gets a welcome email.",       accent: '#00c07a' },
-  { num: '02', title: 'Visitor arrives & checks in', desc: 'Visitor taps their name on the self-service kiosk at the entrance. No staff involvement needed.',       accent: '#3b82f6' },
-  { num: '03', title: 'Badge printed instantly',     desc: 'Visitor badge prints with name, company, host, floor, and expiry. Custom branding available.',          accent: '#f97316' },
-  { num: '04', title: 'Host notified instantly',     desc: 'Host gets an email the moment their visitor checks in — no more waiting at reception.',                  accent: '#8b5cf6' },
+  { num: '01', title: 'Pre-register the visitor',    desc: "The host adds the visitor's details and arrival time. Choose a meeting room too, and the visitor is emailed a pass with a door code.", accent: '#00c07a' },
+  { num: '02', title: 'Visitor arrives & checks in', desc: 'Once approved, the visitor types their name and email on the entrance kiosk. An ID reader can scan their Emirates ID or passport too.', accent: '#3b82f6' },
+  { num: '03', title: 'Reception prints the badge',  desc: 'One click in the visitor list prints a badge with the name, company, host, and visit date.', accent: '#f97316' },
+  { num: '04', title: 'Host notified instantly',     desc: 'The host gets an app alert. If their phone number is saved, a kiosk check-in can also send an SMS and WhatsApp message.', accent: '#8b5cf6' },
 ]
 
 const FEATURES = [
@@ -16,19 +16,19 @@ const FEATURES = [
     desc: 'Hosts register visitors in advance with name, company, and expected arrival time.' },
   { title: 'Self-service kiosk',
     icon: <svg viewBox="0 0 40 40" width="22" height="22" fill="none"><rect width="40" height="40" rx="10" fill="#fff7ed"/><rect x="12" y="5" width="16" height="28" rx="2.5" fill="#f97316" opacity="0.15"/><rect x="12" y="5" width="16" height="28" rx="2.5" stroke="#f97316" strokeWidth="1.5"/><rect x="14" y="8" width="12" height="3" rx="0.5" fill="#f97316" opacity="0.4"/><rect x="14" y="13" width="12" height="11" rx="1" fill="#f97316" opacity="0.1"/><rect x="14" y="14" width="12" height="3" rx="0.5" fill="#f97316" opacity="0.5"/><circle cx="20" cy="29" r="1.5" fill="#f97316"/></svg>,
-    desc: 'Touch-based check-in on any tablet at the entrance — no receptionist needed.' },
-  { title: 'Custom badges',
+    desc: 'Approved visitors check themselves in on a tablet at the entrance by typing their name and email.' },
+  { title: 'Visitor badges',
     icon: <svg viewBox="0 0 40 40" width="22" height="22" fill="none"><rect width="40" height="40" rx="10" fill="#fff7ed"/><rect x="9" y="11" width="22" height="20" rx="2" fill="#f97316" opacity="0.15"/><rect x="9" y="11" width="22" height="20" rx="2" stroke="#f97316" strokeWidth="1.5"/><rect x="14" y="9" width="12" height="5" rx="1.5" fill="#f97316"/><circle cx="20" cy="19" r="3" fill="#f97316" opacity="0.5"/><rect x="13" y="24" width="14" height="2" rx="1" fill="#f97316" opacity="0.5"/><rect x="15" y="27" width="10" height="1.5" rx="0.75" fill="#f97316" opacity="0.3"/></svg>,
-    desc: 'Print branded visitor badges with name, company, host, floor, and expiry.' },
+    desc: 'Print badges with name, company, host, and visit date, plus location, purpose, and photo when you add them.' },
   { title: 'Instant host alerts',
-    icon: <svg viewBox="0 0 40 40" width="22" height="22" fill="none"><rect width="40" height="40" rx="10" fill="#fff7ed"/><rect x="7" y="12" width="26" height="18" rx="2" fill="#f97316" opacity="0.15"/><rect x="7" y="12" width="26" height="18" rx="2" stroke="#f97316" strokeWidth="1.5"/><path d="M7 14l13 10 13-10" stroke="#f97316" strokeWidth="1.5" strokeLinecap="round"/></svg>,
-    desc: 'Automatic email to the host the moment their guest arrives and checks in.' },
+    icon: <svg viewBox="0 0 40 40" width="22" height="22" fill="none"><rect width="40" height="40" rx="10" fill="#fff7ed"/><path d="M12 27v-8a8 8 0 0 1 16 0v8l2 2H10l2-2z" fill="#f97316" opacity="0.15"/><path d="M12 27v-8a8 8 0 0 1 16 0v8l2 2H10l2-2z" stroke="#f97316" strokeWidth="1.5" strokeLinejoin="round"/><path d="M17.5 32a2.5 2.5 0 0 0 5 0" stroke="#f97316" strokeWidth="1.5" strokeLinecap="round"/></svg>,
+    desc: 'An app alert to the host when their guest checks in, with SMS and WhatsApp from the kiosk when their phone number is saved.' },
   { title: 'Visitor log',
     icon: <svg viewBox="0 0 40 40" width="22" height="22" fill="none"><rect width="40" height="40" rx="10" fill="#fff7ed"/><rect x="9" y="8" width="22" height="26" rx="2" fill="#f97316" opacity="0.1"/><rect x="9" y="8" width="22" height="26" rx="2" stroke="#f97316" strokeWidth="1.5"/><rect x="13" y="14" width="14" height="2" rx="1" fill="#f97316" opacity="0.6"/><rect x="13" y="18" width="10" height="2" rx="1" fill="#f97316" opacity="0.4"/><rect x="13" y="22" width="12" height="2" rx="1" fill="#f97316" opacity="0.4"/><rect x="13" y="26" width="8" height="2" rx="1" fill="#f97316" opacity="0.3"/></svg>,
-    desc: 'Complete audit trail of every visitor — who came, who hosted, when they left.' },
-  { title: 'Security & compliance',
+    desc: 'A searchable record of visits: who came, who hosted, and when they checked in and out.' },
+  { title: 'ID checks & blocked visits',
     icon: <svg viewBox="0 0 40 40" width="22" height="22" fill="none"><rect width="40" height="40" rx="10" fill="#fff7ed"/><path d="M20 8l10 4v8c0 6-4 10-10 12C14 30 10 26 10 20v-8l10-4z" fill="#f97316" opacity="0.15"/><path d="M20 8l10 4v8c0 6-4 10-10 12C14 30 10 26 10 20v-8l10-4z" stroke="#f97316" strokeWidth="1.5" strokeLinejoin="round"/><path d="M15 20l3 3 7-7" stroke="#f97316" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>,
-    desc: 'GDPR-friendly data handling with configurable visitor data retention policies.' },
+    desc: 'Read an Emirates ID or passport with an ID reader. Expired documents are refused, and a visit you block cannot be checked in at the kiosk.' },
 ]
 
 function VisitorMockup() {
@@ -159,9 +159,9 @@ function VisitorMockup() {
                 <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M5 12l4 4L19 7" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
               </div>
               <div style={{ fontSize:16, fontWeight:800, color:'#0f172a', marginBottom:4 }}>Checked in!</div>
-              <div style={{ fontSize:11, color:'#64748b', marginBottom:14 }}>{formName} · Badge printing · Host notified</div>
+              <div style={{ fontSize:11, color:'#64748b', marginBottom:14 }}>{formName} · Host notified</div>
               <div style={{ background:'#f0fdf8', border:'1px solid #a7f3d0', borderRadius:10, padding:'10px 14px', marginBottom:12, textAlign:'left' }}>
-                {[['Visitor', formName],['Host notified','✓ Email sent'],['Badge','✓ Printing now'],['Time',new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})]].map(([k,v]) => (
+                {[['Visitor', formName],['Host notified','✓ App alert sent'],['Badge','Ready to print'],['Time',new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})]].map(([k,v]) => (
                   <div key={k} style={{ display:'flex', justifyContent:'space-between', marginBottom:4, fontSize:11 }}>
                     <span style={{ color:'#94a3b8' }}>{k}</span>
                     <span style={{ fontWeight:600, color: v.includes('✓')?'#00c07a':'#0f172a' }}>{v}</span>
@@ -255,10 +255,10 @@ export default function PlatformVisitors() {
           <div className="grid grid-cols-1 md:grid-cols-2" style={{gap: 64, alignItems: 'center'}}>
             <div>
               <span className="tag reveal">Visitor Badges</span>
-              <h2 className="h2 reveal" style={{ marginBottom: 16 }}>Professional <span style={{ background:'linear-gradient(135deg,#f97316,#ec4899)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text', fontWeight:900 }}>badges</span>, printed in seconds</h2>
-              <p className="body reveal" style={{ marginBottom: 24 }}>Every visitor gets a branded badge with their name, company, host, floor, and expiry. Security knows who belongs — and who doesn't.</p>
+              <h2 className="h2 reveal" style={{ marginBottom: 16 }}>Professional <span style={{ background:'linear-gradient(135deg,#f97316,#ec4899)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text', fontWeight:900 }}>badges</span>, printed at reception</h2>
+              <p className="body reveal" style={{ marginBottom: 24 }}>Print a badge for each visitor with their name, company, host, and visit date. Security can see at a glance who they are and who they came to meet.</p>
               <div className="check-list reveal">
-                {['<strong>Custom logo & branding</strong> on every badge','<strong>Expiry time</strong> — badges automatically expire','<strong>Floor & zone access</strong> printed clearly','<strong>Host name</strong> so security can verify','<strong>Photo optional</strong> — take a photo on check-in'].map((c,i) => (
+                {['<strong>One click</strong> to print from the visitor list','<strong>Host name</strong> so security can verify','<strong>Visit date and time</strong> on every scheduled visit','<strong>Location and purpose</strong> printed when you fill them in','<strong>Photo optional</strong> — add one to the visitor record'].map((c,i) => (
                   <div key={i} className="check-item">
                     <div className="check-ic" style={{ background: '#f97316' }}><svg viewBox="0 0 12 12" fill="none" stroke="white" strokeWidth="2.5"><polyline points="2,6 5,9 10,3"/></svg></div>
                     <div className="check-text" dangerouslySetInnerHTML={{ __html: c }} />
@@ -279,18 +279,12 @@ export default function PlatformVisitors() {
                   <div style={{ fontSize: 13, color: '#64748b', marginTop: 2 }}>Microsoft Corporation</div>
                 </div>
                 <div style={{ background: '#f8fafc', borderRadius: 10, padding: '10px 14px', fontSize: 12 }}>
-                  {[['Host','Sarah Johnson',null],['Floor','Floor 3',null],['Expires','6:00 PM today','#f97316']].map(([k,v,col]) => (
+                  {[['Host','Sarah Johnson'],['Date','Tue, Jan 12 · 10:00 AM'],['Location','Floor 3'],['Purpose','Business meeting']].map(([k,v]) => (
                     <div key={k} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 5 }}>
                       <span style={{ color: '#94a3b8' }}>{k}</span>
-                      <span style={{ fontWeight: 600, color: col || '#0f172a' }}>{v}</span>
+                      <span style={{ fontWeight: 600, color: '#0f172a' }}>{v}</span>
                     </div>
                   ))}
-                </div>
-                <div style={{ marginTop: 14, textAlign: 'center' }}>
-                  <div style={{ fontSize: 10, color: '#94a3b8', letterSpacing: '2px', textTransform: 'uppercase', marginBottom: 6 }}>Checked in 10:03 AM</div>
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, background: '#ecfdf5', color: '#00c07a', padding: '4px 12px', borderRadius: 100, fontSize: 11, fontWeight: 700 }}>
-                    <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#00c07a', display: 'inline-block' }} />Active
-                  </div>
                 </div>
               </div>
             </div>

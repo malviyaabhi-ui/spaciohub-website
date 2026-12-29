@@ -91,19 +91,19 @@ export default function Corporate() {
       {
         tag: 'Visitor Management',
         title: T('Professional ', 'guest experience'),
-        desc: 'Pre-register visitors before they arrive. When they walk in, a self-service kiosk handles check-in, prints badges, and notifies their host automatically.',
+        desc: 'Pre-register visitors before they arrive. When they walk in, a self-service kiosk handles check-in and their host is notified automatically. Reception prints the badge in one click.',
         checks: [
           '<strong>Pre-registration</strong> — hosts add visitors before arrival',
-          '<strong>Self-service kiosk</strong> — visitors check in without staff help',
-          '<strong>Custom visitor badges</strong> with name, company, and host',
-          '<strong>Instant host notification</strong> by email when guest arrives',
+          '<strong>Self-service kiosk</strong> — approved visitors check themselves in',
+          '<strong>Visitor badges</strong> with name, company, and host',
+          '<strong>Instant host notification</strong> in the app when the guest checks in',
         ],
         visual: {
           bg: '#f0fdf8',
           items: [
             { icon: IcoPerson, title: 'John Smith — Visitor',  sub: 'Visiting: Sarah Johnson · 10:00 AM',       badge: 'Checked in' },
-            { icon: IcoBadge,  title: 'Badge printed',         sub: 'Acme Corp · Floor 3 · Expires 6PM' },
-            { icon: IcoEmail,  title: 'Host notified',         sub: 'sarah@company.com — Your visitor has arrived' },
+            { icon: IcoBadge,  title: 'Badge printed',         sub: 'Acme Corp · Host: Sarah Johnson · Floor 3' },
+            { icon: IcoEmail,  title: 'Host notified',         sub: 'App alert to Sarah — Your visitor is here' },
           ]
         }
       }

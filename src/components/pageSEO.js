@@ -30,7 +30,7 @@ export const PAGE_SEO = {
 
   platformVisitors: {
     title: 'Visitor Management System UAE & Dubai | SpacioHub',
-    description: 'SpacioHub visitor management for UAE offices. Self check-in kiosk, passport MRZ scanning, pre-registration invite links, WhatsApp host alerts, NDA signing & evacuation lists. GCC-ready.',
+    description: 'SpacioHub visitor management for UAE offices. Self check-in kiosk, passport MRZ scanning, pre-registration invite links, app and WhatsApp host alerts & printed visitor badges. GCC-ready.',
     path: '/platform/visitors',
   },
 

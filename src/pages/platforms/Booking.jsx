@@ -384,7 +384,7 @@ const FAQS = [
   },
   {
     q: 'Can staff book rooms from Microsoft Teams?',
-    a: 'Yes. Rooms can be booked inside Microsoft Teams, which also shows booking and visitor alerts, and bookings can carry a Teams meeting link. Teams is part of the Max and Enterprise plans.',
+    a: 'Yes. Rooms can be booked inside Microsoft Teams, which also shows booking alerts, and bookings can carry a Teams meeting link. Teams is part of the Max and Enterprise plans.',
   },
   {
     q: 'Is there a free trial?',

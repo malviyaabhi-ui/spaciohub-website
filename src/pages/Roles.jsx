@@ -39,7 +39,7 @@ const ROLES = [
       { icon: I.settings, title: 'Booking Rules', desc: 'Set booking windows, buffer times, maximum duration, and approval requirements.' },
       { icon: I.bar, title: 'Full Analytics', desc: 'Access all analytics including utilisation, no-shows, CSV export, and reports.' },
       { icon: I.monitor, title: 'Door Display Config', desc: 'Configure door display settings, PIN, room assignment, and booking permissions.' },
-      { icon: I.tag, title: 'Amenities & Badges', desc: 'Manage room amenities, visitor badge templates, and organisation branding.' },
+      { icon: I.tag, title: 'Amenities & Branding', desc: 'Manage room amenities and organisation branding.' },
     ],
     access: ['Dashboard', 'All rooms', 'Admin Panel', 'Analytics (full)', 'Visitor Management', 'Settings']
   },

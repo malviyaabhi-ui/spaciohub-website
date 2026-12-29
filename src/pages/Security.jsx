@@ -38,7 +38,7 @@ const PILLARS = [
     icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
     color: '#3b82f6', bg: '#eff6ff', border: '#bfdbfe',
     title: 'Visitor data safety',
-    desc: 'Guest check-in data is accessible only to admins and automatically purged based on your retention policy. No data is kept longer than needed.',
+    desc: 'Visitor records are kept separate for each organisation. Visitor photos are stored privately and shown through links that expire.',
   },
 ]
 

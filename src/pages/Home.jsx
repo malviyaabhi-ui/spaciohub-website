@@ -13,7 +13,7 @@ const FEATURES = [
   { icon: 'calendar', color: '#ecfdf5', border: '#a7f3d0', title: 'Smart Room Booking', desc: 'Visual time grid, 15-min buffer, AI suggestions, booking tags, and Zoom auto-links on every booking.', tag: 'CORE', link: '/platform/booking' },
   { icon: 'monitor', color: '#eff6ff', border: '#bfdbfe', title: 'Door Display Panel', desc: 'Real-time status on any tablet. Quick book, check-in, and guest booking -- no login required.', tag: 'HARDWARE', link: '/platform/booking#door-display' },
   { icon: 'barChart', color: '#f5f3ff', border: '#ddd6fe', title: 'Analytics & Reports', desc: 'Peak hours, utilisation, no-show tracking, tag breakdowns, and full CSV export.', tag: 'INSIGHTS', link: '/platform/booking#analytics' },
-  { icon: 'users', color: '#fff7ed', border: '#fed7aa', title: 'Visitor Management', desc: 'Pre-register guests, self-service check-in kiosk, custom badges, and instant host notifications.', tag: 'ENTERPRISE', link: '/platform/visitors' },
+  { icon: 'users', color: '#fff7ed', border: '#fed7aa', title: 'Visitor Management', desc: 'Pre-register guests, self-service check-in kiosk, printed badges, and instant host notifications.', tag: 'ENTERPRISE', link: '/platform/visitors' },
   { icon: 'link', color: '#fdf2f8', border: '#fbcfe8', title: 'Calendar & iCal', desc: "Subscribe to any room's live calendar in Google or Outlook. Always in sync, automatically.", tag: 'INTEGRATION', link: '/platform/booking#integrations' },
   { icon: 'sparkles', color: '#fefce8', border: '#fde68a', title: 'AI Room Booker', desc: 'Describe what you need in plain language and AI finds and books the best available room.', tag: 'AI', link: '/platform/booking' },
 ]
@@ -442,7 +442,7 @@ export default function Home() {
               </div>
               <span style={{ fontSize:10,fontWeight:700,color:'#ea580c',letterSpacing:'1px',textTransform:'uppercase',marginBottom:10,background:'rgba(249,115,22,0.12)',padding:'3px 10px',borderRadius:100,display:'inline-block',width:'fit-content' }}>ENTERPRISE</span>
               <h3 style={{ fontSize:18,fontWeight:800,color:'#0f172a',marginBottom:8,letterSpacing:-0.5 }}>Visitor Management</h3>
-              <p style={{ fontSize:13,color:'#374151',lineHeight:1.65,flex:1 }}>Pre-register guests, self-service kiosk, custom badges, and instant host notifications.</p>
+              <p style={{ fontSize:13,color:'#374151',lineHeight:1.65,flex:1 }}>Pre-register guests, self-service kiosk, printed badges, and instant host notifications.</p>
             </Link>
 
             {/* Card 6 -- Pink: Calendar */}
